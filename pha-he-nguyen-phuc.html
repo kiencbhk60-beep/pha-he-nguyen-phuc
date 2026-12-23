@@ -968,7 +968,13 @@
     border-radius: 14px;
     padding: 20px 22px;
     margin-bottom: 14px;
-    transition: background 0.18s ease, color 0.18s ease;
+    transition: background 0.18s ease, color 0.18s ease, padding 0.15s ease;
+  }
+  .w-form-card.is-collapsed {
+    padding: 11px 16px;
+  }
+  .w-form-card.is-collapsed .w-form-head {
+    margin-bottom: 0;
   }
   .worship-wrap.paper-mode .w-form-card {
     background: #fffdf4;
@@ -2858,12 +2864,12 @@
         </div>
       </div>
 
-      <form class="w-form-card" id="wInfoForm" autocomplete="off">
-        <div class="w-form-head">
+      <form class="w-form-card is-collapsed" id="wInfoForm" autocomplete="off">
+        <div class="w-form-head" id="wFormHead" style="cursor:pointer;">
           <h3 class="w-form-title">Nhập thông tin vào bài Khấn</h3>
-          <button type="button" class="w-form-collapse-btn" id="wFormToggleBtn">Thu gọn ▴</button>
+          <button type="button" class="w-form-collapse-btn" id="wFormToggleBtn">Mở rộng ▾</button>
         </div>
-        <div class="w-form-body" id="wFormBody">
+        <div class="w-form-body collapsed" id="wFormBody">
           <p class="w-form-intro">Nam Mô A Di Đà Phật, Quí vị vui lòng nhập thông tin, Trang sẽ tự động nhập vào bài khấn. Những lần sau không cần nhập lại trừ khi xoá bộ nhớ đệm trên máy của Quí vị.</p>
           <p class="w-form-note">Lưu ý: Thông tin này chỉ được lưu trên máy Quí vị, trang web không lưu trữ thông tin này.</p>
           <div class="w-form-fields">
@@ -4069,10 +4075,12 @@
     saveWorshipPrefs();
   });
 
-  wFormToggleBtn.addEventListener('click', () => {
+  function togglePrayerForm() {
     const collapsed = wFormBody.classList.toggle('collapsed');
+    wInfoForm.classList.toggle('is-collapsed', collapsed);
     wFormToggleBtn.textContent = collapsed ? 'Mở rộng ▾' : 'Thu gọn ▴';
-  });
+  }
+  document.getElementById('wFormHead').addEventListener('click', togglePrayerForm);
 
   const PRAYER_TEMPLATES = {
     mung1_ram: {
