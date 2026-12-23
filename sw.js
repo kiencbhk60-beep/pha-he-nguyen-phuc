@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'np-phahe-v3';
-const RUNTIME_CACHE = 'np-phahe-runtime-v3';
+const CACHE_VERSION = 'np-phahe-v4';
+const RUNTIME_CACHE = 'np-phahe-runtime-v4';
 
 const CORE_ASSETS = [
   './',
