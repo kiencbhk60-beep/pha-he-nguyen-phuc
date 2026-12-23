@@ -1085,6 +1085,481 @@
   }
   .worship-wrap.paper-mode .w-prayer-footer-actions { border-top-color: rgba(155, 42, 24, 0.25); }
 
+  /* ===== PERPETUAL CALENDAR 2027 (LỊCH VẠN NIÊN 2027) ===== */
+  .cal-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .cal-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(132, 16, 16, 0.92), rgba(74, 8, 8, 0.95));
+    border: 1.5px solid var(--gold-soft);
+    border-radius: 13px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+  }
+  .cal-year-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cal-year-heading {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 0;
+  }
+  .cal-year-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cal-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .cal-gio-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cal-gio-pill {
+    appearance: none;
+    text-align: left;
+    background: linear-gradient(145deg, rgba(140, 18, 18, 0.88), rgba(82, 9, 9, 0.92));
+    border: 1.2px solid rgba(255, 225, 125, 0.55);
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: var(--cream);
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cal-gio-pill:hover {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, rgba(168, 22, 22, 0.95), rgba(102, 12, 12, 0.96));
+    transform: translateY(-1px);
+  }
+  .cal-gio-pill.active-gio {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(255, 225, 125, 0.45);
+  }
+  .cal-gio-pill-name {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.25;
+  }
+  .cal-gio-pill-dates {
+    font-size: 11.8px;
+    color: var(--cream);
+    margin-top: 2px;
+  }
+  .cal-gio-pill-badge {
+    flex-shrink: 0;
+    background: rgba(255, 225, 125, 0.18);
+    border: 1px solid rgba(255, 225, 125, 0.5);
+    color: var(--gold);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .cal-month-strip {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .cal-m-btn {
+    position: relative;
+    background: rgba(68, 10, 10, 0.85);
+    color: var(--cream);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 7px 4px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.12s ease;
+  }
+  .cal-m-btn:hover { background: #851212; border-color: var(--gold); }
+  .cal-m-btn.active {
+    background: var(--gold-soft);
+    color: #2b0505;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  .cal-m-btn.has-gio::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #ffcf4d;
+    box-shadow: 0 0 4px rgba(255, 207, 77, 0.9);
+  }
+  .cal-m-btn.active.has-gio::after {
+    background: #8b0c0c;
+    box-shadow: none;
+  }
+
+  .cal-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .cal-board {
+    background: rgba(52, 8, 8, 0.92);
+    border: 1.5px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .cal-board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cal-board-title {
+    text-align: center;
+  }
+  .cal-board-title h3 {
+    margin: 0;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 18px;
+    color: var(--gold);
+  }
+  .cal-board-title span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-soft);
+  }
+  .cal-weekdays .sun { color: #ff9e80; }
+  .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .cal-cell {
+    appearance: none;
+    position: relative;
+    min-height: 68px;
+    background: rgba(34, 5, 5, 0.68);
+    border: 1px solid rgba(245, 200, 87, 0.22);
+    border-radius: 9px;
+    padding: 6px 5px 5px;
+    color: var(--cream);
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.12s ease;
+  }
+  .cal-cell:hover {
+    background: rgba(112, 16, 16, 0.78);
+    border-color: var(--gold-soft);
+  }
+  .cal-cell.other-month {
+    opacity: 0.34;
+  }
+  .cal-cell.is-sun .cal-solar { color: #ff9e80; }
+  .cal-cell.is-sat .cal-solar { color: #ffe599; }
+  .cal-cell.is-today {
+    border-color: #ffe17d;
+    box-shadow: inset 0 0 0 1px rgba(255, 225, 125, 0.6);
+  }
+  .cal-cell.is-gio {
+    background: linear-gradient(160deg, rgba(168, 20, 20, 0.92), rgba(102, 8, 8, 0.95));
+    border: 1.5px solid #ffd866;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  }
+  .cal-cell.selected {
+    border: 2px solid #ffffff !important;
+    background: rgba(154, 22, 22, 0.92);
+    box-shadow: 0 0 0 2px rgba(255, 225, 125, 0.45);
+  }
+  .cal-solar {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .cal-lunar {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.1;
+  }
+  .cal-cell.is-mung1 .cal-lunar,
+  .cal-cell.is-ram .cal-lunar {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .cal-cell.is-gio .cal-lunar {
+    color: #fff2c2;
+    font-weight: 700;
+  }
+  .cal-tags {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 13px;
+    margin-top: 2px;
+    width: 100%;
+  }
+  .cal-gio-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    background: #ffd866;
+    color: #360606;
+    padding: 0.5px 5px;
+    border-radius: 999px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cal-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .cal-dot.hd { background: #6ee7b7; }
+  .cal-dot.mr { background: #ffd866; }
+  .cal-dot.hol { background: #ff8a65; }
+
+  .cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(245, 200, 87, 0.2);
+    font-size: 11.8px;
+    color: var(--muted);
+  }
+  .cal-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Selected Day Bloc Sheet (Tờ lịch ngày) */
+  .cal-day-card {
+    background: #fdf6e3;
+    border: 1.8px solid #c59b38;
+    border-radius: 14px;
+    overflow: hidden;
+    color: #1f140c;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  .cal-bloc-top {
+    background: linear-gradient(135deg, #9c1212, #6b0808);
+    color: #fff5d6;
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 2px solid #eab338;
+  }
+  .cal-bloc-my {
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #ffe17d;
+    font-weight: 700;
+  }
+  .cal-bloc-bigday {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 4px 0 2px;
+    color: #fff9e6;
+  }
+  .cal-bloc-wd {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffe17d;
+  }
+  .cal-bloc-body {
+    padding: 16px;
+  }
+  .cal-lunar-box {
+    background: #fff9e6;
+    border: 1px solid #d9b563;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .cal-lunar-main {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #8b1212;
+  }
+  .cal-lunar-canchi {
+    font-size: 12.8px;
+    color: #4f3a29;
+    margin-top: 3px;
+  }
+  .cal-ausp-badge {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 11.8px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .cal-ausp-badge.good {
+    background: #e6f6ec;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+  .cal-ausp-badge.bad {
+    background: #f5ece6;
+    color: #6b4c3b;
+    border: 1px solid #d6c2b4;
+  }
+
+  .cal-gio-alert {
+    background: linear-gradient(135deg, #941111, #610808);
+    color: #fff5d6;
+    border: 1.5px solid #f5c857;
+    border-radius: 11px;
+    padding: 12px 13px;
+    margin-bottom: 12px;
+  }
+  .cal-gio-alert-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #ffe17d;
+  }
+  .cal-gio-alert h4 {
+    margin: 3px 0 4px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 16px;
+    color: #ffffff;
+  }
+  .cal-gio-alert p {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: #f3dfb8;
+  }
+  .cal-gio-alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .cal-alert-btn {
+    border: 1px solid #ffe17d;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cal-alert-btn.primary {
+    background: linear-gradient(135deg, #f5c857, #d89b28);
+    color: #2b0505;
+  }
+  .cal-alert-btn.secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffe17d;
+  }
+
+  .cal-event-list {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cal-event-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fffdf6;
+    border: 1px solid #e2cfa4;
+    border-left: 3.5px solid #9c1212;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3a1f14;
+  }
+  .cal-event-pray-btn {
+    background: #8b1212;
+    color: #fff6de;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cal-hours-box {
+    background: #fffdf6;
+    border: 1px solid #e2cfa4;
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .cal-hours-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #8b1212;
+    margin-bottom: 4px;
+  }
+  .cal-hours-text {
+    font-size: 12.8px;
+    line-height: 1.55;
+    color: #38251a;
+  }
+
   .footer {
     margin-top: 22px;
     text-align: center;
@@ -1548,6 +2023,32 @@
     .w-sheet { padding: 16px 15px; border-radius: 12px; }
     .w-form-card { padding: 15px 14px; border-radius: 12px; }
     .w-form-title { font-size: 16.5px; }
+
+    /* Perpetual calendar on mobile */
+    .cal-top-bar { padding: 11px 12px; }
+    .cal-year-heading { font-size: 16px; }
+    .cal-gio-strip {
+      display: flex;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .cal-gio-strip::-webkit-scrollbar { display: none; }
+    .cal-gio-pill { flex: 0 0 245px; }
+    .cal-month-strip {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .cal-m-btn { padding: 6px 2px; font-size: 12px; }
+    .cal-main-grid { grid-template-columns: 1fr; gap: 12px; }
+    .cal-board { padding: 11px 9px; }
+    .cal-board-title h3 { font-size: 15.5px; }
+    .cal-days, .cal-weekdays { gap: 3px; }
+    .cal-cell { min-height: 54px; padding: 4px 2px 3px; border-radius: 7px; }
+    .cal-solar { font-size: 14.5px; }
+    .cal-lunar { font-size: 10px; }
+    .cal-gio-tag { font-size: 8.5px; padding: 0.5px 3.5px; }
+    .cal-bloc-bigday { font-size: 46px; }
   }
 
   @media print {
@@ -1623,6 +2124,7 @@
       <button class="tab-btn" data-tab="list">Danh Sách Theo Đời</button>
       <button class="tab-btn" data-tab="kinship">Tra Cứu Xưng Hô</button>
       <button class="tab-btn" data-tab="gio">Lịch Ngày Giỗ</button>
+      <button class="tab-btn" data-tab="calendar">Lịch Vạn Niên 2027</button>
       <button class="tab-btn" data-tab="worship">Văn Khấn</button>
     </div>
     <input type="search" id="searchInput" class="search-input" placeholder="Tìm tên thành viên...">
@@ -2080,6 +2582,81 @@
       </div>
 
       <div class="gio-grid" id="gioCardsGrid"></div>
+      <div style="margin-top:14px;text-align:center;">
+        <button class="btn primary" type="button" id="gioOpenCalBtn">📅 Xem trên Lịch Vạn Niên 2027 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4B: PERPETUAL CALENDAR 2027 (LỊCH VẠN NIÊN 2027 + NGÀY GIỖ) -->
+  <section class="panel" id="panel-calendar">
+    <div class="cal-wrap">
+      <div class="cal-top-bar">
+        <div class="cal-year-nav">
+          <button class="z-btn" type="button" id="calPrevYear">‹ 2026</button>
+          <div>
+            <h2 class="cal-year-heading" id="calYearTitle">LỊCH VẠN NIÊN 2027 · ĐINH MÙI</h2>
+            <div class="cal-year-sub" id="calYearSub">Âm – Dương lịch Việt Nam (UTC+7) · Tích hợp Ngày Giỗ chi họ Nguyễn Phúc</div>
+          </div>
+          <button class="z-btn" type="button" id="calNextYear">2028 ›</button>
+        </div>
+        <div class="cal-top-actions">
+          <button class="z-btn" type="button" id="calJumpToday">Hôm nay</button>
+          <button class="z-btn" type="button" id="calJump2027">Năm 2027</button>
+          <button class="btn" type="button" id="calOpenGioTab">🕯️ Đếm ngược Ngày Giỗ</button>
+        </div>
+      </div>
+
+      <!-- 4 FAMILY NGÀY GIỖ QUICK-JUMP STRIP -->
+      <div class="cal-gio-strip" id="calGioStrip"></div>
+
+      <!-- 12 MONTHS SELECTOR -->
+      <div class="cal-month-strip" id="calMonthStrip"></div>
+
+      <!-- CALENDAR BOARD + SELECTED DAY DETAIL -->
+      <div class="cal-main-grid">
+        <div class="cal-board">
+          <div class="cal-board-head">
+            <button class="z-btn" type="button" id="calPrevMonth">‹ Tháng trước</button>
+            <div class="cal-board-title">
+              <h3 id="calMonthTitle">Tháng 2 / 2027</h3>
+              <span id="calLunarSpan"></span>
+            </div>
+            <button class="z-btn" type="button" id="calNextMonth">Tháng sau ›</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="sun">CN</span>
+          </div>
+          <div class="cal-days" id="calDaysGrid"></div>
+          <div class="cal-legend">
+            <span><i class="cal-gio-tag">🕯️ Giỗ</i> Ngày Giỗ gia đình</span>
+            <span><i class="cal-dot mr"></i> Mùng 1 / Ngày Rằm</span>
+            <span><i class="cal-dot hol"></i> Ngày lễ</span>
+            <span><i class="cal-dot hd"></i> Hoàng Đạo</span>
+          </div>
+        </div>
+
+        <aside class="cal-day-card" id="calDayCard">
+          <div class="cal-bloc-top">
+            <div class="cal-bloc-my" id="calBlocMY">THÁNG 2 · NĂM 2027</div>
+            <div class="cal-bloc-bigday" id="calBlocDay">20</div>
+            <div class="cal-bloc-wd" id="calBlocWD">Thứ Bảy</div>
+          </div>
+          <div class="cal-bloc-body">
+            <div class="cal-lunar-box">
+              <div class="cal-lunar-main" id="calBlocLunar">Ngày 15 tháng Giêng năm Đinh Mùi</div>
+              <div class="cal-lunar-canchi" id="calBlocCanChi"></div>
+              <span class="cal-ausp-badge good" id="calBlocAusp"></span>
+            </div>
+            <div id="calBlocGioSlot"></div>
+            <ul class="cal-event-list" id="calBlocEvents"></ul>
+            <div class="cal-hours-box">
+              <div class="cal-hours-title">Giờ Hoàng Đạo trong ngày</div>
+              <div class="cal-hours-text" id="calBlocHours"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -2233,9 +2810,9 @@
     <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     <span>Xưng hô</span>
   </button>
-  <button class="mbn-btn" data-tab="gio">
+  <button class="mbn-btn" data-tab="calendar">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-    <span>Lịch giỗ</span>
+    <span>Lịch 2027</span>
   </button>
   <button class="mbn-btn" data-tab="worship">
     <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -2886,6 +3463,7 @@
     list: document.getElementById('panel-list'),
     kinship: document.getElementById('panel-kinship'),
     gio: document.getElementById('panel-gio'),
+    calendar: document.getElementById('panel-calendar'),
     worship: document.getElementById('panel-worship'),
     downloads: document.getElementById('panel-downloads'),
   };
@@ -3599,6 +4177,372 @@
   loadWorshipPrefs();
   applyWorshipDisplay();
   renderPrayer();
+
+  // ===== PERPETUAL CALENDAR 2027 (LỊCH VẠN NIÊN + NGÀY GIỖ) =====
+  const CAN_G = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+  const CHI_T = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+  const GIO_HD_MAP = {
+    0: ['Tý (23–1h)', 'Sửu (1–3h)', 'Mão (5–7h)', 'Ngọ (11–13h)', 'Thân (15–17h)', 'Dậu (17–19h)'],
+    1: ['Dần (3–5h)', 'Mão (5–7h)', 'Tỵ (9–11h)', 'Thân (15–17h)', 'Tuất (19–21h)', 'Hợi (21–23h)'],
+    2: ['Tý (23–1h)', 'Sửu (1–3h)', 'Thìn (7–9h)', 'Tỵ (9–11h)', 'Mùi (13–15h)', 'Tuất (19–21h)'],
+    3: ['Tý (23–1h)', 'Dần (3–5h)', 'Mão (5–7h)', 'Ngọ (11–13h)', 'Mùi (13–15h)', 'Dậu (17–19h)'],
+    4: ['Dần (3–5h)', 'Thìn (7–9h)', 'Tỵ (9–11h)', 'Thân (15–17h)', 'Dậu (17–19h)', 'Hợi (21–23h)'],
+    5: ['Sửu (1–3h)', 'Thìn (7–9h)', 'Ngọ (11–13h)', 'Mùi (13–15h)', 'Tuất (19–21h)', 'Hợi (21–23h)']
+  };
+  const DAY_STARS = [
+    { name: 'Thanh Long', good: true },
+    { name: 'Minh Đường', good: true },
+    { name: 'Thiên Hình', good: false },
+    { name: 'Chu Tước', good: false },
+    { name: 'Kim Quỹ', good: true },
+    { name: 'Bảo Quang', good: true },
+    { name: 'Bạch Hổ', good: false },
+    { name: 'Ngọc Đường', good: true },
+    { name: 'Thiên Lao', good: false },
+    { name: 'Nguyên Vũ', good: false },
+    { name: 'Tư Mệnh', good: true },
+    { name: 'Câu Trần', good: false }
+  ];
+  const LUNAR_MONTH_NAMES = ['', 'Giêng', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', 'Chạp'];
+  const SOLAR_HOLIDAYS = {
+    '1-1': 'Tết Dương Lịch',
+    '30-4': 'Giải phóng miền Nam (30/4)',
+    '1-5': 'Quốc tế Lao động (1/5)',
+    '2-9': 'Quốc khánh Việt Nam (2/9)',
+    '20-10': 'Ngày Phụ nữ Việt Nam',
+    '20-11': 'Ngày Nhà giáo Việt Nam'
+  };
+  const LUNAR_HOLIDAYS = {
+    '1-1': { name: 'Mùng 1 Tết Nguyên Đán', prayer: 'mung1_tet' },
+    '2-1': { name: 'Mùng 2 Tết Nguyên Đán', prayer: null },
+    '3-1': { name: 'Mùng 3 Tết Nguyên Đán (Lễ Hóa Vàng)', prayer: 'hoa_vang' },
+    '15-1': { name: 'Rằm Tháng Giêng (Tết Nguyên Tiêu)', prayer: 'ram_thang_gieng' },
+    '10-3': { name: 'Giỗ Tổ Hùng Vương', prayer: null },
+    '15-4': { name: 'Lễ Phật Đản', prayer: 'mung1_ram' },
+    '5-5': { name: 'Tết Đoan Ngọ', prayer: 'doan_ngo' },
+    '15-7': { name: 'Rằm Tháng 7 (Lễ Vu Lan)', prayer: 'ram_thang_7' },
+    '15-8': { name: 'Tết Trung Thu', prayer: 'doan_ngo' },
+    '23-12': { name: 'Ông Công – Ông Táo chầu Trời', prayer: 'ong_tao' }
+  };
+
+  function getDayCanChi(dd, mm, yy) {
+    const jd = jdFromDate(dd, mm, yy);
+    const can = CAN_G[(jd + 9) % 10];
+    const chiIdx = (jd + 1) % 12;
+    return { text: `${can} ${CHI_T[chiIdx]}`, chiIdx, jd };
+  }
+  function getMonthCanChi(lm, ly) {
+    return `${CAN_G[(ly * 12 + lm + 3) % 10]} ${CHI_T[(lm + 1) % 12]}`;
+  }
+  function getDayStar(lm, chiIdx) {
+    const startChi = ((lm - 1) % 6) * 2;
+    const offset = (chiIdx - startChi + 12) % 12;
+    return DAY_STARS[offset];
+  }
+  function isLastDayOfLunarYear(dd, mm, yy) {
+    const [ld, lm] = convertSolar2Lunar(dd, mm, yy, 7);
+    if (lm !== 12 || ld < 29) return false;
+    const next = new Date(yy, mm - 1, dd + 1);
+    const [nld, nlm] = convertSolar2Lunar(next.getDate(), next.getMonth() + 1, next.getFullYear(), 7);
+    return nld === 1 && nlm === 1;
+  }
+
+  function openPrayerForOccasion(occKey, gioItem) {
+    wActiveOcc = occKey;
+    wOccBtns.forEach(b => b.classList.toggle('active', b.dataset.occ === occKey));
+    if (gioItem) {
+      wfGioTen.value = gioItem.title.replace(/^Giỗ\s+/i, '');
+      wfGioNgayMat.value = `${pad2(gioItem.day)}/${pad2(gioItem.month)} Âm lịch (${gioItem.lunarNote})`;
+      saveUserInfo();
+    }
+    renderPrayer();
+    switchTab('worship');
+  }
+
+  function initPerpetualCalendar() {
+    let calYear = 2027;
+    let calMonth = 2; // Default to Feb 2027 (Tết Đinh Mùi + Giỗ Cụ Kí Tiên 20/02)
+    let selDate = { y: 2027, m: 2, d: 20 };
+
+    const todayObj = new Date();
+    const tY = todayObj.getFullYear(), tM = todayObj.getMonth() + 1, tD = todayObj.getDate();
+
+    function getGioEntriesForSolarYear(sy) {
+      const map = new Map(); // 'YYYY-MM-DD' -> [gioEntry]
+      const list = [];
+      GIO_LIST.forEach(item => {
+        for (const ly of [sy - 1, sy, sy + 1]) {
+          const [sd, sm, syear] = convertLunar2Solar(item.day, item.month, ly, 0, 7);
+          if (syear === sy) {
+            const key = `${syear}-${pad2(sm)}-${pad2(sd)}`;
+            const entry = { item, ly, sd, sm, sy: syear, key };
+            list.push(entry);
+            if (!map.has(key)) map.set(key, []);
+            map.get(key).push(entry);
+          }
+        }
+      });
+      list.sort((a, b) => a.sm - b.sm || a.sd - b.sd);
+      return { map, list };
+    }
+
+    function renderYearChrome() {
+      const canChi = getCanChiYear(calYear);
+      document.getElementById('calYearTitle').textContent = `LỊCH VẠN NIÊN ${calYear} · ${canChi.toUpperCase()}`;
+      document.getElementById('calPrevYear').textContent = `‹ ${calYear - 1}`;
+      document.getElementById('calNextYear').textContent = `${calYear + 1} ›`;
+
+      const { list } = getGioEntriesForSolarYear(calYear);
+      const gioMonths = new Set(list.map(e => e.sm));
+
+      // Render 4 Ngày Giỗ quick-jump pills
+      const strip = document.getElementById('calGioStrip');
+      strip.innerHTML = '';
+      list.forEach(entry => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSel = selDate.y === entry.sy && selDate.m === entry.sm && selDate.d === entry.sd;
+        btn.className = 'cal-gio-pill' + (isSel ? ' active-gio' : '');
+        const wd = WEEKDAYS[new Date(entry.sy, entry.sm - 1, entry.sd).getDay()];
+        btn.innerHTML = `
+          <div>
+            <div class="cal-gio-pill-name">🕯️ ${entry.item.title}</div>
+            <div class="cal-gio-pill-dates">${wd}, ${pad2(entry.sd)}/${pad2(entry.sm)}/${entry.sy} DL</div>
+          </div>
+          <span class="cal-gio-pill-badge">${pad2(entry.item.day)}/${pad2(entry.item.month)}<br>ÂL</span>
+        `;
+        btn.addEventListener('click', () => {
+          calYear = entry.sy;
+          calMonth = entry.sm;
+          selDate = { y: entry.sy, m: entry.sm, d: entry.sd };
+          renderAllCal();
+        });
+        strip.appendChild(btn);
+      });
+
+      // Render 12-month buttons
+      const mStrip = document.getElementById('calMonthStrip');
+      mStrip.innerHTML = '';
+      for (let m = 1; m <= 12; m++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cal-m-btn' + (m === calMonth ? ' active' : '') + (gioMonths.has(m) ? ' has-gio' : '');
+        b.textContent = `Th ${m}`;
+        if (gioMonths.has(m)) b.title = `Tháng ${m}/${calYear} có Ngày Giỗ gia đình`;
+        b.addEventListener('click', () => {
+          calMonth = m;
+          const firstGioInM = list.find(e => e.sm === m);
+          if (firstGioInM) selDate = { y: calYear, m, d: firstGioInM.sd };
+          else selDate = { y: calYear, m, d: (calYear === tY && m === tM) ? tD : 1 };
+          renderAllCal();
+        });
+        mStrip.appendChild(b);
+      }
+    }
+
+    function renderMonthGrid() {
+      const { map: gioMap } = getGioEntriesForSolarYear(calYear);
+      const firstDate = new Date(calYear, calMonth - 1, 1);
+      const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+      const firstLunar = convertSolar2Lunar(1, calMonth, calYear, 7);
+      const lastLunar = convertSolar2Lunar(daysInMonth, calMonth, calYear, 7);
+
+      document.getElementById('calMonthTitle').textContent = `Tháng ${calMonth} năm ${calYear}`;
+      const lStart = `Tháng ${LUNAR_MONTH_NAMES[firstLunar[1]]}${firstLunar[3] ? ' nhuận' : ''} (${getCanChiYear(firstLunar[2])})`;
+      const lEnd = `Tháng ${LUNAR_MONTH_NAMES[lastLunar[1]]}${lastLunar[3] ? ' nhuận' : ''} (${getCanChiYear(lastLunar[2])})`;
+      document.getElementById('calLunarSpan').textContent = (lStart === lEnd) ? lStart : `${lStart} – ${lEnd}`;
+
+      // Start Monday (Mon=0..Sun=6)
+      const startDow = (firstDate.getDay() + 6) % 7;
+      const prevMonthDays = new Date(calYear, calMonth - 1, 0).getDate();
+      const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
+
+      const grid = document.getElementById('calDaysGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < totalCells; i++) {
+        let cellY = calYear, cellM = calMonth, cellD = 1, other = false;
+        if (i < startDow) {
+          other = true;
+          cellD = prevMonthDays - startDow + 1 + i;
+          cellM = calMonth - 1;
+          if (cellM < 1) { cellM = 12; cellY--; }
+        } else if (i >= startDow + daysInMonth) {
+          other = true;
+          cellD = i - (startDow + daysInMonth) + 1;
+          cellM = calMonth + 1;
+          if (cellM > 12) { cellM = 1; cellY++; }
+        } else {
+          cellD = i - startDow + 1;
+        }
+
+        const [ld, lm, ly, leap] = convertSolar2Lunar(cellD, cellM, cellY, 7);
+        const dow = new Date(cellY, cellM - 1, cellD).getDay();
+        const key = `${cellY}-${pad2(cellM)}-${pad2(cellD)}`;
+        const gios = (!other && gioMap.get(key)) || [];
+        const dayCC = getDayCanChi(cellD, cellM, cellY);
+        const star = getDayStar(lm, dayCC.chiIdx);
+        const isHoliday = Boolean(SOLAR_HOLIDAYS[`${cellD}-${cellM}`] || (!leap && LUNAR_HOLIDAYS[`${ld}-${lm}`]) || isLastDayOfLunarYear(cellD, cellM, cellY));
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'cal-cell';
+        if (other) cls += ' other-month';
+        if (dow === 0) cls += ' is-sun';
+        else if (dow === 6) cls += ' is-sat';
+        if (cellY === tY && cellM === tM && cellD === tD) cls += ' is-today';
+        if (ld === 1) cls += ' is-mung1';
+        if (ld === 15) cls += ' is-ram';
+        if (gios.length > 0) cls += ' is-gio';
+        if (selDate.y === cellY && selDate.m === cellM && selDate.d === cellD) cls += ' selected';
+        btn.className = cls;
+
+        const lunarLabel = (ld === 1) ? `1/${lm}${leap ? 'N' : ''}` : `${ld}`;
+        let tagsHtml = '';
+        if (gios.length > 0) {
+          tagsHtml = `<span class="cal-gio-tag">🕯️ Giỗ</span>`;
+        } else {
+          if (ld === 1 || ld === 15) tagsHtml += '<i class="cal-dot mr" title="Mùng 1 / Rằm"></i>';
+          if (isHoliday) tagsHtml += '<i class="cal-dot hol" title="Ngày lễ"></i>';
+          if (star.good) tagsHtml += '<i class="cal-dot hd" title="Ngày Hoàng Đạo"></i>';
+        }
+
+        btn.innerHTML = `
+          <span class="cal-solar">${cellD}</span>
+          <span class="cal-lunar">${lunarLabel}</span>
+          <span class="cal-tags">${tagsHtml}</span>
+        `;
+        btn.addEventListener('click', () => {
+          calYear = cellY;
+          calMonth = cellM;
+          selDate = { y: cellY, m: cellM, d: cellD };
+          renderAllCal();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderDayDetail() {
+      const { y, m, d } = selDate;
+      const dt = new Date(y, m - 1, d);
+      const wd = WEEKDAYS[dt.getDay()];
+      const [ld, lm, ly, leap] = convertSolar2Lunar(d, m, y, 7);
+      const dayCC = getDayCanChi(d, m, y);
+      const monthCC = getMonthCanChi(lm, ly);
+      const yearCC = getCanChiYear(ly);
+      const star = getDayStar(lm, dayCC.chiIdx);
+      const goodHours = GIO_HD_MAP[dayCC.chiIdx % 6];
+
+      document.getElementById('calBlocMY').textContent = `THÁNG ${m} · NĂM ${y}`;
+      document.getElementById('calBlocDay').textContent = d;
+      document.getElementById('calBlocWD').textContent = wd;
+      document.getElementById('calBlocLunar').textContent =
+        `Ngày ${ld} tháng ${LUNAR_MONTH_NAMES[lm]}${leap ? ' nhuận' : ''} năm ${yearCC}`;
+      document.getElementById('calBlocCanChi').textContent =
+        `Ngày ${dayCC.text} · Tháng ${monthCC} · Năm ${yearCC}`;
+
+      const auspEl = document.getElementById('calBlocAusp');
+      auspEl.className = 'cal-ausp-badge ' + (star.good ? 'good' : 'bad');
+      auspEl.textContent = star.good ? `★ Ngày Hoàng Đạo (${star.name})` : `○ Ngày Hắc Đạo (${star.name})`;
+
+      document.getElementById('calBlocHours').textContent = goodHours.join(' · ');
+
+      // Family Ngày Giỗ check
+      const { map: gioMap } = getGioEntriesForSolarYear(y);
+      const key = `${y}-${pad2(m)}-${pad2(d)}`;
+      const gios = gioMap.get(key) || [];
+      const gioSlot = document.getElementById('calBlocGioSlot');
+      gioSlot.innerHTML = '';
+      gios.forEach(entry => {
+        const box = document.createElement('div');
+        box.className = 'cal-gio-alert';
+        box.innerHTML = `
+          <div class="cal-gio-alert-kicker">🕯️ Ngày Giỗ Chi Họ Nguyễn Phúc</div>
+          <h4>${entry.item.title}</h4>
+          <p>${entry.item.sub} (${pad2(entry.item.day)}/${pad2(entry.item.month)} Âm lịch)</p>
+          <div class="cal-gio-alert-actions">
+            <button type="button" class="cal-alert-btn primary">🙏 Mở Văn Khấn Cúng Giỗ</button>
+            <button type="button" class="cal-alert-btn secondary">+ Lưu lịch (.ics)</button>
+          </div>
+        `;
+        box.querySelector('.primary').addEventListener('click', () => openPrayerForOccasion('gio', entry.item));
+        box.querySelector('.secondary').addEventListener('click', () => downloadGioIcs(entry.item, entry.sd, entry.sm, entry.sy));
+        gioSlot.appendChild(box);
+      });
+
+      // Holidays & Mùng 1 / Rằm events
+      const evList = document.getElementById('calBlocEvents');
+      evList.innerHTML = '';
+      const events = [];
+      const sHol = SOLAR_HOLIDAYS[`${d}-${m}`];
+      if (sHol) events.push({ name: `🎉 ${sHol}`, prayer: null });
+      const lHol = !leap && LUNAR_HOLIDAYS[`${ld}-${lm}`];
+      if (lHol) events.push({ name: `🏮 ${lHol.name}`, prayer: lHol.prayer });
+      if (isLastDayOfLunarYear(d, m, y)) {
+        events.push({ name: '🎆 Chiều Tất Niên & Đêm Giao Thừa', prayer: 'tat_nien' });
+        events.push({ name: '✨ Lễ Cúng Giao Thừa', prayer: 'giao_thua' });
+      }
+      if (ld === 1 && lm !== 1) events.push({ name: '🌕 Ngày Mùng 1 Âm lịch (Ngày Sóc)', prayer: 'mung1_ram' });
+      if (ld === 15 && !lHol) events.push({ name: '🌕 Ngày Rằm Âm lịch (Ngày Vọng)', prayer: 'mung1_ram' });
+
+      events.forEach(ev => {
+        const li = document.createElement('li');
+        li.className = 'cal-event-item';
+        li.innerHTML = `<span>${ev.name}</span>`;
+        if (ev.prayer) {
+          const pb = document.createElement('button');
+          pb.type = 'button';
+          pb.className = 'cal-event-pray-btn';
+          pb.textContent = '🙏 Văn khấn';
+          pb.addEventListener('click', () => openPrayerForOccasion(ev.prayer, null));
+          li.appendChild(pb);
+        }
+        evList.appendChild(li);
+      });
+    }
+
+    function renderAllCal() {
+      renderYearChrome();
+      renderMonthGrid();
+      renderDayDetail();
+    }
+
+    document.getElementById('calPrevYear').addEventListener('click', () => {
+      calYear = Math.max(2000, calYear - 1);
+      selDate = { y: calYear, m: calMonth, d: 1 };
+      renderAllCal();
+    });
+    document.getElementById('calNextYear').addEventListener('click', () => {
+      calYear = Math.min(2099, calYear + 1);
+      selDate = { y: calYear, m: calMonth, d: 1 };
+      renderAllCal();
+    });
+    document.getElementById('calPrevMonth').addEventListener('click', () => {
+      calMonth--;
+      if (calMonth < 1) { calMonth = 12; calYear = Math.max(2000, calYear - 1); }
+      selDate = { y: calYear, m: calMonth, d: 1 };
+      renderAllCal();
+    });
+    document.getElementById('calNextMonth').addEventListener('click', () => {
+      calMonth++;
+      if (calMonth > 12) { calMonth = 1; calYear = Math.min(2099, calYear + 1); }
+      selDate = { y: calYear, m: calMonth, d: 1 };
+      renderAllCal();
+    });
+    document.getElementById('calJumpToday').addEventListener('click', () => {
+      calYear = tY; calMonth = tM; selDate = { y: tY, m: tM, d: tD };
+      renderAllCal();
+    });
+    document.getElementById('calJump2027').addEventListener('click', () => {
+      calYear = 2027; calMonth = 2; selDate = { y: 2027, m: 2, d: 20 };
+      renderAllCal();
+    });
+    document.getElementById('calOpenGioTab').addEventListener('click', () => switchTab('gio'));
+    document.getElementById('gioOpenCalBtn').addEventListener('click', () => switchTab('calendar'));
+
+    renderAllCal();
+  }
+  initPerpetualCalendar();
 })();
 </script>
 </body>
