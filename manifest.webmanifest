@@ -1,0 +1,33 @@
+{
+  "name": "Phả Hệ Chi Họ Nguyễn Phúc",
+  "short_name": "Nguyễn Phúc",
+  "description": "Phả đồ truyền thống, tra cứu xưng hô, lịch vạn niên & văn khấn Chi họ Nguyễn Phúc — dùng được cả khi ngoại tuyến.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#240505",
+  "theme_color": "#380909",
+  "lang": "vi",
+  "categories": ["lifestyle", "books", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

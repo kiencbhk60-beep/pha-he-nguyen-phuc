@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#380909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nguyễn Phúc">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <title>Phả Hệ Chi Họ Nguyễn Phúc</title>
 <meta name="description" content="Phả đồ truyền thống Chi họ Nguyễn Phúc – Gia đình cụ Ông Nguyễn Phúc Thành Đạt và cụ Bà Vũ Thị Phương Loan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1943,6 +1950,155 @@
     transition: width 0.15s ease;
   }
 
+  /* ===== PWA OFFLINE BANNER & INSTALL GUIDE MODAL ===== */
+  .offline-banner {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #6b1111, #8e1818, #6b1111);
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold-soft);
+    padding: 7px 14px;
+    font-size: 12.2px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .offline-banner.visible { display: flex; }
+
+  .pwa-install-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(154, 18, 18, 0.96), rgba(84, 10, 10, 0.96));
+    border: 1.8px solid var(--gold);
+    border-radius: 13px;
+    padding: 13px 14px;
+    color: var(--cream);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  }
+  .pwa-install-card img {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  }
+  .pwa-install-card h4 {
+    margin: 0 0 2px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 15px;
+    color: var(--gold);
+  }
+  .pwa-install-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--cream);
+    opacity: 0.9;
+  }
+  .pwa-offline-chip {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b7f5c9;
+    background: rgba(24, 92, 46, 0.55);
+    border: 1px solid rgba(110, 231, 148, 0.4);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .pwa-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    background: rgba(0, 0, 0, 0.72);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .pwa-modal-backdrop.open { display: flex; }
+  .pwa-modal {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, #520c0c, #2f0505);
+    border: 1.8px solid var(--gold-soft);
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+  }
+  .pwa-modal-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-gold);
+  }
+  .pwa-modal-head img {
+    width: 54px;
+    height: 54px;
+    border-radius: 13px;
+    flex-shrink: 0;
+  }
+  .pwa-modal-head h3 {
+    margin: 0 0 2px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 16.5px;
+    color: var(--gold);
+  }
+  .pwa-modal-head p { margin: 0; font-size: 12.2px; color: var(--muted); }
+  .pwa-steps {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13.5px;
+    color: var(--cream);
+  }
+  .pwa-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: rgba(34, 4, 4, 0.62);
+    border: 1px solid rgba(245, 200, 87, 0.25);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .pwa-step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: #2b0505;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .pwa-modal-close {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--gold-soft);
+    background: linear-gradient(135deg, #d89b28, #b57712);
+    color: #2b0505;
+    font-family: inherit;
+    font-size: 13.8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   /* ===== MOBILE-FIRST APP EXPERIENCE (<= 768px) ===== */
   @media (max-width: 768px) {
     body {
@@ -2613,6 +2769,10 @@
 </head>
 <body>
 
+<div class="offline-banner" id="offlineBanner" role="status">
+  <span>📡 Đang ở chế độ ngoại tuyến (Offline) — Phả đồ, Lịch âm &amp; Văn khấn vẫn dùng bình thường</span>
+</div>
+
 <div class="container">
   <!-- COMPACT STICKY MOBILE HEADER -->
   <div class="mobile-header">
@@ -2638,6 +2798,7 @@
       <button class="gio-top-pill" id="desktopNextGioPill">Đang tính lịch ngày giỗ sắp tới...</button>
     </div>
     <div class="actions">
+      <button class="btn" type="button" id="desktopInstallAppBtn">📲 Cài thành App</button>
       <a class="btn" href="pha-do-nguyen-phuc-truyen-thong.png" download>Tải ảnh PNG (HD)</a>
       <a class="btn" href="pha-do-nguyen-phuc-truyen-thong.pdf" download>Tải PDF đóng khung</a>
       <button class="btn primary" onclick="window.print()">In trực tiếp</button>
@@ -3334,6 +3495,15 @@
   <!-- TAB 5 (MOBILE ONLY): DOWNLOADS & SHARE -->
   <section class="panel mobile-download-panel" id="panel-downloads">
     <div class="dl-card-list">
+      <button type="button" class="pwa-install-card" id="mobileInstallAppBtn">
+        <img src="./icons/icon-192.png" alt="Biểu tượng App Nguyễn Phúc">
+        <div style="flex:1;min-width:0;">
+          <h4 id="mobileInstallTitle">📲 Cài thành App trên điện thoại</h4>
+          <p id="mobileInstallDesc">Thêm biểu tượng Nguyễn Phúc ra màn hình chính, mở 1 chạm cả khi mất mạng</p>
+          <span class="pwa-offline-chip" id="offlineReadyChip" style="display:none;">✓ Đã lưu sẵn ngoại tuyến (Offline)</span>
+        </div>
+        <span class="dl-arrow">›</span>
+      </button>
       <button class="dl-card" id="dlOpenLightbox">
         <div>
           <h4>Xem Phả Đồ toàn màn hình</h4>
@@ -3425,6 +3595,21 @@
   </div>
   <div class="lb-body" id="lbBody">
     <img id="lbImg" src="pha-do-nguyen-phuc-truyen-thong.png" alt="Phả đồ truyền thống Chi họ Nguyễn Phúc" style="width: 1400px;">
+  </div>
+</div>
+
+<!-- PWA INSTALL GUIDE MODAL (iPhone Safari / Android Chrome) -->
+<div class="pwa-modal-backdrop" id="pwaGuideBackdrop">
+  <div class="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+    <div class="pwa-modal-head">
+      <img src="./icons/icon-192.png" alt="Biểu tượng App Nguyễn Phúc">
+      <div>
+        <h3 id="pwaModalTitle">Cài App “Nguyễn Phúc”</h3>
+        <p>Mở 1 chạm ngay trên màn hình chính · Dùng được khi mất mạng</p>
+      </div>
+    </div>
+    <ol class="pwa-steps" id="pwaStepsList"></ol>
+    <button type="button" class="pwa-modal-close" id="pwaModalClose">Đã hiểu · Đóng</button>
   </div>
 </div>
 
@@ -5338,6 +5523,96 @@
       });
     }
     renderFeed();
+  })();
+
+  // ===== PWA: SERVICE WORKER (OFFLINE) + ADD TO HOME SCREEN =====
+  (function initPwa() {
+    const offlineBanner = document.getElementById('offlineBanner');
+    const offlineChip = document.getElementById('offlineReadyChip');
+    const mobileBtn = document.getElementById('mobileInstallAppBtn');
+    const mobileTitle = document.getElementById('mobileInstallTitle');
+    const mobileDesc = document.getElementById('mobileInstallDesc');
+    const desktopBtn = document.getElementById('desktopInstallAppBtn');
+    const guideBg = document.getElementById('pwaGuideBackdrop');
+    const stepsEl = document.getElementById('pwaStepsList');
+    const closeBtn = document.getElementById('pwaModalClose');
+
+    function updateOnlineStatus() {
+      if (offlineBanner) offlineBanner.classList.toggle('visible', !navigator.onLine);
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    let deferredPrompt = null;
+
+    function markInstalled() {
+      if (desktopBtn) desktopBtn.style.display = 'none';
+      if (mobileTitle) mobileTitle.textContent = '✓ Đã cài App Nguyễn Phúc';
+      if (mobileDesc) mobileDesc.textContent = 'Bạn đang mở trực tiếp từ biểu tượng trên màn hình chính';
+    }
+    if (isStandalone) markInstalled();
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (mobileTitle && !isStandalone) mobileTitle.textContent = '📲 Cài App ngay (1 chạm)';
+      if (desktopBtn && !isStandalone) desktopBtn.textContent = '📲 Cài App ngay';
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      markInstalled();
+    });
+
+    function openInstallGuide() {
+      const steps = isIOS
+        ? [
+            'Mở trang này bằng trình duyệt <strong>Safari</strong> trên iPhone / iPad.',
+            'Chạm vào nút <strong>Chia sẻ (biểu tượng ô vuông có mũi tên lên ⬆️)</strong> ở thanh dưới cùng.',
+            'Cuộn xuống chọn <strong>“Thêm vào MH chính” (Add to Home Screen)</strong> rồi bấm <strong>Thêm</strong>.'
+          ]
+        : [
+            'Mở trang này bằng trình duyệt <strong>Chrome</strong> hoặc <strong>Edge</strong>.',
+            'Chạm biểu tượng <strong>⋮ (3 chấm)</strong> ở góc trên bên phải trình duyệt.',
+            'Chọn <strong>“Cài đặt ứng dụng”</strong> hoặc <strong>“Thêm vào màn hình chính”</strong> rồi bấm <strong>Cài đặt</strong>.'
+          ];
+      stepsEl.innerHTML = steps.map((txt, i) =>
+        `<li><span class="pwa-step-num">${i + 1}</span><span>${txt}</span></li>`
+      ).join('');
+      guideBg.classList.add('open');
+    }
+
+    async function handleInstallClick() {
+      if (isStandalone) return;
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+          const choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') markInstalled();
+        } catch (e) {}
+        deferredPrompt = null;
+      } else {
+        openInstallGuide();
+      }
+    }
+
+    if (mobileBtn) mobileBtn.addEventListener('click', handleInstallClick);
+    if (desktopBtn) desktopBtn.addEventListener('click', handleInstallClick);
+    if (closeBtn) closeBtn.addEventListener('click', () => guideBg.classList.remove('open'));
+    if (guideBg) guideBg.addEventListener('click', e => { if (e.target === guideBg) guideBg.classList.remove('open'); });
+
+    // Register Service Worker for Offline support (works on HTTPS / localhost)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(() => {
+          return navigator.serviceWorker.ready;
+        }).then(() => {
+          if (offlineChip) offlineChip.style.display = 'inline-block';
+        }).catch(() => {});
+      });
+    }
   })();
 })();
 </script>
