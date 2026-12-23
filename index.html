@@ -779,42 +779,105 @@
     --w-font-size: 19px;
   }
   .worship-controls {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    background: rgba(56, 9, 9, 0.94);
+    gap: 8px;
+    background: rgba(56, 9, 9, 0.96);
     border: 1px solid var(--border-gold);
     border-radius: 12px;
-    padding: 10px 14px;
+    padding: 7px 10px;
     margin-bottom: 12px;
+    z-index: 35;
   }
-  .w-bar-title {
+  .w-dropdown-wrap {
+    position: relative;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .w-dropdown-trigger {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    background: rgba(124, 15, 15, 0.85);
+    color: var(--gold);
+    border: 1px solid var(--border-gold-strong);
+    border-radius: 9px;
+    padding: 7px 12px;
     font-family: 'Noto Serif', Georgia, serif;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .w-dropdown-trigger:hover { background: #8f1414; border-color: var(--gold); }
+  .w-dropdown-arrow {
+    display: inline-flex;
+    font-size: 12px;
+    transition: transform 0.18s ease;
     color: var(--gold);
   }
+  .w-dropdown-wrap.open .w-dropdown-arrow { transform: rotate(180deg); }
+  .w-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    width: min(360px, calc(100vw - 26px));
+    max-height: 68vh;
+    overflow-y: auto;
+    background: #330606;
+    border: 1.5px solid var(--gold-soft);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    z-index: 60;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .w-dropdown-wrap.open .w-dropdown-menu { display: flex; }
+  .w-menu-sep {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    padding: 6px 10px 3px;
+    border-top: 1px dashed rgba(245, 200, 87, 0.28);
+    margin-top: 3px;
+  }
+  .w-menu-sep:first-child { border-top: none; margin-top: 0; padding-top: 4px; }
   .w-reader-tools {
-    display: flex;
-    flex-wrap: wrap;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
+    flex-shrink: 0;
+    background: rgba(34, 4, 4, 0.65);
+    border: 1px solid rgba(245, 200, 87, 0.28);
+    border-radius: 9px;
+    padding: 3px;
   }
   .w-tool-btn {
     background: #6a0f0f;
     color: var(--gold);
-    border: 1px solid var(--border-gold);
-    border-radius: 8px;
-    padding: 6px 10px;
+    border: 1px solid rgba(245, 200, 87, 0.35);
+    border-radius: 6px;
+    padding: 4px 8px;
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 3px;
+    line-height: 1.2;
+    min-height: 28px;
   }
   .w-tool-btn:hover { background: #8c1414; border-color: var(--gold); }
   .w-tool-btn.active {
@@ -823,12 +886,13 @@
     border-color: #fff5d6;
   }
   .w-size-tag {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
-    min-width: 38px;
+    min-width: 24px;
     text-align: center;
     font-weight: 600;
   }
+  .w-theme-label { display: inline; }
   .w-sheet {
     background: rgba(56, 9, 9, 0.9);
     border: 1.5px solid var(--border-gold);
@@ -862,13 +926,18 @@
   .worship-wrap.paper-mode .w-sheet-title { color: #8b1212; }
   .w-sheet-sub { margin: 0; font-size: 0.8em; color: var(--muted); }
   .worship-wrap.paper-mode .w-sheet-sub { color: #5c4332; }
-  .w-occ-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
   .w-occ-btn {
-    background: rgba(77, 13, 13, 0.82);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    background: rgba(77, 13, 13, 0.68);
     color: var(--cream);
-    border: 1px solid var(--border-gold);
-    border-radius: 9px;
-    padding: 7px 12px;
+    border: 1px solid rgba(245, 200, 87, 0.22);
+    border-radius: 8px;
+    padding: 9px 11px;
     font-family: inherit;
     font-size: 13px;
     font-weight: 500;
@@ -880,6 +949,16 @@
     background: var(--gold-soft);
     color: #2b0505;
     border-color: var(--gold);
+    font-weight: 700;
+  }
+  .w-occ-time {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .w-occ-btn.active .w-occ-time {
+    color: #4a0a0a;
     font-weight: 700;
   }
   /* ===== PRAYER INFO FORM CARD (NHẬP THÔNG TIN VÀO BÀI KHẤN) ===== */
@@ -2004,22 +2083,31 @@
 
     /* Prayer reader on mobile */
     .worship-controls {
-      padding: 9px 11px;
-      gap: 8px;
+      padding: 6px 8px;
+      gap: 6px;
       position: sticky;
       top: 58px;
-      z-index: 30;
+      z-index: 35;
     }
-    .w-bar-title { font-size: 13.5px; }
-    .w-reader-tools { width: 100%; justify-content: space-between; }
-    .w-occ-strip {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
+    .w-dropdown-trigger {
+      font-size: 13px;
+      padding: 6px 10px;
+      gap: 5px;
     }
-    .w-occ-strip::-webkit-scrollbar { display: none; }
-    .w-occ-btn { flex: 0 0 auto; white-space: nowrap; }
+    .w-reader-tools {
+      gap: 3px;
+      padding: 2px;
+    }
+    .w-tool-btn {
+      padding: 4px 7px;
+      font-size: 11.5px;
+      min-height: 28px;
+    }
+    .w-size-tag {
+      font-size: 11px;
+      min-width: 20px;
+    }
+    .w-theme-label { display: none; }
     .w-sheet { padding: 16px 15px; border-radius: 12px; }
     .w-form-card { padding: 15px 14px; border-radius: 12px; }
     .w-form-title { font-size: 16.5px; }
@@ -2669,27 +2757,33 @@
   <section class="panel" id="panel-worship">
     <div class="worship-wrap paper-mode" id="worshipWrap">
       <div class="worship-controls">
-        <span class="w-bar-title">🙏 Mẫu Văn Khấn (11 dịp)</span>
-        <div class="w-reader-tools">
-          <button class="w-tool-btn" id="wFontDec" title="Thu nhỏ chữ">A−</button>
-          <span class="w-size-tag" id="wFontLabel">19px</span>
-          <button class="w-tool-btn" id="wFontInc" title="Phóng to chữ">A+</button>
-          <button class="w-tool-btn active" id="wThemeToggle" title="Đổi nền đọc sáng / tối">☀️ Giấy sáng</button>
+        <div class="w-dropdown-wrap" id="wDropdownWrap">
+          <button type="button" class="w-dropdown-trigger" id="wDropdownBtn" aria-expanded="false" aria-haspopup="listbox">
+            <span>Tổng hợp văn khấn</span>
+            <span class="w-dropdown-arrow">▾</span>
+          </button>
+          <div class="w-dropdown-menu" id="wOccStrip" role="listbox" aria-label="Tổng hợp văn khấn theo thứ tự từ đầu năm đến cuối năm">
+            <div class="w-menu-sep">Theo lịch từ đầu năm → cuối năm</div>
+            <button type="button" class="w-occ-btn" data-occ="mung1_tet"><span>1. Mùng 1 Tết (Tân Niên)</span><span class="w-occ-time">01/01 ÂL</span></button>
+            <button type="button" class="w-occ-btn" data-occ="hoa_vang"><span>2. Lễ Hóa Vàng (Tạ Tết)</span><span class="w-occ-time">03/01 ÂL</span></button>
+            <button type="button" class="w-occ-btn" data-occ="ram_thang_gieng"><span>3. Rằm Tháng Giêng</span><span class="w-occ-time">15/01 ÂL</span></button>
+            <button type="button" class="w-occ-btn" data-occ="thanh_minh"><span>4. Tết Thanh Minh</span><span class="w-occ-time">Tháng 3</span></button>
+            <button type="button" class="w-occ-btn" data-occ="doan_ngo"><span>5. Đoan Ngọ (5/5) &amp; Trung Thu</span><span class="w-occ-time">05/05 · 15/08</span></button>
+            <button type="button" class="w-occ-btn" data-occ="ram_thang_7"><span>6. Rằm Tháng 7 (Vu Lan)</span><span class="w-occ-time">15/07 ÂL</span></button>
+            <button type="button" class="w-occ-btn" data-occ="ong_tao"><span>7. 23 Tháng Chạp (Ông Táo)</span><span class="w-occ-time">23/12 ÂL</span></button>
+            <button type="button" class="w-occ-btn" data-occ="tat_nien"><span>8. Cúng Tất Niên</span><span class="w-occ-time">Cuối năm</span></button>
+            <button type="button" class="w-occ-btn" data-occ="giao_thua"><span>9. Cúng Giao Thừa</span><span class="w-occ-time">Đêm 30 Tết</span></button>
+            <div class="w-menu-sep">Dùng quanh năm</div>
+            <button type="button" class="w-occ-btn active" data-occ="mung1_ram"><span>10. Mùng 1 &amp; Ngày Rằm</span><span class="w-occ-time">Hàng tháng</span></button>
+            <button type="button" class="w-occ-btn" data-occ="gio"><span>11. Cúng Giỗ (Cát Kỵ)</span><span class="w-occ-time">Ngày giỗ</span></button>
+          </div>
         </div>
-      </div>
-
-      <div class="w-occ-strip" id="wOccStrip">
-        <button class="w-occ-btn active" data-occ="mung1_ram">Mùng 1 &amp; Ngày Rằm</button>
-        <button class="w-occ-btn" data-occ="gio">Cúng Giỗ (Cát Kỵ)</button>
-        <button class="w-occ-btn" data-occ="ong_tao">23 Tháng Chạp (Ông Táo)</button>
-        <button class="w-occ-btn" data-occ="tat_nien">Cúng Tất Niên</button>
-        <button class="w-occ-btn" data-occ="giao_thua">Cúng Giao Thừa</button>
-        <button class="w-occ-btn" data-occ="mung1_tet">Mùng 1 Tết (Tân Niên)</button>
-        <button class="w-occ-btn" data-occ="hoa_vang">Lễ Hóa Vàng (Tạ Tết)</button>
-        <button class="w-occ-btn" data-occ="ram_thang_gieng">Rằm Tháng Giêng</button>
-        <button class="w-occ-btn" data-occ="thanh_minh">Tết Thanh Minh</button>
-        <button class="w-occ-btn" data-occ="ram_thang_7">Rằm Tháng 7 (Vu Lan)</button>
-        <button class="w-occ-btn" data-occ="doan_ngo">Đoan Ngọ (5/5) &amp; Trung Thu</button>
+        <div class="w-reader-tools">
+          <button type="button" class="w-tool-btn" id="wFontDec" title="Thu nhỏ chữ">A−</button>
+          <span class="w-size-tag" id="wFontLabel">19</span>
+          <button type="button" class="w-tool-btn" id="wFontInc" title="Phóng to chữ">A+</button>
+          <button type="button" class="w-tool-btn active" id="wThemeToggle" title="Đổi nền đọc sáng / tối">☀️ <span class="w-theme-label">Sáng</span></button>
+        </div>
       </div>
 
       <form class="w-form-card" id="wInfoForm" autocomplete="off">
@@ -3883,10 +3977,12 @@
   function applyWorshipDisplay() {
     const px = W_SIZES[wSizeIdx];
     worshipWrap.style.setProperty('--w-font-size', px + 'px');
-    wFontLabel.textContent = px + 'px';
+    wFontLabel.textContent = px;
     worshipWrap.classList.toggle('paper-mode', wPaperMode);
     wThemeToggle.classList.toggle('active', wPaperMode);
-    wThemeToggle.textContent = wPaperMode ? '☀️ Giấy sáng' : '🏮 Nền đỏ';
+    wThemeToggle.innerHTML = wPaperMode
+      ? '☀️ <span class="w-theme-label">Sáng</span>'
+      : '🏮 <span class="w-theme-label">Đỏ</span>';
   }
 
   document.getElementById('wFontDec').addEventListener('click', () => {
@@ -4153,10 +4249,29 @@
     el.addEventListener('input', () => { saveUserInfo(); renderPrayer(); });
   });
 
+  const wDropdownWrap = document.getElementById('wDropdownWrap');
+  const wDropdownBtn = document.getElementById('wDropdownBtn');
+
+  function setWorshipMenuOpen(open) {
+    wDropdownWrap.classList.toggle('open', open);
+    wDropdownBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  wDropdownBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    setWorshipMenuOpen(!wDropdownWrap.classList.contains('open'));
+  });
+  document.addEventListener('click', e => {
+    if (!wDropdownWrap.contains(e.target)) setWorshipMenuOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setWorshipMenuOpen(false);
+  });
+
   wOccBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       wActiveOcc = btn.dataset.occ;
       wOccBtns.forEach(b => b.classList.toggle('active', b === btn));
+      setWorshipMenuOpen(false);
       renderPrayer();
     });
   });
