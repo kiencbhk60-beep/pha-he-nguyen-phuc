@@ -1267,7 +1267,6 @@
       <button class="tab-btn" data-tab="list">Danh Sách Theo Đời</button>
       <button class="tab-btn" data-tab="kinship">Tra Cứu Xưng Hô</button>
       <button class="tab-btn" data-tab="gio">Lịch Ngày Giỗ</button>
-      <button class="tab-btn" data-tab="appendix">Phụ Lục Thờ Cúng</button>
     </div>
     <input type="search" id="searchInput" class="search-input" placeholder="Tìm tên thành viên...">
   </div>
@@ -1502,7 +1501,6 @@
     <text x="1263.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Đỗ Trường Phúc</text>
   </g>
 
-  <text x="800" y="832" text-anchor="middle" font-size="10.2" fill="#ffe17d" opacity="0.82">Hội đồng Bà Cô · Tổ Cô Nguyễn Thị Chúc · Hội đồng Ông Mãnh · Chân linh thỉnh riêng: Nguyễn Phúc Thanh Sơn, Trần Thị Năng, Nguyễn Thị Hiển – Nguyễn Văn Hiếu</text>
 </svg>
       </div>
     </div>
@@ -1725,50 +1723,6 @@
       </div>
 
       <div class="gio-grid" id="gioCardsGrid"></div>
-
-      <!-- Mobile-integrated Appendix so all altar details remain accessible in 5-tab bottom bar -->
-      <div class="gio-mobile-appendix">
-        <div class="app-grid">
-          <div class="app-box">
-            <h3>Hội đồng Bà Cô &amp; Ông Mãnh (Bát hương)</h3>
-            <ul>
-              <li><strong>Hội đồng Bà Cô:</strong> Hội đồng Bà Cô; Tổ Cô Trùng Đẳng Thần Cúc Hoa <strong>Nguyễn Thị Chúc</strong>.</li>
-              <li><strong>Hội đồng Ông Mãnh:</strong> Tổ Mãnh Chiến, Tổ Mãnh Đôi, Ông Mãnh Rốn, Cậu Mãnh Bình, Cậu Mãnh Tùng, các Cậu Đỏ, Cô Đỏ nội ngoại tộc.</li>
-              <li><strong>Vị trí đất đai:</strong> Tiền Chủ, Hậu Chủ tại đất <em>(ngoài huyết thống)</em>.</li>
-            </ul>
-          </div>
-          <div class="app-box">
-            <h3>Chân linh kính thỉnh mời riêng</h3>
-            <ul>
-              <li><strong>Ông Nguyễn Phúc Thanh Sơn</strong> <em>(chưa rõ nhánh/đời)</em></li>
-              <li><strong>Bà Trần Thị Năng</strong> <em>(chưa rõ nhánh/đời)</em></li>
-              <li><strong>Bà Nguyễn Thị Hiển</strong> ⟷ <strong>Ông Nguyễn Văn Hiếu</strong> <em>(vợ chồng, đã khuất)</em></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 5: APPENDIX (DESKTOP) -->
-  <section class="panel" id="panel-appendix">
-    <div class="app-grid">
-      <div class="app-box">
-        <h3>Hội đồng Bà Cô &amp; Ông Mãnh (Thờ tại bát hương)</h3>
-        <ul>
-          <li><strong>Hội đồng Bà Cô:</strong> Hội đồng Bà Cô; Tổ Cô Trùng Đẳng Thần Cúc Hoa <strong>Nguyễn Thị Chúc</strong>.</li>
-          <li><strong>Hội đồng Ông Mãnh:</strong> Tổ Mãnh Chiến, Tổ Mãnh Đôi, Ông Mãnh Rốn, Cậu Mãnh Bình, Cậu Mãnh Tùng, các Cậu Đỏ, Cô Đỏ nội ngoại tộc.</li>
-          <li><strong>Vị trí đất đai (ngoài huyết thống):</strong> Tiền Chủ, Hậu Chủ tại đất.</li>
-        </ul>
-      </div>
-      <div class="app-box">
-        <h3>Chân linh hàng con cháu đã khuất (Kính thỉnh mời riêng)</h3>
-        <ul>
-          <li><strong>Ông Nguyễn Phúc Thanh Sơn</strong> <em>(chưa rõ nhánh/đời)</em></li>
-          <li><strong>Bà Trần Thị Năng</strong> <em>(chưa rõ nhánh/đời)</em></li>
-          <li><strong>Bà Nguyễn Thị Hiển</strong> (con gái trong gia đình, đã xuất giá, đã khuất) ⟷ <strong>Ông Nguyễn Văn Hiếu</strong> (chồng bà Hiển, đã khuất) <em>(chưa rõ đời cha mẹ)</em></li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -2474,7 +2428,6 @@
     list: document.getElementById('panel-list'),
     kinship: document.getElementById('panel-kinship'),
     gio: document.getElementById('panel-gio'),
-    appendix: document.getElementById('panel-appendix'),
     downloads: document.getElementById('panel-downloads'),
   };
 
