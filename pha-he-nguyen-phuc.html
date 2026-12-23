@@ -772,6 +772,166 @@
   .gio-mobile-appendix {
     display: none;
   }
+
+  /* ===== UPCOMING FEED UNDER PHẢ ĐỒ (GIỖ #1 + LỊCH VẠN NIÊN) ===== */
+  .up-feed {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .up-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .up-section-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.55px;
+    color: var(--muted);
+  }
+  .up-more-btn {
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  .up-more-btn:hover { text-decoration: underline; }
+  .up-gio-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(150, 18, 18, 0.95), rgba(82, 10, 10, 0.95));
+    border: 1.8px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: var(--cream);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .up-gio-card:hover { transform: translateY(-1px); border-color: #fff2b2; }
+  .up-gio-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--gold-soft);
+    color: #2b0505;
+    padding: 1.5px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .up-gio-title {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .up-gio-sub {
+    font-size: 12.2px;
+    color: var(--cream);
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+  .up-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .up-ev-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    background: rgba(66, 10, 10, 0.85);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    padding: 10px 13px;
+    color: var(--cream);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+  .up-ev-card:hover { background: rgba(102, 15, 15, 0.92); border-color: var(--gold-soft); }
+  .up-ev-card.is-today {
+    border-color: var(--gold-soft);
+    background: rgba(108, 16, 16, 0.88);
+  }
+  .up-ev-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .up-ev-icon {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .up-ev-info { min-width: 0; }
+  .up-ev-name {
+    font-size: 13.3px;
+    font-weight: 700;
+    color: var(--cream);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .up-ev-date {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .up-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .up-cd-pill {
+    background: rgba(255, 225, 125, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(255, 225, 125, 0.42);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3.5px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .up-cd-pill.strong {
+    background: var(--gold-soft);
+    color: #2b0505;
+    border-color: var(--gold);
+  }
+  .up-chev {
+    color: var(--gold-soft);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  @media (max-width: 768px) {
+    .up-list-grid { grid-template-columns: 1fr; gap: 7px; }
+    .up-gio-card { padding: 11px 12px; }
+    .up-gio-title { font-size: 14.5px; }
+    .up-ev-card { padding: 9px 11px; }
+    .up-ev-name { font-size: 13px; }
+  }
   /* ===== PRAYER READER (VĂN KHẤN) ===== */
   .worship-wrap {
     max-width: 920px;
@@ -1466,18 +1626,18 @@
 
   /* Selected Day Split Card (Dương Lịch | Âm Lịch) */
   .cal-day-card {
-    background: #fdf6e3;
-    border: 1.8px solid #c59b38;
+    background: rgba(52, 8, 8, 0.92);
+    border: 1.5px solid var(--border-gold);
     border-radius: 14px;
     overflow: hidden;
-    color: #1f140c;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    color: var(--cream);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
   }
   .cal-split-head {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background: linear-gradient(135deg, #9c1212, #6b0808);
-    border-bottom: 2px solid #eab338;
+    background: linear-gradient(135deg, #8c1010, #5c0707);
+    border-bottom: 1.5px solid var(--border-gold);
   }
   .cal-split-head span {
     text-align: center;
@@ -1485,17 +1645,17 @@
     font-family: 'Noto Serif', Georgia, serif;
     font-size: 14.5px;
     font-weight: 700;
-    color: #ffe17d;
+    color: var(--gold);
     letter-spacing: 0.4px;
   }
   .cal-split-head span:first-child {
-    border-right: 1px solid rgba(255, 225, 125, 0.32);
+    border-right: 1px solid rgba(245, 200, 87, 0.3);
   }
   .cal-split-grid {
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-bottom: 1.2px solid #e0cba0;
+    border-bottom: 1px solid rgba(245, 200, 87, 0.28);
   }
   .cal-split-col {
     padding: 16px 26px 15px;
@@ -1507,16 +1667,16 @@
     min-height: 152px;
   }
   .cal-split-col.solar {
-    background: #fffdf7;
-    border-right: 1px solid #e0cba0;
+    background: rgba(74, 11, 11, 0.72);
+    border-right: 1px solid rgba(245, 200, 87, 0.25);
   }
   .cal-split-col.lunar {
-    background: #f6ecd4;
+    background: rgba(40, 6, 6, 0.78);
   }
   .cal-split-sub {
     font-size: 12.8px;
     font-weight: 600;
-    color: #5b4432;
+    color: var(--muted);
     line-height: 1.3;
   }
   .cal-bloc-bigday {
@@ -1526,17 +1686,17 @@
     line-height: 1.08;
     margin: 6px 0 4px;
   }
-  .cal-split-col.solar .cal-bloc-bigday { color: #9c1212; }
-  .cal-split-col.lunar .cal-bloc-bigday { color: #24140c; }
+  .cal-split-col.solar .cal-bloc-bigday { color: var(--gold); }
+  .cal-split-col.lunar .cal-bloc-bigday { color: var(--cream); }
   .cal-bloc-wd {
     font-size: 13px;
     font-weight: 700;
-    color: #7c4d25;
+    color: var(--gold-soft);
   }
   .cal-split-tag {
     font-size: 12.2px;
     font-weight: 700;
-    color: #8b1212;
+    color: var(--gold);
     min-height: 18px;
   }
   .cal-day-nav {
@@ -1546,9 +1706,9 @@
     width: 30px;
     height: 30px;
     border-radius: 999px;
-    border: 1px solid #d5be90;
-    background: rgba(255, 253, 247, 0.94);
-    color: #7c1414;
+    border: 1px solid rgba(245, 200, 87, 0.5);
+    background: rgba(88, 12, 12, 0.92);
+    color: var(--gold);
     font-size: 17px;
     font-weight: 700;
     line-height: 1;
@@ -1556,14 +1716,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     transition: all 0.12s ease;
     z-index: 2;
   }
   .cal-day-nav:hover {
-    background: #8b1212;
-    color: #ffe17d;
-    border-color: #8b1212;
+    background: var(--gold-soft);
+    color: #2b0505;
+    border-color: var(--gold);
   }
   .cal-day-nav.prev { left: 7px; }
   .cal-day-nav.next { right: 7px; }
@@ -1571,8 +1731,8 @@
     padding: 14px 16px 16px;
   }
   .cal-lunar-box {
-    background: #fff9e6;
-    border: 1px solid #d9b563;
+    background: rgba(34, 5, 5, 0.68);
+    border: 1px solid rgba(245, 200, 87, 0.25);
     border-radius: 10px;
     padding: 10px 12px;
     margin-bottom: 12px;
@@ -1581,7 +1741,7 @@
   .cal-lunar-canchi {
     font-size: 13px;
     font-weight: 600;
-    color: #3f2b1d;
+    color: var(--cream);
   }
   .cal-ausp-badge {
     display: inline-block;
@@ -1592,18 +1752,18 @@
     border-radius: 999px;
   }
   .cal-ausp-badge.good {
-    background: #e6f6ec;
-    color: #166534;
-    border: 1px solid #86efac;
+    background: rgba(16, 185, 129, 0.16);
+    color: #86efac;
+    border: 1px solid rgba(110, 231, 183, 0.45);
   }
   .cal-ausp-badge.bad {
-    background: #f5ece6;
-    color: #6b4c3b;
-    border: 1px solid #d6c2b4;
+    background: rgba(255, 225, 125, 0.1);
+    color: var(--muted);
+    border: 1px solid rgba(226, 197, 147, 0.3);
   }
 
   .cal-gio-alert {
-    background: linear-gradient(135deg, #941111, #610808);
+    background: linear-gradient(135deg, #9c1313, #660909);
     color: #fff5d6;
     border: 1.5px solid #f5c857;
     border-radius: 11px;
@@ -1664,19 +1824,19 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: #fffdf6;
-    border: 1px solid #e2cfa4;
-    border-left: 3.5px solid #9c1212;
+    background: rgba(34, 5, 5, 0.68);
+    border: 1px solid rgba(245, 200, 87, 0.25);
+    border-left: 3.5px solid var(--gold-soft);
     border-radius: 8px;
     padding: 8px 10px;
     font-size: 13px;
     font-weight: 600;
-    color: #3a1f14;
+    color: var(--cream);
   }
   .cal-event-pray-btn {
-    background: #8b1212;
-    color: #fff6de;
-    border: none;
+    background: #8c1212;
+    color: var(--gold);
+    border: 1px solid rgba(245, 200, 87, 0.55);
     border-radius: 6px;
     padding: 4px 9px;
     font-family: inherit;
@@ -1685,9 +1845,10 @@
     cursor: pointer;
     flex-shrink: 0;
   }
+  .cal-event-pray-btn:hover { background: #a81515; border-color: var(--gold); }
   .cal-hours-box {
-    background: #fffdf6;
-    border: 1px solid #e2cfa4;
+    background: rgba(34, 5, 5, 0.68);
+    border: 1px solid rgba(245, 200, 87, 0.25);
     border-radius: 9px;
     padding: 10px 12px;
   }
@@ -1696,13 +1857,13 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: #8b1212;
+    color: var(--gold);
     margin-bottom: 4px;
   }
   .cal-hours-text {
     font-size: 12.8px;
     line-height: 1.55;
-    color: #38251a;
+    color: var(--cream);
   }
 
   .footer {
@@ -2213,7 +2374,7 @@
   @media print {
     body { background: #6e0808; padding: 0; }
     .container { padding: 0; max-width: none; }
-    .topbar, .toolbar, .canvas-bar, .detail-bar, .footer,
+    .topbar, .toolbar, .canvas-bar, .detail-bar, .footer, .up-feed,
     .mobile-header, .mobile-bottom-nav, .mobile-preview-card,
     .branch-filter-strip, .mobile-sheet-backdrop, .lightbox { display: none !important; }
     .panel { display: none !important; }
@@ -2523,13 +2684,25 @@
       </div>
     </div>
 
-    <button class="mobile-gio-strip" id="mobileNextGioBanner" style="margin-top: 12px;">
-      <div>
-        <div class="mgs-title" id="mgsTitle">Ngày giỗ sắp tới</div>
-        <div class="mgs-sub" id="mgsSub">Đang quy đổi Âm → Dương lịch...</div>
+    <div class="up-feed" id="chartUpcomingFeed">
+      <button type="button" class="up-gio-card" id="mobileNextGioBanner">
+        <div>
+          <span class="up-gio-tag">🕯️ Ưu tiên · Ngày Giỗ sắp tới</span>
+          <div class="up-gio-title" id="mgsTitle">Ngày giỗ sắp tới</div>
+          <div class="up-gio-sub" id="mgsSub">Đang quy đổi Âm → Dương lịch...</div>
+        </div>
+        <div class="up-right">
+          <span class="up-cd-pill strong" id="mgsBadge">Xem lịch</span>
+          <span class="up-chev">›</span>
+        </div>
+      </button>
+
+      <div class="up-section-head">
+        <span class="up-section-label">📅 Các ngày gần đến từ Lịch Vạn Niên</span>
+        <button type="button" class="up-more-btn" id="upMoreBtn">Xem thêm ▾</button>
       </div>
-      <span class="mgs-badge" id="mgsBadge">Xem lịch</span>
-    </button>
+      <div class="up-list-grid" id="upCalendarList"></div>
+    </div>
   </section>
 
   <!-- TAB 2: MOBILE-FIRST VERTICAL LIST -->
@@ -3570,13 +3743,19 @@
 
       const desktopPill = document.getElementById('desktopNextGioPill');
       desktopPill.textContent = `Lịch giỗ sắp tới: ${nextGio.item.title} (${pad2(nextGio.item.day)}/${pad2(nextGio.item.month)} ÂL → ${pad2(nextGio.sd)}/${pad2(nextGio.sm)}/${nextGio.sy}) · ${shortCountdown} →`;
-      desktopPill.addEventListener('click', () => switchTabFn('gio'));
+      desktopPill.addEventListener('click', () => {
+        if (typeof openCalendarDate === 'function') openCalendarDate(nextGio.sy, nextGio.sm, nextGio.sd);
+        else switchTabFn('gio');
+      });
 
       const mBanner = document.getElementById('mobileNextGioBanner');
-      document.getElementById('mgsTitle').textContent = `Sắp tới: ${nextGio.item.title}`;
+      document.getElementById('mgsTitle').textContent = nextGio.item.title;
       document.getElementById('mgsSub').textContent = `${pad2(nextGio.item.day)}/${pad2(nextGio.item.month)} ÂL → ${wd}, ${pad2(nextGio.sd)}/${pad2(nextGio.sm)}/${nextGio.sy}`;
       document.getElementById('mgsBadge').textContent = shortCountdown;
-      mBanner.addEventListener('click', () => switchTabFn('gio'));
+      mBanner.addEventListener('click', () => {
+        if (typeof openCalendarDate === 'function') openCalendarDate(nextGio.sy, nextGio.sm, nextGio.sd);
+        else switchTabFn('calendar');
+      });
     }
 
     let selectedYear = nextGio ? nextGio.ly : curLY;
@@ -4459,6 +4638,8 @@
     switchTab('worship');
   }
 
+  let openCalendarDate = null;
+
   function initPerpetualCalendar() {
     let calYear = 2027;
     let calMonth = 2; // Default to Feb 2027 (Tết Đinh Mùi + Giỗ Cụ Kí Tiên 20/02)
@@ -4768,9 +4949,125 @@
     document.getElementById('calOpenGioTab').addEventListener('click', () => switchTab('gio'));
     document.getElementById('gioOpenCalBtn').addEventListener('click', () => switchTab('calendar'));
 
+    openCalendarDate = function (y, m, d) {
+      calYear = y;
+      calMonth = m;
+      selDate = { y, m, d };
+      renderAllCal();
+      switchTab('calendar');
+      setTimeout(() => {
+        const detail = document.getElementById('calDayDetail');
+        if (detail && isMobile()) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    };
+
     renderAllCal();
   }
   initPerpetualCalendar();
+
+  // ===== UPCOMING CALENDAR EVENTS FEED UNDER PHẢ ĐỒ =====
+  (function initUpcomingCalendarFeed() {
+    const listEl = document.getElementById('upCalendarList');
+    const moreBtn = document.getElementById('upMoreBtn');
+    if (!listEl) return;
+
+    const today = getMidnight(new Date());
+    const events = [];
+
+    function getIconForEvent(name) {
+      if (/Ông Công|Ông Táo/i.test(name)) return '🐟';
+      if (/Giao Thừa|Tất Niên/i.test(name)) return '🎆';
+      if (/Tết Nguyên Đán|Hóa Vàng/i.test(name)) return '🧧';
+      if (/Tết Dương Lịch/i.test(name)) return '🎉';
+      if (/Rằm/i.test(name)) return '🌕';
+      if (/Mùng 1/i.test(name)) return '🌑';
+      if (/Hùng Vương|Phật Đản|Vu Lan/i.test(name)) return '🪷';
+      if (/Đoan Ngọ|Trung Thu/i.test(name)) return '🏮';
+      return '📅';
+    }
+
+    // Scan forward 180 days from today using Lịch Vạn Niên rules
+    for (let offset = 0; offset <= 180 && events.length < 12; offset++) {
+      const dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+      const sd = dt.getDate(), sm = dt.getMonth() + 1, sy = dt.getFullYear();
+      const [ld, lm, ly, leap] = convertSolar2Lunar(sd, sm, sy, 7);
+      const lKey = `${ld}-${lm}`;
+      const sKey = `${sd}-${sm}`;
+      const wd = WEEKDAYS[dt.getDay()];
+
+      let label = null;
+      let isLunar = true;
+      if (!leap && LUNAR_HOLIDAYS[lKey]) {
+        label = LUNAR_HOLIDAYS[lKey].name;
+      } else if (isLastDayOfLunarYear(sd, sm, sy)) {
+        label = 'Đêm Giao Thừa (Tất Niên)';
+      } else if (ld === 1 && !leap && lm !== 1) {
+        label = `Mùng 1 Tháng ${LUNAR_MONTH_NAMES[lm]} ÂL`;
+      } else if (ld === 15 && !leap) {
+        label = `Rằm Tháng ${LUNAR_MONTH_NAMES[lm]} ÂL`;
+      } else if (SOLAR_HOLIDAYS[sKey]) {
+        label = SOLAR_HOLIDAYS[sKey];
+        isLunar = false;
+      }
+
+      if (label) {
+        const lunarShort = `${pad2(ld)}/${pad2(lm)}${leap ? 'N' : ''} ÂL`;
+        const solarShort = `${wd}, ${pad2(sd)}/${pad2(sm)}/${sy}`;
+        events.push({
+          label,
+          icon: getIconForEvent(label),
+          dateText: isLunar ? `${lunarShort} → ${solarShort}` : `${solarShort} (${lunarShort})`,
+          days: offset,
+          sd, sm, sy
+        });
+      }
+    }
+
+    let expanded = false;
+    function renderFeed() {
+      const limit = expanded ? Math.min(10, events.length) : Math.min(6, events.length);
+      listEl.innerHTML = '';
+      events.slice(0, limit).forEach(ev => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'up-ev-card' + (ev.days === 0 ? ' is-today' : '');
+        let cdText = ev.days === 0 ? 'Hôm nay' : (ev.days === 1 ? 'Ngày mai' : `Còn ${ev.days} ngày`);
+        const cdCls = ev.days <= 3 ? 'up-cd-pill strong' : 'up-cd-pill';
+        btn.innerHTML = `
+          <div class="up-ev-left">
+            <span class="up-ev-icon">${ev.icon}</span>
+            <div class="up-ev-info">
+              <div class="up-ev-name">${ev.label}</div>
+              <div class="up-ev-date">${ev.dateText}</div>
+            </div>
+          </div>
+          <div class="up-right">
+            <span class="${cdCls}">${cdText}</span>
+            <span class="up-chev">›</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          if (typeof openCalendarDate === 'function') openCalendarDate(ev.sy, ev.sm, ev.sd);
+        });
+        listEl.appendChild(btn);
+      });
+      if (moreBtn) {
+        if (events.length <= 6) {
+          moreBtn.style.display = 'none';
+        } else {
+          moreBtn.textContent = expanded ? 'Thu gọn ▴' : `Xem thêm (${Math.min(10, events.length) - 6}) ▾`;
+        }
+      }
+    }
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        renderFeed();
+      });
+    }
+    renderFeed();
+  })();
 })();
 </script>
 </body>
