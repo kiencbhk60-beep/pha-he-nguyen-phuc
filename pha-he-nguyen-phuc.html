@@ -34,7 +34,6 @@
     min-height: 100vh;
   }
 
-  /* ===== DESKTOP LAYOUT (UNCHANGED & POLISHED) ===== */
   .container {
     max-width: 1520px;
     margin: 0 auto;
@@ -139,7 +138,6 @@
   .search-input::placeholder { color: rgba(226, 197, 147, 0.6); }
   .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 225, 125, 0.2); }
 
-  /* Desktop detail bar */
   .detail-bar {
     display: none;
     align-items: flex-start;
@@ -164,6 +162,7 @@
   }
   .detail-bar h4 { margin: 0 0 3px; font-family: 'Noto Serif', Georgia, serif; font-size: 15px; color: var(--gold); }
   .detail-bar p { margin: 0; font-size: 13px; color: var(--cream); }
+  .detail-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
   .close-btn {
     background: rgba(0,0,0,0.28);
     color: var(--gold);
@@ -172,7 +171,6 @@
     padding: 5px 10px;
     cursor: pointer;
     font-size: 12px;
-    flex-shrink: 0;
   }
 
   .panel { display: none; }
@@ -223,7 +221,6 @@
   .tree-node.match .box-rect { stroke: #ffffff !important; stroke-width: 3.4 !important; }
   .tree-node.selected .box-rect { stroke: #ffffff !important; stroke-width: 3 !important; }
 
-  /* Mobile-only elements hidden on desktop */
   .mobile-header,
   .mobile-bottom-nav,
   .mobile-preview-card,
@@ -233,7 +230,7 @@
     display: none;
   }
 
-  /* Vertical Tree / List */
+  /* Vertical List */
   .list-panel {
     background: rgba(56, 9, 9, 0.85);
     border: 1px solid var(--border-gold);
@@ -341,6 +338,208 @@
     gap: 6px;
   }
 
+  /* ===== KINSHIP LOOKUP PANEL (XƯNG HÔ) ===== */
+  .kin-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    background: rgba(56, 9, 9, 0.88);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .kin-header {
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-gold);
+    padding-bottom: 12px;
+  }
+  .kin-header h2 {
+    margin: 0;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 19px;
+    color: var(--gold);
+  }
+  .kin-header p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .kin-picker-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 14px;
+  }
+  .kin-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .kin-select {
+    width: 100%;
+    background: rgba(30, 4, 4, 0.94);
+    color: var(--cream);
+    border: 1.5px solid var(--border-gold-strong);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+  }
+  .kin-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(255, 225, 125, 0.25);
+  }
+  .kin-select optgroup { background: #2c0505; color: var(--gold); font-style: normal; }
+  .kin-select option { background: #3b0808; color: var(--cream); }
+
+  .kin-swap-btn {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: #7c0d0d;
+    border: 1.5px solid var(--gold-soft);
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .kin-swap-btn:hover { background: #a81212; }
+  .kin-swap-btn:active { transform: scale(0.95); }
+
+  .kin-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .kin-presets-label {
+    font-size: 11.8px;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+  .preset-chip {
+    background: rgba(112, 14, 14, 0.72);
+    color: var(--cream);
+    border: 1px solid var(--border-gold);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .preset-chip:hover { background: #961414; border-color: var(--gold); color: var(--gold); }
+
+  .kin-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .kin-card {
+    background: linear-gradient(145deg, #8c0f0f, #520707);
+    border: 1.5px solid var(--gold-soft);
+    border-radius: 12px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kin-card.secondary {
+    background: linear-gradient(145deg, #740d0d, #440606);
+    border-color: var(--border-gold);
+  }
+  .kin-dir {
+    font-size: 12.2px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kin-dir strong { color: var(--cream); }
+  .kin-call-main {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.25;
+    margin: 2px 0 8px;
+  }
+  .kin-self-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    background: rgba(255, 225, 125, 0.14);
+    border: 1px solid rgba(255, 225, 125, 0.35);
+    padding: 4px 11px;
+    border-radius: 999px;
+    color: var(--cream);
+  }
+  .kin-self-line strong { color: var(--gold); }
+
+  .kin-explain-box {
+    background: rgba(34, 5, 5, 0.72);
+    border: 1px solid var(--border-gold);
+    border-radius: 11px;
+    padding: 14px 16px;
+  }
+  .kin-rel-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .kin-rel-note {
+    font-size: 13px;
+    color: var(--cream);
+    margin: 0 0 12px;
+  }
+  .kin-trail-label {
+    font-size: 11.2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .kin-trail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .trail-node {
+    background: rgba(124, 15, 15, 0.75);
+    border: 1px solid var(--border-gold);
+    color: var(--cream);
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .trail-node.endpoint {
+    background: rgba(245, 200, 87, 0.2);
+    border-color: var(--gold);
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .trail-sep {
+    color: var(--gold-soft);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
   .app-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -370,7 +569,6 @@
     opacity: 0.8;
   }
 
-  /* Fullscreen Lightbox for ceremonial Phả Đồ */
   .lightbox {
     display: none;
     position: fixed;
@@ -421,14 +619,12 @@
     .container {
       padding: 0 12px 20px;
     }
-    /* Hide bulky desktop header & desktop tabs on phone */
     .topbar,
     .toolbar,
     .detail-bar {
       display: none !important;
     }
 
-    /* Compact Sticky Mobile App Header */
     .mobile-header {
       display: block;
       position: sticky;
@@ -491,7 +687,6 @@
     }
     .mh-search-input::placeholder { color: rgba(226, 197, 147, 0.65); }
 
-    /* Ceremonial Preview Banner Card at top of Mobile List Tab */
     .mobile-preview-card {
       display: block;
       position: relative;
@@ -525,7 +720,6 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Horizontally Scrollable Branch Filter Chips */
     .branch-filter-strip {
       display: flex;
       gap: 7px;
@@ -556,77 +750,51 @@
       font-weight: 700;
     }
 
-    .list-panel {
-      background: transparent;
-      border: none;
-      padding: 0;
-    }
-    .list-panel h2 {
-      display: none;
-    }
-    .anc-stack {
-      padding-left: 12px;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-    .v-card {
-      padding: 12px 13px;
-      border-radius: 10px;
-    }
-    .v-card strong {
-      font-size: 15.5px;
-    }
-    .spouse {
-      font-size: 13.5px;
-      margin-top: 4px;
-    }
-    .branch-grid {
+    .list-panel { background: transparent; border: none; padding: 0; }
+    .list-panel h2 { display: none; }
+    .anc-stack { padding-left: 12px; gap: 7px; margin-bottom: 12px; }
+    .v-card { padding: 12px 13px; border-radius: 10px; }
+    .v-card strong { font-size: 15.5px; }
+    .spouse { font-size: 13.5px; margin-top: 4px; }
+    .branch-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .branch-box { padding: 12px; background: rgba(56, 9, 9, 0.72); }
+    .sub-list { padding-left: 12px; margin-top: 9px; gap: 8px; }
+
+    /* Kinship panel on mobile */
+    .kin-wrap { padding: 14px; border-radius: 12px; }
+    .kin-header h2 { font-size: 16.5px; }
+    .kin-picker-row {
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 9px;
     }
-    .branch-box {
-      padding: 12px;
-      background: rgba(56, 9, 9, 0.72);
-    }
-    .sub-list {
-      padding-left: 12px;
-      margin-top: 9px;
-      gap: 8px;
-    }
-
-    /* Chart tab on mobile */
-    .canvas-bar {
-      padding: 9px 11px;
-      font-size: 11.8px;
-    }
-    .canvas-bar > span { display: none; }
-    .zoom-group {
+    .kin-swap-btn {
       width: 100%;
-      justify-content: space-between;
+      height: 40px;
     }
-    .z-btn {
-      padding: 7px 11px;
-      font-size: 12.5px;
-      flex: 1;
-      text-align: center;
-    }
-    #svgStage {
-      min-width: 1080px;
-    }
-
-    /* Mobile Download / Share Panel */
-    .mobile-download-panel {
-      display: none;
-    }
-    .mobile-download-panel.active {
-      display: block;
-    }
-    .dl-card-list {
-      display: flex;
-      flex-direction: column;
+    .kin-result-grid {
+      grid-template-columns: 1fr;
       gap: 10px;
     }
+    .kin-call-main { font-size: 23px; }
+    .kin-presets {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .kin-presets::-webkit-scrollbar { display: none; }
+    .preset-chip { flex: 0 0 auto; white-space: nowrap; }
+    .kin-presets-label { display: none; }
+
+    .canvas-bar { padding: 9px 11px; font-size: 11.8px; }
+    .canvas-bar > span { display: none; }
+    .zoom-group { width: 100%; justify-content: space-between; }
+    .z-btn { padding: 7px 8px; font-size: 12px; flex: 1; text-align: center; }
+    #svgStage { min-width: 1080px; }
+
+    .mobile-download-panel { display: none; }
+    .mobile-download-panel.active { display: block; }
+    .dl-card-list { display: flex; flex-direction: column; gap: 10px; }
     .dl-card {
       display: flex;
       align-items: center;
@@ -643,27 +811,14 @@
       text-align: left;
       font-family: inherit;
     }
-    .dl-card h4 {
-      margin: 0 0 2px;
-      font-family: 'Noto Serif', Georgia, serif;
-      font-size: 15px;
-      color: var(--gold);
-    }
-    .dl-card p {
-      margin: 0;
-      font-size: 12.3px;
-      color: var(--muted);
-    }
-    .dl-arrow {
-      font-size: 18px;
-      color: var(--gold);
-      flex-shrink: 0;
-    }
+    .dl-card h4 { margin: 0 0 2px; font-family: 'Noto Serif', Georgia, serif; font-size: 15px; color: var(--gold); }
+    .dl-card p { margin: 0; font-size: 12.3px; color: var(--muted); }
+    .dl-arrow { font-size: 18px; color: var(--gold); flex-shrink: 0; }
 
-    /* Fixed Bottom Tab Bar */
+    /* 5-tab Fixed Bottom Navigation */
     .mobile-bottom-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       position: fixed;
       left: 0;
       right: 0;
@@ -680,19 +835,19 @@
       background: none;
       border: none;
       color: var(--muted);
-      padding: 8px 4px 9px;
+      padding: 8px 2px 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 500;
       cursor: pointer;
     }
     .mbn-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.9;
@@ -705,13 +860,14 @@
       content: '';
       position: absolute;
       top: 0;
-      width: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
       height: 2.5px;
       background: var(--gold);
       border-radius: 0 0 3px 3px;
     }
 
-    /* Mobile Bottom Sheet for Member Details */
     .mobile-sheet-backdrop {
       display: none;
       position: fixed;
@@ -748,22 +904,34 @@
       color: var(--cream);
       line-height: 1.6;
     }
+    .sheet-btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .sheet-kin-btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #ffe58f;
+      background: linear-gradient(135deg, #d89b28, #b57712);
+      color: #2b0505;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .sheet-close {
-      width: 100%;
-      padding: 11px;
+      padding: 11px 16px;
       border-radius: 10px;
       border: 1px solid var(--gold-soft);
       background: rgba(255, 225, 125, 0.14);
       color: var(--gold);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .footer {
-      margin-top: 18px;
-      font-size: 11.5px;
-    }
+    .footer { margin-top: 18px; font-size: 11.5px; }
   }
 
   @media print {
@@ -816,6 +984,7 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="chart">Phả Đồ Truyền Thống</button>
       <button class="tab-btn" data-tab="list">Danh Sách Theo Đời</button>
+      <button class="tab-btn" data-tab="kinship">Tra Cứu Xưng Hô</button>
       <button class="tab-btn" data-tab="appendix">Phụ Lục Thờ Cúng</button>
     </div>
     <input type="search" id="searchInput" class="search-input" placeholder="Tìm tên thành viên...">
@@ -828,13 +997,16 @@
       <h4 id="detailName"></h4>
       <p id="detailDesc"></p>
     </div>
-    <button class="close-btn" id="detailClose">Đóng</button>
+    <div class="detail-actions">
+      <button class="btn primary" id="detailKinBtn">Tra cứu xưng hô →</button>
+      <button class="close-btn" id="detailClose">Đóng</button>
+    </div>
   </div>
 
   <!-- TAB 1: TRADITIONAL CEREMONIAL CHART -->
   <section class="panel active" id="panel-chart">
     <div class="canvas-bar">
-      <span>Bấm vào từng ô trên phả đồ để xem chi tiết · Kéo ngang hoặc phóng to</span>
+      <span>Bấm vào từng ô trên phả đồ để xem chi tiết hoặc tra cứu xưng hô · Kéo ngang hoặc phóng to</span>
       <div class="zoom-group">
         <button class="z-btn" id="zOut">−</button>
         <button class="z-btn" id="zFit">Vừa khung</button>
@@ -890,7 +1062,7 @@
 
   <text x="800" y="305" text-anchor="middle" font-size="12.6" font-weight="700" fill="#ffe17d" letter-spacing="0.3" filter="url(#textGlow)">Gia đình cụ Nguyễn Phúc Thành Đạt – cụ Vũ Thị Phương Loan</text>
 
-  <g class="tree-node" data-name="Hai vị Tổ Hương Bưu" data-gen="Bậc 1 · Tiên tổ" data-desc="Bậc 1 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="to_huong_buu" data-name="Hai vị Tổ Hương Bưu" data-gen="Bậc 1 · Tiên tổ" data-desc="Bậc 1 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect x="637" y="313" width="9" height="40" rx="4" fill="url(#scrollRoller)" stroke="#7a4c0a" stroke-width="0.8"/>
     <rect x="954" y="313" width="9" height="40" rx="4" fill="url(#scrollRoller)" stroke="#7a4c0a" stroke-width="0.8"/>
     <circle cx="641.5" cy="312" r="3.2" fill="#ffe699" stroke="#8c5910" stroke-width="0.7"/>
@@ -902,32 +1074,32 @@
   </g>
   <line x1="800" y1="349" x2="800" y2="359" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
   <polygon points="796,357 804,357 800,364" fill="#ffe17d"/>
-  <g class="tree-node" data-name="Hai cụ Tổ Nguyễn Phúc Hội Chới" data-gen="Bậc 2 · Tiên tổ" data-desc="Bậc 2 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="to_hoi_choi" data-name="Hai cụ Tổ Nguyễn Phúc Hội Chới" data-gen="Bậc 2 · Tiên tổ" data-desc="Bậc 2 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="635" y="364" width="330" height="28" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="800.0" y="382.824" text-anchor="middle" font-size="13.4" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Hai cụ Tổ Nguyễn Phúc Hội Chới</text>
   </g>
   <line x1="800" y1="392" x2="800" y2="402" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
   <polygon points="796,400 804,400 800,407" fill="#ffe17d"/>
-  <g class="tree-node" data-name="Hai cụ Tổ Nguyễn Phúc Từ Chung" data-gen="Bậc 3 · Tiên tổ" data-desc="Bậc 3 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="to_tu_chung" data-name="Hai cụ Tổ Nguyễn Phúc Từ Chung" data-gen="Bậc 3 · Tiên tổ" data-desc="Bậc 3 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="635" y="407" width="330" height="28" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="800.0" y="425.824" text-anchor="middle" font-size="13.4" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Hai cụ Tổ Nguyễn Phúc Từ Chung</text>
   </g>
   <line x1="800" y1="435" x2="800" y2="445" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
   <polygon points="796,443 804,443 800,450" fill="#ffe17d"/>
-  <g class="tree-node" data-name="Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)" data-gen="Bậc 4 · Tiên tổ" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm một cụ ông và hai cụ bà." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="ba_cu_ki_tien" data-name="Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)" data-gen="Bậc 4 · Tiên tổ" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm một cụ ông và hai cụ bà." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="625" y="450" width="350" height="28" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="800.0" y="468.752" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)</text>
   </g>
   <line x1="800" y1="478" x2="800" y2="488" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
   <polygon points="796,486 804,486 800,493" fill="#ffe17d"/>
-  <g class="tree-node" data-name="Cụ ông Nguyễn Phúc Thường Kiệt — Cụ bà Nhất: Nguyễn Thị Yên  ·  Cụ bà Nhì: Nguyễn Thị Ni" data-gen="Bậc 5 · Gia tiên" data-desc="Bậc 5 trong danh sách thờ phụng tại bát hương: Cụ ông Nguyễn Phúc Thường Kiệt cùng Cụ bà Nhất Nguyễn Thị Yên và Cụ bà Nhì Nguyễn Thị Ni." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="thuong_kiet" data-name="Cụ ông Nguyễn Phúc Thường Kiệt — Cụ bà Nhất: Nguyễn Thị Yên  ·  Cụ bà Nhì: Nguyễn Thị Ni" data-gen="Bậc 5 · Gia tiên" data-desc="Bậc 5 trong danh sách thờ phụng tại bát hương: Cụ ông Nguyễn Phúc Thường Kiệt cùng Cụ bà Nhất Nguyễn Thị Yên và Cụ bà Nhì Nguyễn Thị Ni." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="575" y="493" width="450" height="41" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="800.0" y="510.22" text-anchor="middle" font-size="13.6" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Cụ ông Nguyễn Phúc Thường Kiệt</text>
     <text x="800.0" y="525.39" text-anchor="middle" font-size="11.4" font-weight="500" fill="#ffe49e">Cụ bà Nhất: Nguyễn Thị Yên  ·  Cụ bà Nhì: Nguyễn Thị Ni</text>
   </g>
   <line x1="800" y1="534" x2="800" y2="544" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
   <polygon points="796,542 804,542 800,549" fill="#ffe17d"/>
-  <g class="tree-node" data-name="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt) — Phu nhân: Cụ Vũ Thị Phương Loan (Gia chủ)" data-gen="Đời 6 · Gia đình gốc" data-desc="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="phuong_loan" data-name="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt) — Phu nhân: Cụ Vũ Thị Phương Loan (Gia chủ)" data-gen="Đời 6 · Gia đình gốc" data-desc="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="545" y="549" width="510" height="46" rx="2.5" fill="url(#headBoxGrad)" stroke="url(#goldBorder)" stroke-width="2.1"/>
     <rect x="548.5" y="552.5" width="503" height="39" rx="1.5" fill="none" stroke="#ffe17d" stroke-opacity="0.55" stroke-width="0.8"/>
     <text x="800.0" y="568.32" text-anchor="middle" font-size="14.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)</text>
@@ -943,22 +1115,22 @@
   <polygon points="993,613 1001,613 997,620" fill="#ffe17d"/>
   <line x1="1351.5" y1="607" x2="1351.5" y2="615" stroke="#f5c857" stroke-width="1.6"/>
   <polygon points="1347.5,613 1355.5,613 1351.5,620" fill="#ffe17d"/>
-  <g class="tree-node" data-name="1. Nguyễn Thị Hồng Vân — Chồng: Phạm Ngọc Khuyến" data-gen="Đời 7 · Con 1 (Nhánh ngoại)" data-desc="Con thứ 1 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Phạm Ngọc Khuyến. Sinh 2 con: 1. Phạm Thị Minh Châu, 2. Phạm Thị Lan Hương." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="hong_van" data-name="1. Nguyễn Thị Hồng Vân — Chồng: Phạm Ngọc Khuyến" data-gen="Đời 7 · Con 1 (Nhánh ngoại)" data-desc="Con thứ 1 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Phạm Ngọc Khuyến. Sinh 2 con: 1. Phạm Thị Minh Châu, 2. Phạm Thị Lan Hương." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="182" y="620" width="228" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="296.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Nguyễn Thị Hồng Vân</text>
     <text x="296.0" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Chồng: Phạm Ngọc Khuyến</text>
   </g>
-  <g class="tree-node" data-name="2. Nguyễn Văn Dương — Vợ: Trịnh Thị Hoa" data-gen="Đời 7 · Con 2 (Nhánh nội)" data-desc="Con thứ 2 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Trịnh Thị Hoa. Sinh 2 con: 1. Nguyễn Trường Giang, 2. Nguyễn Trung Kiên." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="van_duong" data-name="2. Nguyễn Văn Dương — Vợ: Trịnh Thị Hoa" data-gen="Đời 7 · Con 2 (Nhánh nội)" data-desc="Con thứ 2 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Trịnh Thị Hoa. Sinh 2 con: 1. Nguyễn Trường Giang, 2. Nguyễn Trung Kiên." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="549" y="620" width="216" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="657.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Văn Dương</text>
     <text x="657.0" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Vợ: Trịnh Thị Hoa</text>
   </g>
-  <g class="tree-node" data-name="3. (Trần) Nguyễn Vũ Đại — Vợ: Vũ Thị Hoa" data-gen="Đời 7 · Con 3 (Nhánh nội)" data-desc="Con thứ 3 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Vũ Thị Hoa. Sinh 2 con: 1. Nguyễn Trường Khánh, 2. Nguyễn Tuấn Khanh." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="vu_dai" data-name="3. (Trần) Nguyễn Vũ Đại — Vợ: Vũ Thị Hoa" data-gen="Đời 7 · Con 3 (Nhánh nội)" data-desc="Con thứ 3 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Vũ Thị Hoa. Sinh 2 con: 1. Nguyễn Trường Khánh, 2. Nguyễn Tuấn Khanh." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="887" y="620" width="220" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="997.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">3. (Trần) Nguyễn Vũ Đại</text>
     <text x="997.0" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Vợ: Vũ Thị Hoa</text>
   </g>
-  <g class="tree-node" data-name="4. Nguyễn Thị Thúy Liễu — Chồng: Đỗ Văn Thi" data-gen="Đời 7 · Con 4 (Nhánh ngoại)" data-desc="Con thứ 4 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Đỗ Văn Thi. Sinh 2 con: 1. Đỗ Trường An, 2. Đỗ Thị Linh Chi." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="thuy_lieu" data-name="4. Nguyễn Thị Thúy Liễu — Chồng: Đỗ Văn Thi" data-gen="Đời 7 · Con 4 (Nhánh ngoại)" data-desc="Con thứ 4 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Đỗ Văn Thi. Sinh 2 con: 1. Đỗ Trường An, 2. Đỗ Thị Linh Chi." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="1239.5" y="620" width="224" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="1351.5" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">4. Nguyễn Thị Thúy Liễu</text>
     <text x="1351.5" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Chồng: Đỗ Văn Thi</text>
@@ -987,37 +1159,37 @@
   <polygon points="1259,691 1267,691 1263,698" fill="#ffe17d"/>
   <line x1="1440" y1="684" x2="1440" y2="693" stroke="#f5c857" stroke-width="1.6"/>
   <polygon points="1436,691 1444,691 1440,698" fill="#ffe17d"/>
-  <g class="tree-node" data-name="1. Phạm Thị Minh Châu" data-gen="Đời 8 · Cháu ngoại (Con 1)" data-desc="Con thứ 1 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến. Mẹ của 2 chắt ngoại: Phạm Phúc Bảo và Phạm Thục Linh." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="minh_chau" data-name="1. Phạm Thị Minh Châu" data-gen="Đời 8 · Cháu ngoại (Con 1)" data-desc="Con thứ 1 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến. Mẹ của 2 chắt ngoại: Phạm Phúc Bảo và Phạm Thục Linh." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="126" y="698" width="164" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="208.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Phạm Thị Minh Châu</text>
   </g>
-  <g class="tree-node" data-name="2. Phạm Thị Lan Hương" data-gen="Đời 8 · Cháu ngoại (Con 2)" data-desc="Con thứ 2 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="lan_huong" data-name="2. Phạm Thị Lan Hương" data-gen="Đời 8 · Cháu ngoại (Con 2)" data-desc="Con thứ 2 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="304" y="698" width="160" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="384.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Phạm Thị Lan Hương</text>
   </g>
-  <g class="tree-node" data-name="1. Nguyễn Trường Giang — Vợ: Phạm Thị Bích Nga" data-gen="Đời 8 · Cháu nội (Con 1)" data-desc="Con thứ 1 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa. Vợ: Phạm Thị Bích Nga. Sinh con: Nguyễn Như Bảo Ngọc." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="truong_giang" data-name="1. Nguyễn Trường Giang — Vợ: Phạm Thị Bích Nga" data-gen="Đời 8 · Cháu nội (Con 1)" data-desc="Con thứ 1 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa. Vợ: Phạm Thị Bích Nga. Sinh con: Nguyễn Như Bảo Ngọc." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="482" y="698" width="178" height="48" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="571.0" y="718.16" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Nguyễn Trường Giang</text>
     <text x="571.0" y="735.92" text-anchor="middle" font-size="10.6" font-weight="500" fill="#ffe49e">Vợ: Phạm Thị Bích Nga</text>
   </g>
-  <g class="tree-node" data-name="2. Nguyễn Trung Kiên" data-gen="Đời 8 · Cháu nội (Con 2)" data-desc="Con thứ 2 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="trung_kien" data-name="2. Nguyễn Trung Kiên" data-gen="Đời 8 · Cháu nội (Con 2)" data-desc="Con thứ 2 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="670" y="698" width="146" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="743.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Trung Kiên</text>
   </g>
-  <g class="tree-node" data-name="1. Nguyễn Trường Khánh" data-gen="Đời 8 · Cháu nội (Con 1)" data-desc="Con thứ 1 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="truong_khanh" data-name="1. Nguyễn Trường Khánh" data-gen="Đời 8 · Cháu nội (Con 1)" data-desc="Con thứ 1 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="834" y="698" width="160" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="914.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Nguyễn Trường Khánh</text>
   </g>
-  <g class="tree-node" data-name="2. Nguyễn Tuấn Khanh" data-gen="Đời 8 · Cháu nội (Con 2)" data-desc="Con thứ 2 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="tuan_khanh" data-name="2. Nguyễn Tuấn Khanh" data-gen="Đời 8 · Cháu nội (Con 2)" data-desc="Con thứ 2 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="1004" y="698" width="152" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="1080.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Tuấn Khanh</text>
   </g>
-  <g class="tree-node" data-name="1. Đỗ Trường An — Vợ: Nguyễn Trung Anh" data-gen="Đời 8 · Cháu ngoại (Con 1)" data-desc="Con thứ 1 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi. Vợ: Nguyễn Trung Anh. Sinh con: Đỗ Trường Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="truong_an" data-name="1. Đỗ Trường An — Vợ: Nguyễn Trung Anh" data-gen="Đời 8 · Cháu ngoại (Con 1)" data-desc="Con thứ 1 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi. Vợ: Nguyễn Trung Anh. Sinh con: Đỗ Trường Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="1174" y="698" width="178" height="48" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="1263.0" y="718.16" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Đỗ Trường An</text>
     <text x="1263.0" y="735.92" text-anchor="middle" font-size="10.6" font-weight="500" fill="#ffe49e">Vợ: Nguyễn Trung Anh</text>
   </g>
-  <g class="tree-node" data-name="2. Đỗ Thị Linh Chi" data-gen="Đời 8 · Cháu ngoại (Con 2)" data-desc="Con thứ 2 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="linh_chi" data-name="2. Đỗ Thị Linh Chi" data-gen="Đời 8 · Cháu ngoại (Con 2)" data-desc="Con thứ 2 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="1362" y="698" width="156" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="1440.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Đỗ Thị Linh Chi</text>
   </g>
@@ -1031,19 +1203,19 @@
   <polygon points="567,769 575,769 571,776" fill="#ffe17d"/>
   <line x1="1263" y1="746" x2="1263" y2="771" stroke="#f5c857" stroke-width="1.6"/>
   <polygon points="1259,769 1267,769 1263,776" fill="#ffe17d"/>
-  <g class="tree-node" data-name="Phạm Phúc Bảo" data-gen="Đời 9 · Chắt ngoại" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con chị Phạm Thị Minh Châu." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="phuc_bao" data-name="Phạm Phúc Bảo" data-gen="Đời 9 · Chắt ngoại" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con chị Phạm Thị Minh Châu." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="82" y="776" width="122" height="38" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="143.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Phạm Phúc Bảo</text>
   </g>
-  <g class="tree-node" data-name="Phạm Thục Linh" data-gen="Đời 9 · Chắt ngoại" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con chị Phạm Thị Minh Châu." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="thuc_linh" data-name="Phạm Thục Linh" data-gen="Đời 9 · Chắt ngoại" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con chị Phạm Thị Minh Châu." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="212" y="776" width="122" height="38" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="273.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Phạm Thục Linh</text>
   </g>
-  <g class="tree-node" data-name="Nguyễn Như Bảo Ngọc" data-gen="Đời 9 · Chắt nội" data-desc="Chắt nội cụ Thành Đạt &amp; cụ Phương Loan; con anh Nguyễn Trường Giang &amp; chị Phạm Thị Bích Nga." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="bao_ngoc" data-name="Nguyễn Như Bảo Ngọc" data-gen="Đời 9 · Chắt nội" data-desc="Chắt nội cụ Thành Đạt &amp; cụ Phương Loan; con anh Nguyễn Trường Giang &amp; chị Phạm Thị Bích Nga." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="487" y="776" width="168" height="38" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="571.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Nguyễn Như Bảo Ngọc</text>
   </g>
-  <g class="tree-node" data-name="Đỗ Trường Phúc" data-gen="Đời 9 · Chắt ngoại" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con anh Đỗ Trường An &amp; chị Nguyễn Trung Anh." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="truong_phuc" data-name="Đỗ Trường Phúc" data-gen="Đời 9 · Chắt ngoại" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con anh Đỗ Trường An &amp; chị Nguyễn Trung Anh." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="1189" y="776" width="148" height="38" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="1263.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Đỗ Trường Phúc</text>
   </g>
@@ -1054,9 +1226,8 @@
     </div>
   </section>
 
-  <!-- TAB 2: MOBILE-FIRST VERTICAL LIST & BRANCH EXPLORER -->
+  <!-- TAB 2: MOBILE-FIRST VERTICAL LIST -->
   <section class="panel" id="panel-list">
-    <!-- Mobile Ceremonial Banner Preview (1-tap fullscreen zoom) -->
     <div class="mobile-preview-card" id="mobilePreviewBtn">
       <img src="pha-do-nguyen-phuc-truyen-thong.png" alt="Phả đồ truyền thống Chi họ Nguyễn Phúc" loading="eager">
       <span class="mobile-preview-badge">
@@ -1065,7 +1236,6 @@
       </span>
     </div>
 
-    <!-- Mobile Quick Filter Chips -->
     <div class="branch-filter-strip" id="branchFilterStrip">
       <button class="chip active" data-filter="all">Tất cả (9 đời)</button>
       <button class="chip" data-filter="anc">Tiên tổ (1–6)</button>
@@ -1080,14 +1250,14 @@
 
       <div class="anc-section" data-group="anc">
         <div class="anc-stack">
-          <div class="v-card" data-gen="Bậc 1 · Tiên tổ" data-name="Hai vị Tổ Hương Bưu" data-desc="Bậc 1 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 1</span><strong>Hai vị Tổ Hương Bưu</strong></div>
-          <div class="v-card" data-gen="Bậc 2 · Tiên tổ" data-name="Hai cụ Tổ Nguyễn Phúc Hội Chới" data-desc="Bậc 2 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 2</span><strong>Hai cụ Tổ Nguyễn Phúc Hội Chới</strong></div>
-          <div class="v-card" data-gen="Bậc 3 · Tiên tổ" data-name="Hai cụ Tổ Nguyễn Phúc Từ Chung" data-desc="Bậc 3 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 3</span><strong>Hai cụ Tổ Nguyễn Phúc Từ Chung</strong></div>
-          <div class="v-card" data-gen="Bậc 4 · Tiên tổ" data-name="Ba cụ Kí Tiên" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm 1 cụ ông và 2 cụ bà."><span class="pill">Bậc 4</span><strong>Ba cụ Kí Tiên</strong><div class="spouse">Một cụ ông · Hai cụ bà</div></div>
-          <div class="v-card" data-gen="Bậc 5 · Gia tiên" data-name="Cụ ông Nguyễn Phúc Thường Kiệt" data-desc="Bậc 5 bát hương: Cụ ông Nguyễn Phúc Thường Kiệt; Cụ bà Nhất Nguyễn Thị Yên; Cụ bà Nhì Nguyễn Thị Ni."><span class="pill">Bậc 5</span><strong>Cụ ông Nguyễn Phúc Thường Kiệt</strong><div class="spouse">Cụ bà Nhất: Nguyễn Thị Yên · Cụ bà Nhì: Nguyễn Thị Ni</div></div>
+          <div class="v-card" data-pid="to_huong_buu" data-gen="Bậc 1 · Tiên tổ" data-name="Hai vị Tổ Hương Bưu" data-desc="Bậc 1 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 1</span><strong>Hai vị Tổ Hương Bưu</strong></div>
+          <div class="v-card" data-pid="to_hoi_choi" data-gen="Bậc 2 · Tiên tổ" data-name="Hai cụ Tổ Nguyễn Phúc Hội Chới" data-desc="Bậc 2 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 2</span><strong>Hai cụ Tổ Nguyễn Phúc Hội Chới</strong></div>
+          <div class="v-card" data-pid="to_tu_chung" data-gen="Bậc 3 · Tiên tổ" data-name="Hai cụ Tổ Nguyễn Phúc Từ Chung" data-desc="Bậc 3 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 3</span><strong>Hai cụ Tổ Nguyễn Phúc Từ Chung</strong></div>
+          <div class="v-card" data-pid="ba_cu_ki_tien" data-gen="Bậc 4 · Tiên tổ" data-name="Ba cụ Kí Tiên" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm 1 cụ ông và 2 cụ bà."><span class="pill">Bậc 4</span><strong>Ba cụ Kí Tiên</strong><div class="spouse">Một cụ ông · Hai cụ bà</div></div>
+          <div class="v-card" data-pid="thuong_kiet" data-gen="Bậc 5 · Gia tiên" data-name="Cụ ông Nguyễn Phúc Thường Kiệt" data-desc="Bậc 5 bát hương: Cụ ông Nguyễn Phúc Thường Kiệt; Cụ bà Nhất Nguyễn Thị Yên; Cụ bà Nhì Nguyễn Thị Ni."><span class="pill">Bậc 5</span><strong>Cụ ông Nguyễn Phúc Thường Kiệt</strong><div class="spouse">Cụ bà Nhất: Nguyễn Thị Yên · Cụ bà Nhì: Nguyễn Thị Ni</div></div>
         </div>
 
-        <div class="v-card head" data-gen="Đời 6 · Gia đình gốc" data-name="Ông Nguyễn Phúc Thành Đạt &amp; Cụ Vũ Thị Phương Loan" data-desc="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu.">
+        <div class="v-card head" data-pid="phuong_loan" data-gen="Đời 6 · Gia đình gốc" data-name="Ông Nguyễn Phúc Thành Đạt &amp; Cụ Vũ Thị Phương Loan" data-desc="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu.">
           <span class="pill">Đời 6 · Gia đình gốc</span><strong>Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)</strong>
           <div class="spouse">Phu nhân: <strong>Cụ Vũ Thị Phương Loan</strong> (Gia chủ / Chủ lễ)</div>
         </div>
@@ -1099,21 +1269,21 @@
             <span class="branch-title">Con 1 · Nhánh Ngoại</span>
             <span class="branch-count">6 thành viên</span>
           </div>
-          <div class="v-card" data-gen="Đời 7 · Con 1 (Nhánh ngoại)" data-name="Nguyễn Thị Hồng Vân &amp; Phạm Ngọc Khuyến" data-desc="Con thứ 1 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Phạm Ngọc Khuyến. Sinh 2 con: Minh Châu và Lan Hương.">
+          <div class="v-card" data-pid="hong_van" data-gen="Đời 7 · Con 1 (Nhánh ngoại)" data-name="Nguyễn Thị Hồng Vân &amp; Phạm Ngọc Khuyến" data-desc="Con thứ 1 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Phạm Ngọc Khuyến. Sinh 2 con: Minh Châu và Lan Hương.">
             <span class="pill">Con 1</span><strong>Nguyễn Thị Hồng Vân</strong>
             <div class="spouse">Chồng: Phạm Ngọc Khuyến</div>
           </div>
           <div class="sub-list">
             <div>
-              <div class="v-card" data-gen="Đời 8 · Cháu ngoại (Con 1)" data-name="Phạm Thị Minh Châu" data-desc="Con thứ 1 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến. Mẹ của 2 chắt ngoại: Phạm Phúc Bảo và Phạm Thục Linh.">
+              <div class="v-card" data-pid="minh_chau" data-gen="Đời 8 · Cháu ngoại (Con 1)" data-name="Phạm Thị Minh Châu" data-desc="Con thứ 1 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến. Mẹ của 2 chắt ngoại: Phạm Phúc Bảo và Phạm Thục Linh.">
                 <span class="pill">Cháu · Con 1</span><strong>Phạm Thị Minh Châu</strong>
               </div>
               <div class="sub-sub">
-                <div class="v-card" data-gen="Đời 9 · Chắt ngoại" data-name="Phạm Phúc Bảo" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con chị Phạm Thị Minh Châu."><span class="pill">Chắt</span><strong>Phạm Phúc Bảo</strong></div>
-                <div class="v-card" data-gen="Đời 9 · Chắt ngoại" data-name="Phạm Thục Linh" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con chị Phạm Thị Minh Châu."><span class="pill">Chắt</span><strong>Phạm Thục Linh</strong></div>
+                <div class="v-card" data-pid="phuc_bao" data-gen="Đời 9 · Chắt ngoại" data-name="Phạm Phúc Bảo" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con chị Phạm Thị Minh Châu."><span class="pill">Chắt</span><strong>Phạm Phúc Bảo</strong></div>
+                <div class="v-card" data-pid="thuc_linh" data-gen="Đời 9 · Chắt ngoại" data-name="Phạm Thục Linh" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con chị Phạm Thị Minh Châu."><span class="pill">Chắt</span><strong>Phạm Thục Linh</strong></div>
               </div>
             </div>
-            <div class="v-card" data-gen="Đời 8 · Cháu ngoại (Con 2)" data-name="Phạm Thị Lan Hương" data-desc="Con thứ 2 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến.">
+            <div class="v-card" data-pid="lan_huong" data-gen="Đời 8 · Cháu ngoại (Con 2)" data-name="Phạm Thị Lan Hương" data-desc="Con thứ 2 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến.">
               <span class="pill">Cháu · Con 2</span><strong>Phạm Thị Lan Hương</strong>
             </div>
           </div>
@@ -1124,21 +1294,21 @@
             <span class="branch-title">Con 2 · Nhánh Nội</span>
             <span class="branch-count">6 thành viên</span>
           </div>
-          <div class="v-card" data-gen="Đời 7 · Con 2 (Nhánh nội)" data-name="Nguyễn Văn Dương &amp; Trịnh Thị Hoa" data-desc="Con thứ 2 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Trịnh Thị Hoa. Sinh 2 con: Trường Giang và Trung Kiên.">
+          <div class="v-card" data-pid="van_duong" data-gen="Đời 7 · Con 2 (Nhánh nội)" data-name="Nguyễn Văn Dương &amp; Trịnh Thị Hoa" data-desc="Con thứ 2 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Trịnh Thị Hoa. Sinh 2 con: Trường Giang và Trung Kiên.">
             <span class="pill">Con 2</span><strong>Nguyễn Văn Dương</strong>
             <div class="spouse">Vợ: Trịnh Thị Hoa</div>
           </div>
           <div class="sub-list">
             <div>
-              <div class="v-card" data-gen="Đời 8 · Cháu nội (Con 1)" data-name="Nguyễn Trường Giang &amp; Phạm Thị Bích Nga" data-desc="Con thứ 1 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa. Vợ: Phạm Thị Bích Nga. Sinh con: Nguyễn Như Bảo Ngọc.">
+              <div class="v-card" data-pid="truong_giang" data-gen="Đời 8 · Cháu nội (Con 1)" data-name="Nguyễn Trường Giang &amp; Phạm Thị Bích Nga" data-desc="Con thứ 1 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa. Vợ: Phạm Thị Bích Nga. Sinh con: Nguyễn Như Bảo Ngọc.">
                 <span class="pill">Cháu · Con 1</span><strong>Nguyễn Trường Giang</strong>
                 <div class="spouse">Vợ: Phạm Thị Bích Nga</div>
               </div>
               <div class="sub-sub">
-                <div class="v-card" data-gen="Đời 9 · Chắt nội" data-name="Nguyễn Như Bảo Ngọc" data-desc="Chắt nội cụ Thành Đạt &amp; cụ Phương Loan; con anh Nguyễn Trường Giang &amp; chị Phạm Thị Bích Nga."><span class="pill">Chắt</span><strong>Nguyễn Như Bảo Ngọc</strong></div>
+                <div class="v-card" data-pid="bao_ngoc" data-gen="Đời 9 · Chắt nội" data-name="Nguyễn Như Bảo Ngọc" data-desc="Chắt nội cụ Thành Đạt &amp; cụ Phương Loan; con anh Nguyễn Trường Giang &amp; chị Phạm Thị Bích Nga."><span class="pill">Chắt</span><strong>Nguyễn Như Bảo Ngọc</strong></div>
               </div>
             </div>
-            <div class="v-card" data-gen="Đời 8 · Cháu nội (Con 2)" data-name="Nguyễn Trung Kiên" data-desc="Con thứ 2 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa.">
+            <div class="v-card" data-pid="trung_kien" data-gen="Đời 8 · Cháu nội (Con 2)" data-name="Nguyễn Trung Kiên" data-desc="Con thứ 2 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa.">
               <span class="pill">Cháu · Con 2</span><strong>Nguyễn Trung Kiên</strong>
             </div>
           </div>
@@ -1149,13 +1319,13 @@
             <span class="branch-title">Con 3 · Nhánh Nội</span>
             <span class="branch-count">4 thành viên</span>
           </div>
-          <div class="v-card" data-gen="Đời 7 · Con 3 (Nhánh nội)" data-name="(Trần) Nguyễn Vũ Đại &amp; Vũ Thị Hoa" data-desc="Con thứ 3 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Vũ Thị Hoa. Sinh 2 con: Trường Khánh và Tuấn Khanh.">
+          <div class="v-card" data-pid="vu_dai" data-gen="Đời 7 · Con 3 (Nhánh nội)" data-name="(Trần) Nguyễn Vũ Đại &amp; Vũ Thị Hoa" data-desc="Con thứ 3 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Vũ Thị Hoa. Sinh 2 con: Trường Khánh và Tuấn Khanh.">
             <span class="pill">Con 3</span><strong>(Trần) Nguyễn Vũ Đại</strong>
             <div class="spouse">Vợ: Vũ Thị Hoa</div>
           </div>
           <div class="sub-list">
-            <div class="v-card" data-gen="Đời 8 · Cháu nội (Con 1)" data-name="Nguyễn Trường Khánh" data-desc="Con thứ 1 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa."><span class="pill">Cháu · Con 1</span><strong>Nguyễn Trường Khánh</strong></div>
-            <div class="v-card" data-gen="Đời 8 · Cháu nội (Con 2)" data-name="Nguyễn Tuấn Khanh" data-desc="Con thứ 2 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa."><span class="pill">Cháu · Con 2</span><strong>Nguyễn Tuấn Khanh</strong></div>
+            <div class="v-card" data-pid="truong_khanh" data-gen="Đời 8 · Cháu nội (Con 1)" data-name="Nguyễn Trường Khánh" data-desc="Con thứ 1 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa."><span class="pill">Cháu · Con 1</span><strong>Nguyễn Trường Khánh</strong></div>
+            <div class="v-card" data-pid="tuan_khanh" data-gen="Đời 8 · Cháu nội (Con 2)" data-name="Nguyễn Tuấn Khanh" data-desc="Con thứ 2 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa."><span class="pill">Cháu · Con 2</span><strong>Nguyễn Tuấn Khanh</strong></div>
           </div>
         </div>
 
@@ -1164,21 +1334,21 @@
             <span class="branch-title">Con 4 · Nhánh Ngoại</span>
             <span class="branch-count">6 thành viên</span>
           </div>
-          <div class="v-card" data-gen="Đời 7 · Con 4 (Nhánh ngoại)" data-name="Nguyễn Thị Thúy Liễu &amp; Đỗ Văn Thi" data-desc="Con thứ 4 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Đỗ Văn Thi. Sinh 2 con: Trường An và Linh Chi.">
+          <div class="v-card" data-pid="thuy_lieu" data-gen="Đời 7 · Con 4 (Nhánh ngoại)" data-name="Nguyễn Thị Thúy Liễu &amp; Đỗ Văn Thi" data-desc="Con thứ 4 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Đỗ Văn Thi. Sinh 2 con: Trường An và Linh Chi.">
             <span class="pill">Con 4</span><strong>Nguyễn Thị Thúy Liễu</strong>
             <div class="spouse">Chồng: Đỗ Văn Thi</div>
           </div>
           <div class="sub-list">
             <div>
-              <div class="v-card" data-gen="Đời 8 · Cháu ngoại (Con 1)" data-name="Đỗ Trường An &amp; Nguyễn Trung Anh" data-desc="Con thứ 1 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi. Vợ: Nguyễn Trung Anh. Sinh con: Đỗ Trường Phúc.">
+              <div class="v-card" data-pid="truong_an" data-gen="Đời 8 · Cháu ngoại (Con 1)" data-name="Đỗ Trường An &amp; Nguyễn Trung Anh" data-desc="Con thứ 1 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi. Vợ: Nguyễn Trung Anh. Sinh con: Đỗ Trường Phúc.">
                 <span class="pill">Cháu · Con 1</span><strong>Đỗ Trường An</strong>
                 <div class="spouse">Vợ: Nguyễn Trung Anh</div>
               </div>
               <div class="sub-sub">
-                <div class="v-card" data-gen="Đời 9 · Chắt ngoại" data-name="Đỗ Trường Phúc" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con anh Đỗ Trường An &amp; chị Nguyễn Trung Anh."><span class="pill">Chắt</span><strong>Đỗ Trường Phúc</strong></div>
+                <div class="v-card" data-pid="truong_phuc" data-gen="Đời 9 · Chắt ngoại" data-name="Đỗ Trường Phúc" data-desc="Chắt ngoại cụ Thành Đạt &amp; cụ Phương Loan; con anh Đỗ Trường An &amp; chị Nguyễn Trung Anh."><span class="pill">Chắt</span><strong>Đỗ Trường Phúc</strong></div>
               </div>
             </div>
-            <div class="v-card" data-gen="Đời 8 · Cháu ngoại (Con 2)" data-name="Đỗ Thị Linh Chi" data-desc="Con thứ 2 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi.">
+            <div class="v-card" data-pid="linh_chi" data-gen="Đời 8 · Cháu ngoại (Con 2)" data-name="Đỗ Thị Linh Chi" data-desc="Con thứ 2 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi.">
               <span class="pill">Cháu · Con 2</span><strong>Đỗ Thị Linh Chi</strong>
             </div>
           </div>
@@ -1187,7 +1357,59 @@
     </div>
   </section>
 
-  <!-- TAB 3: APPENDIX -->
+  <!-- TAB 3: KINSHIP / XƯNG HÔ CALCULATOR -->
+  <section class="panel" id="panel-kinship">
+    <div class="kin-wrap">
+      <div class="kin-header">
+        <h2>Tra Cứu Xưng Hô Tự Động (Chuẩn Miền Bắc)</h2>
+        <p>Chọn 2 thành viên bất kỳ trong phả hệ để xem ngay cách gọi hai chiều, vai vế dòng họ và đường nối huyết thống.</p>
+      </div>
+
+      <div class="kin-picker-row">
+        <div class="kin-field">
+          <label for="kinSelectA">Người thứ nhất (A)</label>
+          <select id="kinSelectA" class="kin-select"></select>
+        </div>
+        <button class="kin-swap-btn" id="kinSwapBtn" title="Đổi vai A và B">⇄ Đổi</button>
+        <div class="kin-field">
+          <label for="kinSelectB">Người thứ hai (B)</label>
+          <select id="kinSelectB" class="kin-select"></select>
+        </div>
+      </div>
+
+      <div class="kin-presets">
+        <span class="kin-presets-label">Thử nhanh:</span>
+        <button class="preset-chip" data-a="bao_ngoc" data-b="trung_kien">Bảo Ngọc ↔ Trung Kiên</button>
+        <button class="preset-chip" data-a="bao_ngoc" data-b="vu_dai">Bảo Ngọc ↔ Vũ Đại</button>
+        <button class="preset-chip" data-a="trung_kien" data-b="hong_van">Trung Kiên ↔ Hồng Vân</button>
+        <button class="preset-chip" data-a="minh_chau" data-b="van_duong">Minh Châu ↔ Văn Dương</button>
+        <button class="preset-chip" data-a="trinh_hoa" data-b="vu_hoa">Trịnh Thị Hoa ↔ Vũ Thị Hoa</button>
+        <button class="preset-chip" data-a="bao_ngoc" data-b="truong_phuc">Bảo Ngọc ↔ Trường Phúc</button>
+      </div>
+
+      <div class="kin-result-grid">
+        <div class="kin-card">
+          <div class="kin-dir"><strong id="resNameA1"></strong> gọi <strong id="resNameB1"></strong> là:</div>
+          <div class="kin-call-main" id="resCallAB">—</div>
+          <div class="kin-self-line">Xưng hô: <strong id="resSelfAB">—</strong></div>
+        </div>
+        <div class="kin-card secondary">
+          <div class="kin-dir"><strong id="resNameB2"></strong> gọi <strong id="resNameA2"></strong> là:</div>
+          <div class="kin-call-main" id="resCallBA">—</div>
+          <div class="kin-self-line">Xưng hô: <strong id="resSelfBA">—</strong></div>
+        </div>
+      </div>
+
+      <div class="kin-explain-box">
+        <div class="kin-rel-title" id="resRelTitle"></div>
+        <p class="kin-rel-note" id="resRelNote"></p>
+        <div class="kin-trail-label">Đường nối quan hệ trên cây phả hệ</div>
+        <div class="kin-trail" id="resTrail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: APPENDIX -->
   <section class="panel" id="panel-appendix">
     <div class="app-grid">
       <div class="app-box">
@@ -1209,7 +1431,7 @@
     </div>
   </section>
 
-  <!-- TAB 4 (MOBILE ONLY): DOWNLOADS & SHARE -->
+  <!-- TAB 5 (MOBILE ONLY): DOWNLOADS & SHARE -->
   <section class="panel mobile-download-panel" id="panel-downloads">
     <div class="dl-card-list">
       <button class="dl-card" id="dlOpenLightbox">
@@ -1248,7 +1470,7 @@
   </footer>
 </div>
 
-<!-- MOBILE FIXED BOTTOM NAVIGATION -->
+<!-- MOBILE FIXED BOTTOM NAVIGATION (5 TABS) -->
 <nav class="mobile-bottom-nav" aria-label="Điều hướng">
   <button class="mbn-btn active" data-tab="list">
     <svg viewBox="0 0 24 24"><path d="M12 3v6m0 0H6v4m6-4h6v4M4 13h4v4H4zm12 0h4v4h-4zm-6-10h4v4h-4z"/></svg>
@@ -1257,6 +1479,10 @@
   <button class="mbn-btn" data-tab="chart">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h4"/></svg>
     <span>Phả đồ</span>
+  </button>
+  <button class="mbn-btn" data-tab="kinship">
+    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Xưng hô</span>
   </button>
   <button class="mbn-btn" data-tab="appendix">
     <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1275,7 +1501,10 @@
     <span class="detail-gen" id="sheetGen"></span>
     <h4 id="sheetName"></h4>
     <p id="sheetDesc"></p>
-    <button class="sheet-close" id="sheetClose">Đóng</button>
+    <div class="sheet-btn-row">
+      <button class="sheet-kin-btn" id="sheetKinBtn">Tra cứu xưng hô →</button>
+      <button class="sheet-close" id="sheetClose">Đóng</button>
+    </div>
   </div>
 </div>
 
@@ -1297,12 +1526,343 @@
 
 <script>
 (function () {
+  
+  const PEOPLE_LIST = [{"id": "to_huong_buu", "name": "Hai vị Tổ Hương Bưu", "gen": 1, "gender": "G", "parentId": null, "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "to_hoi_choi", "name": "Hai cụ Tổ Nguyễn Phúc Hội Chới", "gen": 2, "gender": "G", "parentId": "to_huong_buu", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "to_tu_chung", "name": "Hai cụ Tổ Nguyễn Phúc Từ Chung", "gen": 3, "gender": "G", "parentId": "to_hoi_choi", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "ba_cu_ki_tien", "name": "Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)", "gen": 4, "gender": "G", "parentId": "to_tu_chung", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "thuong_kiet", "name": "Cụ ông Nguyễn Phúc Thường Kiệt", "gen": 5, "gender": "M", "parentId": "ba_cu_ki_tien", "spouseId": "thi_yen", "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "thi_yen", "name": "Cụ bà Nhất Nguyễn Thị Yên", "gen": 5, "gender": "F", "parentId": null, "spouseId": "thuong_kiet", "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": false}, {"id": "thi_ni", "name": "Cụ bà Nhì Nguyễn Thị Ni", "gen": 5, "gender": "F", "parentId": null, "spouseId": "thuong_kiet", "order": 2, "group": "Tiên tổ (Bậc 1–5)", "isBlood": false}, {"id": "thanh_dat", "name": "Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)", "gen": 6, "gender": "M", "parentId": "thuong_kiet", "spouseId": "phuong_loan", "order": 1, "group": "Đời 6 · Đời Cụ", "isBlood": true}, {"id": "phuong_loan", "name": "Cụ Vũ Thị Phương Loan", "gen": 6, "gender": "F", "parentId": null, "spouseId": "thanh_dat", "order": 1, "group": "Đời 6 · Đời Cụ", "isBlood": false}, {"id": "hong_van", "name": "Nguyễn Thị Hồng Vân", "gen": 7, "gender": "F", "parentId": "thanh_dat", "spouseId": "ngoc_khuyen", "order": 1, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "ngoc_khuyen", "name": "Phạm Ngọc Khuyến", "gen": 7, "gender": "M", "parentId": null, "spouseId": "hong_van", "order": 1, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "van_duong", "name": "Nguyễn Văn Dương", "gen": 7, "gender": "M", "parentId": "thanh_dat", "spouseId": "trinh_hoa", "order": 2, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "trinh_hoa", "name": "Trịnh Thị Hoa", "gen": 7, "gender": "F", "parentId": null, "spouseId": "van_duong", "order": 2, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "vu_dai", "name": "(Trần) Nguyễn Vũ Đại", "gen": 7, "gender": "M", "parentId": "thanh_dat", "spouseId": "vu_hoa", "order": 3, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "vu_hoa", "name": "Vũ Thị Hoa", "gen": 7, "gender": "F", "parentId": null, "spouseId": "vu_dai", "order": 3, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "thuy_lieu", "name": "Nguyễn Thị Thúy Liễu", "gen": 7, "gender": "F", "parentId": "thanh_dat", "spouseId": "van_thi", "order": 4, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "van_thi", "name": "Đỗ Văn Thi", "gen": 7, "gender": "M", "parentId": null, "spouseId": "thuy_lieu", "order": 4, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "minh_chau", "name": "Phạm Thị Minh Châu", "gen": 8, "gender": "F", "parentId": "hong_van", "spouseId": null, "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "lan_huong", "name": "Phạm Thị Lan Hương", "gen": 8, "gender": "F", "parentId": "hong_van", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_giang", "name": "Nguyễn Trường Giang", "gen": 8, "gender": "M", "parentId": "van_duong", "spouseId": "bich_nga", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "bich_nga", "name": "Phạm Thị Bích Nga", "gen": 8, "gender": "F", "parentId": null, "spouseId": "truong_giang", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": false}, {"id": "trung_kien", "name": "Nguyễn Trung Kiên", "gen": 8, "gender": "M", "parentId": "van_duong", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_khanh", "name": "Nguyễn Trường Khánh", "gen": 8, "gender": "M", "parentId": "vu_dai", "spouseId": null, "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "tuan_khanh", "name": "Nguyễn Tuấn Khanh", "gen": 8, "gender": "M", "parentId": "vu_dai", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_an", "name": "Đỗ Trường An", "gen": 8, "gender": "M", "parentId": "thuy_lieu", "spouseId": "trung_anh", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "trung_anh", "name": "Nguyễn Trung Anh", "gen": 8, "gender": "F", "parentId": null, "spouseId": "truong_an", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": false}, {"id": "linh_chi", "name": "Đỗ Thị Linh Chi", "gen": 8, "gender": "F", "parentId": "thuy_lieu", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "phuc_bao", "name": "Phạm Phúc Bảo", "gen": 9, "gender": "M", "parentId": "minh_chau", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "thuc_linh", "name": "Phạm Thục Linh", "gen": 9, "gender": "F", "parentId": "minh_chau", "spouseId": null, "order": 2, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "bao_ngoc", "name": "Nguyễn Như Bảo Ngọc", "gen": 9, "gender": "F", "parentId": "truong_giang", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "truong_phuc", "name": "Đỗ Trường Phúc", "gen": 9, "gender": "M", "parentId": "truong_an", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}];
+  const PEOPLE = Object.fromEntries(PEOPLE_LIST.map(p => [p.id, p]));
+
+  function getBloodAnchor(p) {
+    return p.isBlood ? p : PEOPLE[p.spouseId];
+  }
+
+  function getAncestryChain(bloodPerson) {
+    // Returns [bloodPerson, parent, grandparent, ..., root]
+    const chain = [];
+    let cur = bloodPerson;
+    while (cur) {
+      chain.push(cur);
+      cur = cur.parentId ? PEOPLE[cur.parentId] : null;
+    }
+    return chain;
+  }
+
+  function findLCA(bloodA, bloodB) {
+    const chainA = getAncestryChain(bloodA);
+    const chainB = getAncestryChain(bloodB);
+    const mapB = new Map();
+    chainB.forEach((p, idx) => mapB.set(p.id, idx));
+    for (let i = 0; i < chainA.length; i++) {
+      if (mapB.has(chainA[i].id)) {
+        return {
+          lca: chainA[i],
+          upA: i,
+          upB: mapB.get(chainA[i].id),
+          pathA: chainA.slice(0, i + 1), // bloodA -> ... -> lca
+          pathB: chainB.slice(0, mapB.get(chainA[i].id) + 1) // bloodB -> ... -> lca
+        };
+      }
+    }
+    return null;
+  }
+
+  function isPaternalVia(descendantBlood, ancestorGen) {
+    // Check whether the child of ancestorGen leading down to descendantBlood is male (nội) or female (ngoại).
+    // For direct 1-gen parent-child, check parent's gender. For 2+ gens, check the child of the ancestor (or immediate parent for uncle/aunt).
+    let cur = descendantBlood;
+    while (cur && cur.gen > ancestorGen + 1) {
+      cur = cur.parentId ? PEOPLE[cur.parentId] : null;
+    }
+    return cur ? cur.gender === 'M' : true;
+  }
+
+  function formatSpouseTag(person) {
+    return person.gender === 'M' ? 'rể' : 'dâu';
+  }
+
+  function resolveOneWay(speaker, target) {
+    // Returns { call, self, relation, note, trail }
+    if (speaker.id === target.id) {
+      return { call: 'Chính mình', self: 'Tôi', relation: 'Cùng một người', note: 'Hãy chọn 2 thành viên khác nhau để tra cứu cách xưng hô.', trail: [speaker.name] };
+    }
+
+    // 1. Direct spouses (including Cụ bà Nhất & Cụ bà Nhì with Cụ Thường Kiệt)
+    if (speaker.spouseId === target.id || target.spouseId === speaker.id) {
+      if (speaker.gender === 'M') {
+        return { call: 'Vợ (Em)', self: 'Chồng (Anh)', relation: 'Vợ chồng', note: 'Quan hệ hôn nhân trực tiếp.', trail: [speaker.name, '⟷', target.name] };
+      }
+      return { call: 'Chồng (Anh)', self: 'Vợ (Em)', relation: 'Vợ chồng', note: 'Quan hệ hôn nhân trực tiếp.', trail: [speaker.name, '⟷', target.name] };
+    }
+    // Special case: Cụ bà Nhất Yên & Cụ bà Nhì Ni (both spouses of Cụ Thường Kiệt)
+    if (!speaker.isBlood && !target.isBlood && speaker.spouseId === target.spouseId) {
+      if (speaker.order < target.order) {
+        return { call: 'Em (Bà Nhì)', self: 'Chị (Bà Nhất)', relation: 'Chính thất – Thứ thất (cùng phu quân)', note: 'Cả hai cụ bà đều là phu nhân của Cụ ông Nguyễn Phúc Thường Kiệt.', trail: [speaker.name, '⟷', PEOPLE[speaker.spouseId].name, '⟷', target.name] };
+      }
+      return { call: 'Chị (Bà Nhất)', self: 'Em (Bà Nhì)', relation: 'Thứ thất – Chính thất (cùng phu quân)', note: 'Cả hai cụ bà đều là phu nhân của Cụ ông Nguyễn Phúc Thường Kiệt.', trail: [speaker.name, '⟷', PEOPLE[speaker.spouseId].name, '⟷', target.name] };
+    }
+
+    const bA = getBloodAnchor(speaker);
+    const bB = getBloodAnchor(target);
+    const lcaInfo = findLCA(bA, bB);
+    const { lca, upA, upB, pathA, pathB } = lcaInfo;
+
+    // Build visual trail from speaker -> lca -> target
+    const trail = [];
+    if (!speaker.isBlood) trail.push(speaker.name + ' (vợ/chồng)');
+    pathA.forEach(p => trail.push(p.name));
+    for (let i = pathB.length - 2; i >= 0; i--) trail.push(pathB[i].name);
+    if (!target.isBlood) trail.push(target.name + ' (vợ/chồng)');
+
+    // 2. DIRECT LINEAGE: target is ancestor of speaker (upB === 0, upA > 0)
+    if (upB === 0 && upA > 0) {
+      const inLawA = !speaker.isBlood;
+      const inLawTag = inLawA ? (speaker.gender === 'F' ? ' dâu' : ' rể') : '';
+      const spouseOfTarget = target.gender === 'M' ? 'chồng' : 'vợ';
+      if (upA === 1) {
+        if (inLawA) {
+          const side = bA.gender === 'M' ? 'chồng' : 'vợ';
+          const title = target.gender === 'M' ? `Bố ${side}` : (target.gender === 'F' ? `Mẹ ${side}` : 'Bố mẹ');
+          return { call: title, self: `Con (${formatSpouseTag(speaker)})`, relation: `${title} – Con ${formatSpouseTag(speaker)}`, note: `${speaker.name} kết hôn với ${bA.name}.`, trail };
+        }
+        const title = target.gender === 'M' ? 'Bố (Cha)' : (target.gender === 'F' ? 'Mẹ' : 'Cha mẹ');
+        return { call: title, self: 'Con', relation: 'Cha mẹ – Con ruột', note: `Quan hệ trực hệ cách 1 đời.`, trail };
+      }
+      const isPat = isPaternalVia(bA, target.gen);
+      const noiNgoai = isPat ? 'nội' : 'ngoại';
+      if (upA === 2) {
+        const title = target.gender === 'M' ? `Ông ${noiNgoai}` : (target.gender === 'F' ? `Bà ${noiNgoai}` : `Ông bà ${noiNgoai}`);
+        return { call: title, self: `Cháu${inLawTag}`, relation: `${title} – Cháu${inLawTag} ${noiNgoai}`, note: `Quan hệ trực hệ cách 2 đời (${isPat ? 'nhánh nội' : 'nhánh ngoại'}).`, trail };
+      }
+      if (upA === 3) {
+        const title = target.gender === 'M' ? `Cụ ông (${noiNgoai})` : (target.gender === 'F' ? `Cụ bà (${noiNgoai})` : 'Các cụ');
+        return { call: title, self: `Chắt${inLawTag}`, relation: `Cụ – Chắt${inLawTag} ${noiNgoai}`, note: `Quan hệ trực hệ cách 3 đời (${isPat ? 'nhánh nội' : 'nhánh ngoại'}).`, trail };
+      }
+      if (upA === 4) {
+        const title = target.gender === 'M' ? 'Kỵ ông (Cụ kỵ)' : (target.gender === 'F' ? 'Kỵ bà (Cụ kỵ)' : 'Cụ Kỵ');
+        return { call: title, self: 'Chút / Chít', relation: `Kỵ – Chút/Chít (cách 4 đời)`, note: 'Quan hệ trực hệ cách 4 đời.', trail };
+      }
+      return { call: 'Cụ Tổ / Tiên tổ', self: 'Con cháu đời sau', relation: `Tiên tổ – Hậu duệ (cách ${upA} bậc)`, note: 'Thờ phụng tại bát hương gia tiên chi họ Nguyễn Phúc.', trail };
+    }
+
+    // 3. DIRECT LINEAGE: target is descendant of speaker (upA === 0, upB > 0)
+    if (upA === 0 && upB > 0) {
+      const inLawB = !target.isBlood;
+      const inLawTag = inLawB ? (target.gender === 'F' ? ' dâu' : ' rể') : '';
+      if (upB === 1) {
+        const self = speaker.gender === 'M' ? 'Bố' : (speaker.gender === 'F' ? 'Mẹ' : 'Cha mẹ');
+        const call = inLawB ? `Con ${formatSpouseTag(target)}` : (target.gender === 'M' ? 'Con trai' : 'Con gái');
+        return { call, self, relation: `${self} – ${call}`, note: 'Quan hệ trực hệ cách 1 đời.', trail };
+      }
+      const isPat = isPaternalVia(bB, speaker.gen);
+      const noiNgoai = isPat ? 'nội' : 'ngoại';
+      if (upB === 2) {
+        const self = speaker.gender === 'M' ? 'Ông' : (speaker.gender === 'F' ? 'Bà' : 'Ông bà');
+        return { call: `Cháu${inLawTag} ${noiNgoai}`, self, relation: `${self} ${noiNgoai} – Cháu${inLawTag} ${noiNgoai}`, note: `Quan hệ trực hệ cách 2 đời (${isPat ? 'nhánh nội' : 'nhánh ngoại'}).`, trail };
+      }
+      if (upB === 3) {
+        const self = speaker.gender === 'M' ? 'Cụ ông' : (speaker.gender === 'F' ? 'Cụ bà' : 'Các cụ');
+        return { call: `Chắt${inLawTag} ${noiNgoai}`, self, relation: `${self} – Chắt${inLawTag} ${noiNgoai}`, note: `Quan hệ trực hệ cách 3 đời (${isPat ? 'nhánh nội' : 'nhánh ngoại'}).`, trail };
+      }
+      if (upB === 4) {
+        const self = speaker.gender === 'M' ? 'Kỵ ông' : (speaker.gender === 'F' ? 'Kỵ bà' : 'Cụ Kỵ');
+        return { call: 'Chút / Chít', self, relation: `${self} – Chút/Chít (cách 4 đời)`, note: 'Quan hệ trực hệ cách 4 đời.', trail };
+      }
+      return { call: `Con cháu đời sau (cách ${upB} bậc)`, self: 'Tiên tổ', relation: `Tiên tổ – Hậu duệ (cách ${upB} bậc)`, note: 'Thuộc hệ thống thờ phụng tại bát hương gia tiên.', trail };
+    }
+
+    // 4. COLLATERAL RELATIVES (both upA >= 1 and upB >= 1)
+    // Branch heads directly under LCA:
+    const branchA = pathA[pathA.length - 2];
+    const branchB = pathB[pathB.length - 2];
+    const aOlder = branchA.order < branchB.order; // true if A's branch is senior to B's branch
+    const genDiff = target.gen - speaker.gen; // >0 means target is younger generation; <0 means target is older generation
+
+    // 4a. SAME GENERATION (Siblings or Cousins)
+    if (genDiff === 0) {
+      const isSibling = (upA === 1 && upB === 1);
+      const hoSuffix = isSibling ? '' : ' họ';
+      // Both are blood
+      if (speaker.isBlood && target.isBlood) {
+        if (aOlder) {
+          const call = isSibling
+            ? (target.gender === 'M' ? 'Em trai' : 'Em gái')
+            : 'Em họ';
+          const self = speaker.gender === 'M' ? 'Anh' : 'Chị';
+          return {
+            call, self,
+            relation: isSibling ? `${self} – ${call} ruột` : `${self} – ${call} (vai vế theo đời trên)`,
+            note: isSibling
+              ? `${speaker.name} là con thứ ${branchA.order}, ${target.name} là con thứ ${branchB.order}.`
+              : `Theo vai vế dòng họ: nhánh ${branchA.name} (Con ${branchA.order}) là vai anh/chị của nhánh ${branchB.name} (Con ${branchB.order}).`,
+            trail
+          };
+        } else {
+          const call = isSibling
+            ? (target.gender === 'M' ? 'Anh trai' : 'Chị gái')
+            : (target.gender === 'M' ? 'Anh họ' : 'Chị họ');
+          const self = 'Em';
+          return {
+            call, self,
+            relation: isSibling ? `${call} – Em ruột` : `${call} – Em họ (vai vế theo đời trên)`,
+            note: isSibling
+              ? `${target.name} là con thứ ${branchB.order}, ${speaker.name} là con thứ ${branchA.order}.`
+              : `Theo vai vế dòng họ: nhánh ${branchB.name} (Con ${branchB.order}) là vai anh/chị của nhánh ${branchA.name} (Con ${branchA.order}).`,
+            trail
+          };
+        }
+      }
+      // Speaker is blood, target is spouse of sibling/cousin (Anh rể, Chị dâu, Em dâu, Em rể)
+      if (speaker.isBlood && !target.isBlood) {
+        if (aOlder) {
+          const call = target.gender === 'F' ? `Em dâu${hoSuffix}` : `Em rể${hoSuffix}`;
+          const self = speaker.gender === 'M' ? 'Anh' : 'Chị';
+          return { call, self, relation: `${self} – ${call}`, note: `${target.name} kết hôn với ${bB.name} (vai em${hoSuffix}).`, trail };
+        } else {
+          const call = target.gender === 'F' ? `Chị dâu${hoSuffix}` : `Anh rể${hoSuffix}`;
+          return { call, self: 'Em', relation: `${call} – Em`, note: `${target.name} kết hôn với ${bB.name} (vai anh/chị${hoSuffix}).`, trail };
+        }
+      }
+      // Speaker is spouse, target is blood (Anh/Chị/Em chồng hoặc vợ)
+      if (!speaker.isBlood && target.isBlood) {
+        const sideWord = bA.gender === 'M' ? 'chồng' : 'vợ';
+        const suffix = isSibling ? ` ${sideWord}` : ` họ bên ${sideWord}`;
+        if (aOlder) {
+          const call = `Em${suffix}`;
+          const self = speaker.gender === 'M' ? 'Anh' : 'Chị';
+          return { call, self, relation: `${self} ${formatSpouseTag(speaker)} – ${call}`, note: `${speaker.name} gọi theo vai vế của ${bA.name}.`, trail };
+        } else {
+          const call = (target.gender === 'M' ? 'Anh' : 'Chị') + suffix;
+          return { call, self: 'Em', relation: `${call} – Em ${formatSpouseTag(speaker)}`, note: `${speaker.name} gọi theo vai vế của ${bA.name}.`, trail };
+        }
+      }
+      // Both are spouses (Chị em dâu / Anh em cột chèo / Thông gia ngang hàng)
+      const sameGender = speaker.gender === target.gender;
+      const pairDesc = sameGender
+        ? (speaker.gender === 'F' ? `Chị em dâu${hoSuffix}` : `Anh em cột chèo (đồng hao)${hoSuffix}`)
+        : `Thông gia ngang vai (dâu – rể${hoSuffix})`;
+      if (aOlder) {
+        const call = (sameGender && target.gender === 'M')
+          ? `Em (cột chèo)${hoSuffix}`
+          : (target.gender === 'F' ? `Em dâu${hoSuffix}` : `Em rể${hoSuffix}`);
+        const self = speaker.gender === 'M' ? 'Anh' : 'Chị';
+        return { call, self, relation: pairDesc, note: `Xưng hô theo thứ bậc của ${bA.name} (Con ${branchA.order}) và ${bB.name} (Con ${branchB.order}).`, trail };
+      } else {
+        const call = (sameGender && target.gender === 'M')
+          ? `Anh (cột chèo)${hoSuffix}`
+          : (target.gender === 'F' ? `Chị dâu${hoSuffix}` : `Anh rể${hoSuffix}`);
+        return { call, self: 'Em', relation: pairDesc, note: `Xưng hô theo thứ bậc của ${bB.name} (Con ${branchB.order}) và ${bA.name} (Con ${branchA.order}).`, trail };
+      }
+    }
+
+    // 4b. TARGET IS 1 GENERATION OLDER (genDiff === -1: Bác / Chú / Thím / Cô / Cậu / Mợ / Dì / Dượng)
+    if (genDiff === -1) {
+      const isDirectUncle = (upB === 1 && upA === 2);
+      const hoTag = isDirectUncle ? '' : ' họ';
+      const parentOfA = PEOPLE[bA.parentId]; // Parent of A (or A's spouse) at target's generation
+      const isPaternalSide = parentOfA.gender === 'M'; // Nội vs Ngoại of speaker
+      const bBSenior = !aOlder; // target's branch order < speaker's parent branch order
+      const selfWord = speaker.isBlood ? 'Cháu' : `Cháu (${formatSpouseTag(speaker)})`;
+
+      if (bBSenior) {
+        // Senior uncle/aunt in Northern Vietnamese => Bác (trai/gái)
+        const subHint = isPaternalSide
+          ? (target.gender === 'M' ? 'Bác trai' : 'Bác gái')
+          : (target.gender === 'M' ? 'Bác trai' : 'Bác gái');
+        const call = `${subHint}${hoTag}`;
+        const explain = target.isBlood
+          ? `${target.name} là vai ${target.gender === 'M' ? 'anh' : 'chị'}${hoTag} của ${isPaternalSide ? 'bố' : 'mẹ'} (${parentOfA.name}). Theo chuẩn miền Bắc gọi là Bác.`
+          : `${target.name} là ${target.gender === 'M' ? 'chồng' : 'vợ'} của bác ${bB.name}.`;
+        return { call, self: selfWord, relation: `${call} – ${selfWord}`, note: explain, trail };
+      } else {
+        // Junior uncle/aunt
+        if (isPaternalSide) {
+          // Bên nội (em của Bố)
+          if (target.isBlood) {
+            const call = (target.gender === 'M' ? 'Chú' : 'Cô') + hoTag;
+            return { call, self: selfWord, relation: `${call} – ${selfWord}`, note: `${target.name} là em ${target.gender === 'M' ? 'trai' : 'gái'}${hoTag} của bố (${parentOfA.name}).`, trail };
+          } else {
+            // Spouse of junior paternal sibling
+            const call = (bB.gender === 'M' ? 'Thím' : 'Chú (Dượng)') + hoTag;
+            return { call, self: selfWord, relation: `${call} – ${selfWord}`, note: `${target.name} là ${target.gender === 'F' ? 'vợ chú' : 'chồng cô'} ${bB.name}.`, trail };
+          }
+        } else {
+          // Bên ngoại (em của Mẹ)
+          if (target.isBlood) {
+            const call = (target.gender === 'M' ? 'Cậu' : 'Dì') + hoTag;
+            return { call, self: selfWord, relation: `${call} – ${selfWord}`, note: `${target.name} là em ${target.gender === 'M' ? 'trai' : 'gái'}${hoTag} của mẹ (${parentOfA.name}).`, trail };
+          } else {
+            const call = (bB.gender === 'M' ? 'Mợ' : 'Chú (Dượng)') + hoTag;
+            return { call, self: selfWord, relation: `${call} – ${selfWord}`, note: `${target.name} là ${target.gender === 'F' ? 'vợ cậu' : 'chồng dì'} ${bB.name}.`, trail };
+          }
+        }
+      }
+    }
+
+    // 4c. TARGET IS 1 GENERATION YOUNGER (genDiff === +1: speaker is Uncle/Aunt, target is Nephew/Niece)
+    if (genDiff === 1) {
+      const rev = resolveOneWay(target, speaker);
+      const isDirectUncle = (upA === 1 && upB === 2);
+      const hoTag = isDirectUncle ? '' : ' họ';
+      const inLawTag = target.isBlood ? '' : ` ${formatSpouseTag(target)}`;
+      return {
+        call: `Cháu${inLawTag}${hoTag}`,
+        self: rev.call.replace(/ họ$/, ''),
+        relation: `${rev.call} – Cháu${inLawTag}${hoTag}`,
+        note: rev.note,
+        trail
+      };
+    }
+
+    // 4d. TARGET IS 2 GENERATIONS OLDER (genDiff === -2: Ông bác / Bà bác / Ông chú / Bà thím / Bà cô / Ông cậu / Bà mợ / Bà dì)
+    if (genDiff === -2) {
+      const parentOfA = PEOPLE[bA.parentId];
+      const gpOfA = PEOPLE[parentOfA.parentId]; // Grandparent of A at target's generation
+      const isPaternalGP = gpOfA.gender === 'M';
+      const bBSenior = !aOlder;
+      let call = '';
+      if (bBSenior) {
+        call = target.gender === 'M' ? 'Ông bác' : 'Bà bác';
+      } else if (isPaternalGP) {
+        if (target.isBlood) call = target.gender === 'M' ? 'Ông chú' : 'Bà cô';
+        else call = bB.gender === 'M' ? 'Bà thím' : 'Ông chú (Ông dượng)';
+      } else {
+        if (target.isBlood) call = target.gender === 'M' ? 'Ông cậu' : 'Bà dì';
+        else call = bB.gender === 'M' ? 'Bà mợ' : 'Ông chú (Ông dượng)';
+      }
+      return {
+        call,
+        self: 'Cháu',
+        relation: `${call} – Cháu (cách 2 đời)`,
+        note: `${target.name} cùng hàng anh/chị/em với ${isPaternalGP ? 'ông' : 'bà'} (${gpOfA.name}) của ${speaker.name}.`,
+        trail
+      };
+    }
+
+    // 4e. TARGET IS 2 GENERATIONS YOUNGER (genDiff === +2)
+    if (genDiff === 2) {
+      const rev = resolveOneWay(target, speaker);
+      return {
+        call: 'Cháu',
+        self: rev.call,
+        relation: `${rev.call} – Cháu (cách 2 đời)`,
+        note: rev.note,
+        trail
+      };
+    }
+
+    // Fallback for any other generation gap
+    if (genDiff < 0) {
+      return { call: `Bậc trên (cách ${Math.abs(genDiff)} đời)`, self: 'Con cháu', relation: `Cách ${Math.abs(genDiff)} đời`, note: 'Quan hệ họ hàng trong chi họ Nguyễn Phúc.', trail };
+    }
+    return { call: `Con cháu (kém ${genDiff} đời)`, self: 'Bậc trên', relation: `Cách ${genDiff} đời`, note: 'Quan hệ họ hàng trong chi họ Nguyễn Phúc.', trail };
+  }
+
+
   const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
   const desktopTabs = document.querySelectorAll('.tab-btn');
   const mobileTabs = document.querySelectorAll('.mbn-btn');
   const panels = {
     chart: document.getElementById('panel-chart'),
     list: document.getElementById('panel-list'),
+    kinship: document.getElementById('panel-kinship'),
     appendix: document.getElementById('panel-appendix'),
     downloads: document.getElementById('panel-downloads'),
   };
@@ -1314,13 +1874,102 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Smart default: Mobile opens on readable "Các đời" (with ceremonial preview banner at top); Desktop keeps "Phả Đồ Truyền Thống"
   if (isMobile()) {
     switchTab('list');
   }
 
   desktopTabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   mobileTabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+  // Populate Kinship selects grouped by generation
+  const selA = document.getElementById('kinSelectA');
+  const selB = document.getElementById('kinSelectB');
+  const groups = [];
+  const groupMap = new Map();
+  PEOPLE_LIST.forEach(p => {
+    if (!groupMap.has(p.group)) {
+      groupMap.set(p.group, []);
+      groups.push(p.group);
+    }
+    groupMap.get(p.group).push(p);
+  });
+  function fillSelect(sel) {
+    groups.forEach(g => {
+      const og = document.createElement('optgroup');
+      og.label = g;
+      groupMap.get(g).forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.name;
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
+    });
+  }
+  fillSelect(selA);
+  fillSelect(selB);
+  selA.value = 'bao_ngoc';
+  selB.value = 'vu_dai';
+
+  function renderKinship() {
+    const pA = PEOPLE[selA.value];
+    const pB = PEOPLE[selB.value];
+    if (!pA || !pB) return;
+    const ab = resolveOneWay(pA, pB);
+    const ba = resolveOneWay(pB, pA);
+
+    document.getElementById('resNameA1').textContent = pA.name;
+    document.getElementById('resNameB1').textContent = pB.name;
+    document.getElementById('resCallAB').textContent = ab.call;
+    document.getElementById('resSelfAB').textContent = ab.self;
+
+    document.getElementById('resNameB2').textContent = pB.name;
+    document.getElementById('resNameA2').textContent = pA.name;
+    document.getElementById('resCallBA').textContent = ba.call;
+    document.getElementById('resSelfBA').textContent = ba.self;
+
+    document.getElementById('resRelTitle').textContent = 'Quan hệ: ' + ab.relation;
+    document.getElementById('resRelNote').textContent = ab.note;
+
+    const trailEl = document.getElementById('resTrail');
+    trailEl.innerHTML = '';
+    ab.trail.forEach((step, idx) => {
+      if (step === '⟷') {
+        const sep = document.createElement('span');
+        sep.className = 'trail-sep';
+        sep.textContent = '⟷';
+        trailEl.appendChild(sep);
+        return;
+      }
+      if (idx > 0 && ab.trail[idx - 1] !== '⟷') {
+        const arrow = document.createElement('span');
+        arrow.className = 'trail-sep';
+        arrow.textContent = '→';
+        trailEl.appendChild(arrow);
+      }
+      const chip = document.createElement('span');
+      const isEnd = (idx === 0 || idx === ab.trail.length - 1);
+      chip.className = 'trail-node' + (isEnd ? ' endpoint' : '');
+      chip.textContent = step;
+      trailEl.appendChild(chip);
+    });
+  }
+  selA.addEventListener('change', renderKinship);
+  selB.addEventListener('change', renderKinship);
+  document.getElementById('kinSwapBtn').addEventListener('click', () => {
+    const tmp = selA.value;
+    selA.value = selB.value;
+    selB.value = tmp;
+    renderKinship();
+  });
+  document.querySelectorAll('.preset-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selA.value = btn.dataset.a;
+      selB.value = btn.dataset.b;
+      renderKinship();
+    });
+  });
+  renderKinship();
 
   // Mobile search toggle
   const mhToggle = document.getElementById('mhSearchToggle');
@@ -1347,24 +1996,28 @@
     });
   });
 
-  // Detail viewer (Desktop bar vs Mobile bottom sheet)
+  // Detail viewer (Desktop bar vs Mobile bottom sheet) + Jump to Kinship!
   const detailBar = document.getElementById('detailBar');
   const detailGen = document.getElementById('detailGen');
   const detailName = document.getElementById('detailName');
   const detailDesc = document.getElementById('detailDesc');
   const detailClose = document.getElementById('detailClose');
+  const detailKinBtn = document.getElementById('detailKinBtn');
 
   const sheetBg = document.getElementById('mobileSheetBackdrop');
   const sheetGen = document.getElementById('sheetGen');
   const sheetName = document.getElementById('sheetName');
   const sheetDesc = document.getElementById('sheetDesc');
   const sheetClose = document.getElementById('sheetClose');
+  const sheetKinBtn = document.getElementById('sheetKinBtn');
 
+  let activePid = 'bao_ngoc';
   const nodes = document.querySelectorAll('.tree-node, .v-card');
   nodes.forEach(n => {
     n.addEventListener('click', () => {
       nodes.forEach(x => x.classList.remove('selected'));
       n.classList.add('selected');
+      activePid = n.dataset.pid || 'phuong_loan';
       const gen = n.dataset.gen || 'Thành viên';
       const name = n.dataset.name || '';
       const desc = n.dataset.desc || '';
@@ -1382,6 +2035,21 @@
     });
   });
 
+  function jumpToKinshipWithActive() {
+    if (PEOPLE[activePid]) {
+      selA.value = activePid;
+      if (selB.value === activePid) {
+        selB.value = (activePid === 'phuong_loan') ? 'bao_ngoc' : 'phuong_loan';
+      }
+      renderKinship();
+    }
+    sheetBg.classList.remove('open');
+    detailBar.classList.remove('visible');
+    switchTab('kinship');
+  }
+  detailKinBtn.addEventListener('click', jumpToKinshipWithActive);
+  sheetKinBtn.addEventListener('click', jumpToKinshipWithActive);
+
   detailClose.addEventListener('click', () => {
     detailBar.classList.remove('visible');
     nodes.forEach(x => x.classList.remove('selected'));
@@ -1393,14 +2061,13 @@
   sheetClose.addEventListener('click', closeSheet);
   sheetBg.addEventListener('click', e => { if (e.target === sheetBg) closeSheet(); });
 
-  // Search across both desktop & mobile inputs
+  // Search
   function norm(s) {
     return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   }
   function applySearch(val) {
     const q = norm(val.trim());
     if (q) {
-      // Reset branch filters so search finds everyone
       chips.forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
       filterGroups.forEach(el => el.classList.remove('hidden-filter'));
     }
@@ -1414,7 +2081,7 @@
   desktopSearch.addEventListener('input', e => { mobileSearch.value = e.target.value; applySearch(e.target.value); });
   mobileSearch.addEventListener('input', e => { desktopSearch.value = e.target.value; applySearch(e.target.value); });
 
-  // Chart zoom controls
+  // Chart zoom
   const stage = document.getElementById('svgStage');
   const vp = document.getElementById('svgViewport');
   let zoomPct = 100;
@@ -1452,7 +2119,7 @@
     vp.scrollLeft = scrollLeft - (e.pageX - vp.offsetLeft - startX);
   });
 
-  // Fullscreen Lightbox Viewer
+  // Fullscreen Lightbox
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbBody = document.getElementById('lbBody');
@@ -1473,7 +2140,7 @@
   document.getElementById('lbOut').addEventListener('click', () => { lbWidth = Math.max(360, lbWidth - 320); lbImg.style.width = lbWidth + 'px'; });
   document.getElementById('lbFit').addEventListener('click', () => { lbWidth = Math.max(340, lbBody.clientWidth - 24); lbImg.style.width = lbWidth + 'px'; });
 
-  // Share / Copy URL button
+  // Share / Copy URL
   const copyBtn = document.getElementById('copyLinkBtn');
   const copyTitle = document.getElementById('copyLinkTitle');
   copyBtn.addEventListener('click', async () => {
