@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phả Hệ Chi Họ Nguyễn Phúc</title>
+<meta name="description" content="Phả đồ truyền thống Chi họ Nguyễn Phúc – Gia đình cụ Ông Nguyễn Phúc Thành Đạt và cụ Bà Vũ Thị Phương Loan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #240505;
+    --bg-panel: #380909;
+    --bg-card: #4d0d0d;
+    --border-gold: rgba(245, 200, 87, 0.38);
+    --gold: #ffe17d;
+    --gold-soft: #f5c857;
+    --cream: #fff5d6;
+    --muted: #e2c593;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top center, #4a0a0a 0%, #240505 70%);
+    color: var(--cream);
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(56, 9, 9, 0.85);
+    border: 1px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 21px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+  .brand p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #7c0d0d;
+    color: var(--gold);
+    border: 1px solid rgba(245, 200, 87, 0.55);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: #a81212; border-color: var(--gold); }
+  .btn.primary {
+    background: linear-gradient(135deg, #d89b28, #b57712);
+    color: #2b0505;
+    border-color: #ffe58f;
+  }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    background: rgba(77, 13, 13, 0.75);
+    color: var(--cream);
+    border: 1px solid var(--border-gold);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: #6b1111; }
+  .tab-btn.active {
+    background: var(--gold-soft);
+    color: #2b0505;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  .search-input {
+    background: rgba(36, 5, 5, 0.85);
+    color: var(--cream);
+    border: 1px solid var(--border-gold);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    min-width: 230px;
+    outline: none;
+  }
+  .search-input::placeholder { color: rgba(226, 197, 147, 0.6); }
+  .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 225, 125, 0.2); }
+
+  .detail-bar {
+    display: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(94, 13, 13, 0.92);
+    border: 1.5px solid var(--gold-soft);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .detail-bar.visible { display: flex; }
+  .detail-bar h4 { margin: 0 0 3px; font-family: 'Noto Serif', Georgia, serif; font-size: 15px; color: var(--gold); }
+  .detail-bar p { margin: 0; font-size: 13px; color: var(--cream); }
+  .close-btn {
+    background: rgba(0,0,0,0.28);
+    color: var(--gold);
+    border: 1px solid var(--border-gold);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .canvas-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-gold);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    font-size: 12.2px;
+    color: var(--muted);
+  }
+  .zoom-group { display: flex; gap: 6px; align-items: center; }
+  .z-btn {
+    background: #610d0d;
+    color: var(--gold);
+    border: 1px solid var(--border-gold);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .z-btn:hover { background: #8a1212; }
+
+  .svg-viewport {
+    width: 100%;
+    overflow-x: auto;
+    background: #520707;
+    border: 1px solid var(--border-gold);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    cursor: grab;
+  }
+  .svg-viewport:active { cursor: grabbing; }
+  #svgStage { width: 100%; transition: width 0.15s ease; }
+
+  .tree-node.dimmed { opacity: 0.22; }
+  .tree-node.match .box-rect { stroke: #ffffff !important; stroke-width: 3.4 !important; }
+  .tree-node.selected .box-rect { stroke: #ffffff !important; stroke-width: 3 !important; }
+
+  /* Vertical Mobile-Friendly List */
+  .list-panel {
+    background: rgba(56, 9, 9, 0.85);
+    border: 1px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .list-panel h2 {
+    margin: 0 0 14px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 18px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border-gold);
+    padding-bottom: 8px;
+  }
+  .anc-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 14px;
+    border-left: 2px dashed var(--gold-soft);
+    margin-bottom: 16px;
+  }
+  .v-card {
+    background: rgba(118, 14, 14, 0.72);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .v-card:hover { background: rgba(152, 18, 18, 0.85); }
+  .v-card.head {
+    border: 2px solid var(--gold);
+    background: linear-gradient(135deg, #9c1111, #6b0909);
+  }
+  .v-card.dimmed { opacity: 0.25; }
+  .v-card.match { box-shadow: 0 0 0 2px #fff; }
+  .pill {
+    display: inline-block;
+    font-size: 10.8px;
+    font-weight: 700;
+    padding: 1.5px 8px;
+    border-radius: 999px;
+    background: rgba(255, 225, 125, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(255, 225, 125, 0.35);
+    margin-right: 6px;
+  }
+  .spouse { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  .branch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .branch-box {
+    background: rgba(36, 5, 5, 0.55);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    padding: 13px;
+  }
+  .branch-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gold);
+    margin-bottom: 9px;
+  }
+  .sub-list {
+    margin-top: 8px;
+    padding-left: 14px;
+    border-left: 2px solid var(--gold-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sub-sub {
+    margin-top: 6px;
+    padding-left: 12px;
+    border-left: 2px dotted var(--gold);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .app-box {
+    background: rgba(56, 9, 9, 0.85);
+    border: 1px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .app-box h3 {
+    margin: 0 0 12px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 16px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border-gold);
+    padding-bottom: 8px;
+  }
+  .app-box ul { margin: 0; padding-left: 18px; }
+  .app-box li { margin-bottom: 8px; }
+  .footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  @media (max-width: 640px) {
+    .brand h1 { font-size: 17px; }
+    .search-input { width: 100%; min-width: 0; }
+    #svgStage { min-width: 960px; }
+  }
+  @media print {
+    body { background: #6e0808; }
+    .container { padding: 0; max-width: none; }
+    .topbar, .toolbar, .canvas-bar, .detail-bar, .footer { display: none !important; }
+    .svg-viewport { overflow: visible !important; border: none !important; box-shadow: none !important; }
+    #svgStage { width: 100% !important; min-width: 0 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <h1>PHẢ HỆ CHI HỌ NGUYỄN PHÚC</h1>
+      <p>Gia đình cụ Ông Nguyễn Phúc Thành Đạt – cụ Bà Vũ Thị Phương Loan · 6 bậc Tiên tổ &amp; 4 thế hệ (23 thành viên)</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="pha-do-nguyen-phuc-truyen-thong.png" download>Tải ảnh PNG (HD)</a>
+      <a class="btn" href="pha-do-nguyen-phuc-truyen-thong.pdf" download>Tải PDF đóng khung</a>
+      <button class="btn primary" onclick="window.print()">In trực tiếp</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="chart">Phả Đồ Truyền Thống</button>
+      <button class="tab-btn" data-tab="list">Danh Sách Theo Đời (Dễ xem điện thoại)</button>
+      <button class="tab-btn" data-tab="appendix">Phụ Lục Thờ Cúng</button>
+    </div>
+    <input type="search" id="searchInput" class="search-input" placeholder="Tìm tên thành viên...">
+  </div>
+
+  <div class="detail-bar" id="detailBar">
+    <div>
+      <h4 id="detailName"></h4>
+      <p id="detailDesc"></p>
+    </div>
+    <button class="close-btn" id="detailClose">Đóng</button>
+  </div>
+
+  <!-- TAB 1: TRADITIONAL CEREMONIAL CHART -->
+  <section class="panel active" id="panel-chart">
+    <div class="canvas-bar">
+      <span>Bấm vào từng ô trên phả đồ để xem chi tiết · Kéo ngang hoặc phóng to khi xem trên điện thoại</span>
+      <div class="zoom-group">
+        <button class="z-btn" id="zOut">−</button>
+        <button class="z-btn" id="zFit">Vừa màn hình</button>
+        <button class="z-btn" id="z100">Phóng to</button>
+        <button class="z-btn" id="zIn">+</button>
+      </div>
+    </div>
+    <div class="svg-viewport" id="svgViewport">
+      <div id="svgStage">
+        <svg id="ceremonialSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" style="display:block;width:100%;height:auto;font-family:'Noto Serif','Times New Roman',Georgia,serif;">
+  <defs>
+    <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b91414"/>
+      <stop offset="100%" stop-color="#8b0a0a"/>
+    </linearGradient>
+    <linearGradient id="headBoxGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c41717"/>
+      <stop offset="100%" stop-color="#7f0808"/>
+    </linearGradient>
+    <linearGradient id="scrollRoller" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b87e1c"/>
+      <stop offset="35%" stop-color="#ffe799"/>
+      <stop offset="65%" stop-color="#f2c14e"/>
+      <stop offset="100%" stop-color="#9e6612"/>
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffea99"/>
+      <stop offset="50%" stop-color="#eab338"/>
+      <stop offset="100%" stop-color="#ffe588"/>
+    </linearGradient>
+    <filter id="boxDrop" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#2b0202" flood-opacity="0.55"/>
+    </filter>
+    <filter id="textGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#420505" flood-opacity="0.7"/>
+    </filter>
+    <filter id="inkSoft" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.5" flood-color="#fff6d1" flood-opacity="0.75"/>
+    </filter>
+    <path id="archTop" d="M 590,198 Q 800,160 1010,198" fill="none"/>
+    <path id="archMain" d="M 575,244 Q 800,206 1025,244" fill="none"/>
+  </defs>
+
+  <image href="bg-pha-do-truyen-thong.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="none"/>
+
+  <text font-family="'Noto Serif','Times New Roman',Georgia,serif" font-size="22" font-weight="700" fill="#4a0906" letter-spacing="3.5" filter="url(#inkSoft)">
+    <textPath href="#archTop" startOffset="50%" text-anchor="middle">PHẢ HỆ CHI HỌ</textPath>
+  </text>
+  <text font-family="'Noto Serif','Times New Roman',Georgia,serif" font-size="42" font-weight="700" fill="#3a0604" letter-spacing="2.2" filter="url(#inkSoft)">
+    <textPath href="#archMain" startOffset="50%" text-anchor="middle">NGUYỄN PHÚC</textPath>
+  </text>
+
+  <text x="800" y="305" text-anchor="middle" font-size="12.6" font-weight="700" fill="#ffe17d" letter-spacing="0.3" filter="url(#textGlow)">Gia đình cụ Nguyễn Phúc Thành Đạt – cụ Vũ Thị Phương Loan</text>
+
+  <g class="tree-node" data-name="Hai vị Tổ Hương Bưu" data-desc="Bậc 1 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect x="637" y="313" width="9" height="40" rx="4" fill="url(#scrollRoller)" stroke="#7a4c0a" stroke-width="0.8"/>
+    <rect x="954" y="313" width="9" height="40" rx="4" fill="url(#scrollRoller)" stroke="#7a4c0a" stroke-width="0.8"/>
+    <circle cx="641.5" cy="312" r="3.2" fill="#ffe699" stroke="#8c5910" stroke-width="0.7"/>
+    <circle cx="641.5" cy="354" r="3.2" fill="#ffe699" stroke="#8c5910" stroke-width="0.7"/>
+    <circle cx="958.5" cy="312" r="3.2" fill="#ffe699" stroke="#8c5910" stroke-width="0.7"/>
+    <circle cx="958.5" cy="354" r="3.2" fill="#ffe699" stroke="#8c5910" stroke-width="0.7"/>
+    <rect class="box-rect" x="645" y="317" width="310" height="32" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="800.0" y="338.04" text-anchor="middle" font-size="14.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Hai vị Tổ Hương Bưu</text>
+  </g>
+  <line x1="800" y1="349" x2="800" y2="359" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <polygon points="796,357 804,357 800,364" fill="#ffe17d"/>
+  <g class="tree-node" data-name="Hai cụ Tổ Nguyễn Phúc Hội Chới" data-desc="Bậc 2 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="635" y="364" width="330" height="28" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="800.0" y="382.824" text-anchor="middle" font-size="13.4" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Hai cụ Tổ Nguyễn Phúc Hội Chới</text>
+  </g>
+  <line x1="800" y1="392" x2="800" y2="402" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <polygon points="796,400 804,400 800,407" fill="#ffe17d"/>
+  <g class="tree-node" data-name="Hai cụ Tổ Nguyễn Phúc Từ Chung" data-desc="Bậc 3 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="635" y="407" width="330" height="28" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="800.0" y="425.824" text-anchor="middle" font-size="13.4" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Hai cụ Tổ Nguyễn Phúc Từ Chung</text>
+  </g>
+  <line x1="800" y1="435" x2="800" y2="445" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <polygon points="796,443 804,443 800,450" fill="#ffe17d"/>
+  <g class="tree-node" data-name="Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm một cụ ông và hai cụ bà." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="625" y="450" width="350" height="28" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="800.0" y="468.752" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)</text>
+  </g>
+  <line x1="800" y1="478" x2="800" y2="488" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <polygon points="796,486 804,486 800,493" fill="#ffe17d"/>
+  <g class="tree-node" data-name="Cụ ông Nguyễn Phúc Thường Kiệt — Cụ bà Nhất: Nguyễn Thị Yên  ·  Cụ bà Nhì: Nguyễn Thị Ni" data-desc="Bậc 5 trong danh sách thờ phụng tại bát hương: Cụ ông Nguyễn Phúc Thường Kiệt cùng Cụ bà Nhất Nguyễn Thị Yên và Cụ bà Nhì Nguyễn Thị Ni." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="575" y="493" width="450" height="41" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="800.0" y="510.22" text-anchor="middle" font-size="13.6" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Cụ ông Nguyễn Phúc Thường Kiệt</text>
+    <text x="800.0" y="525.39" text-anchor="middle" font-size="11.4" font-weight="500" fill="#ffe49e">Cụ bà Nhất: Nguyễn Thị Yên  ·  Cụ bà Nhì: Nguyễn Thị Ni</text>
+  </g>
+  <line x1="800" y1="534" x2="800" y2="544" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <polygon points="796,542 804,542 800,549" fill="#ffe17d"/>
+  <g class="tree-node" data-name="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt) — Phu nhân: Cụ Vũ Thị Phương Loan (Gia chủ)" data-desc="Đời 6: Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="545" y="549" width="510" height="46" rx="2.5" fill="url(#headBoxGrad)" stroke="url(#goldBorder)" stroke-width="2.1"/>
+    <rect x="548.5" y="552.5" width="503" height="39" rx="1.5" fill="none" stroke="#ffe17d" stroke-opacity="0.55" stroke-width="0.8"/>
+    <text x="800.0" y="568.32" text-anchor="middle" font-size="14.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)</text>
+    <text x="800.0" y="585.34" text-anchor="middle" font-size="12.0" font-weight="500" fill="#ffe49e">Phu nhân: Cụ Vũ Thị Phương Loan (Gia chủ)</text>
+  </g>
+  <line x1="800" y1="595" x2="800" y2="607" stroke="#f5c857" stroke-width="1.8"/>
+  <line x1="296" y1="607" x2="1351.5" y2="607" stroke="#f5c857" stroke-width="1.8"/>
+  <line x1="296" y1="607" x2="296" y2="615" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="292,613 300,613 296,620" fill="#ffe17d"/>
+  <line x1="657" y1="607" x2="657" y2="615" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="653,613 661,613 657,620" fill="#ffe17d"/>
+  <line x1="997" y1="607" x2="997" y2="615" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="993,613 1001,613 997,620" fill="#ffe17d"/>
+  <line x1="1351.5" y1="607" x2="1351.5" y2="615" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="1347.5,613 1355.5,613 1351.5,620" fill="#ffe17d"/>
+  <g class="tree-node" data-name="1. Nguyễn Thị Hồng Vân — Chồng: Phạm Ngọc Khuyến" data-desc="Con thứ 1 (Đời 7 · Nhánh ngoại). Chồng: Phạm Ngọc Khuyến. Sinh 2 con: 1. Phạm Thị Minh Châu, 2. Phạm Thị Lan Hương." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="182" y="620" width="228" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="296.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Nguyễn Thị Hồng Vân</text>
+    <text x="296.0" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Chồng: Phạm Ngọc Khuyến</text>
+  </g>
+  <g class="tree-node" data-name="2. Nguyễn Văn Dương — Vợ: Trịnh Thị Hoa" data-desc="Con thứ 2 (Đời 7 · Nhánh nội). Vợ: Trịnh Thị Hoa. Sinh 2 con: 1. Nguyễn Trường Giang, 2. Nguyễn Trung Kiên." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="549" y="620" width="216" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="657.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Văn Dương</text>
+    <text x="657.0" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Vợ: Trịnh Thị Hoa</text>
+  </g>
+  <g class="tree-node" data-name="3. (Trần) Nguyễn Vũ Đại — Vợ: Vũ Thị Hoa" data-desc="Con thứ 3 (Đời 7 · Nhánh nội). Vợ: Vũ Thị Hoa. Sinh 2 con: 1. Nguyễn Trường Khánh, 2. Nguyễn Tuấn Khanh." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="887" y="620" width="220" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="997.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">3. (Trần) Nguyễn Vũ Đại</text>
+    <text x="997.0" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Vợ: Vũ Thị Hoa</text>
+  </g>
+  <g class="tree-node" data-name="4. Nguyễn Thị Thúy Liễu — Chồng: Đỗ Văn Thi" data-desc="Con thứ 4 (Đời 7 · Nhánh ngoại). Chồng: Đỗ Văn Thi. Sinh 2 con: 1. Đỗ Trường An, 2. Đỗ Thị Linh Chi." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="1239.5" y="620" width="224" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="1351.5" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">4. Nguyễn Thị Thúy Liễu</text>
+    <text x="1351.5" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Chồng: Đỗ Văn Thi</text>
+  </g>
+  <line x1="296" y1="670" x2="296" y2="684" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="208" y1="684" x2="384" y2="684" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="208" y1="684" x2="208" y2="693" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="204,691 212,691 208,698" fill="#ffe17d"/>
+  <line x1="384" y1="684" x2="384" y2="693" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="380,691 388,691 384,698" fill="#ffe17d"/>
+  <line x1="657" y1="670" x2="657" y2="684" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="571" y1="684" x2="743" y2="684" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="571" y1="684" x2="571" y2="693" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="567,691 575,691 571,698" fill="#ffe17d"/>
+  <line x1="743" y1="684" x2="743" y2="693" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="739,691 747,691 743,698" fill="#ffe17d"/>
+  <line x1="997" y1="670" x2="997" y2="684" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="914" y1="684" x2="1080" y2="684" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="914" y1="684" x2="914" y2="693" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="910,691 918,691 914,698" fill="#ffe17d"/>
+  <line x1="1080" y1="684" x2="1080" y2="693" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="1076,691 1084,691 1080,698" fill="#ffe17d"/>
+  <line x1="1351.5" y1="670" x2="1351.5" y2="684" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="1263" y1="684" x2="1440" y2="684" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="1263" y1="684" x2="1263" y2="693" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="1259,691 1267,691 1263,698" fill="#ffe17d"/>
+  <line x1="1440" y1="684" x2="1440" y2="693" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="1436,691 1444,691 1440,698" fill="#ffe17d"/>
+  <g class="tree-node" data-name="1. Phạm Thị Minh Châu" data-desc="Con thứ 1 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến (Cháu ngoại). Mẹ của 2 chắt ngoại: Phạm Phúc Bảo và Phạm Thục Linh." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="126" y="698" width="164" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="208.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Phạm Thị Minh Châu</text>
+  </g>
+  <g class="tree-node" data-name="2. Phạm Thị Lan Hương" data-desc="Con thứ 2 của bà Nguyễn Thị Hồng Vân &amp; ông Phạm Ngọc Khuyến (Cháu ngoại)." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="304" y="698" width="160" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="384.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Phạm Thị Lan Hương</text>
+  </g>
+  <g class="tree-node" data-name="1. Nguyễn Trường Giang — Vợ: Phạm Thị Bích Nga" data-desc="Con thứ 1 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa (Cháu nội). Vợ: Phạm Thị Bích Nga. Sinh con: Nguyễn Như Bảo Ngọc." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="482" y="698" width="178" height="48" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="571.0" y="718.16" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Nguyễn Trường Giang</text>
+    <text x="571.0" y="735.92" text-anchor="middle" font-size="10.6" font-weight="500" fill="#ffe49e">Vợ: Phạm Thị Bích Nga</text>
+  </g>
+  <g class="tree-node" data-name="2. Nguyễn Trung Kiên" data-desc="Con thứ 2 của ông Nguyễn Văn Dương &amp; bà Trịnh Thị Hoa (Cháu nội)." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="670" y="698" width="146" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="743.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Trung Kiên</text>
+  </g>
+  <g class="tree-node" data-name="1. Nguyễn Trường Khánh" data-desc="Con thứ 1 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa (Cháu nội)." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="834" y="698" width="160" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="914.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Nguyễn Trường Khánh</text>
+  </g>
+  <g class="tree-node" data-name="2. Nguyễn Tuấn Khanh" data-desc="Con thứ 2 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa (Cháu nội)." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="1004" y="698" width="152" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="1080.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Tuấn Khanh</text>
+  </g>
+  <g class="tree-node" data-name="1. Đỗ Trường An — Vợ: Nguyễn Trung Anh" data-desc="Con thứ 1 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi (Cháu ngoại). Vợ: Nguyễn Trung Anh. Sinh con: Đỗ Trường Phúc." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="1174" y="698" width="178" height="48" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="1263.0" y="718.16" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Đỗ Trường An</text>
+    <text x="1263.0" y="735.92" text-anchor="middle" font-size="10.6" font-weight="500" fill="#ffe49e">Vợ: Nguyễn Trung Anh</text>
+  </g>
+  <g class="tree-node" data-name="2. Đỗ Thị Linh Chi" data-desc="Con thứ 2 của bà Nguyễn Thị Thúy Liễu &amp; ông Đỗ Văn Thi (Cháu ngoại)." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="1362" y="698" width="156" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="1440.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Đỗ Thị Linh Chi</text>
+  </g>
+  <line x1="208" y1="740" x2="208" y2="762" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="143" y1="762" x2="273" y2="762" stroke="#f5c857" stroke-width="1.6"/>
+  <line x1="143" y1="762" x2="143" y2="771" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="139,769 147,769 143,776" fill="#ffe17d"/>
+  <line x1="273" y1="762" x2="273" y2="771" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="269,769 277,769 273,776" fill="#ffe17d"/>
+  <line x1="571" y1="746" x2="571" y2="771" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="567,769 575,769 571,776" fill="#ffe17d"/>
+  <line x1="1263" y1="746" x2="1263" y2="771" stroke="#f5c857" stroke-width="1.6"/>
+  <polygon points="1259,769 1267,769 1263,776" fill="#ffe17d"/>
+  <g class="tree-node" data-name="Phạm Phúc Bảo" data-desc="Chắt ngoại (Đời 9); con chị Phạm Thị Minh Châu." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="82" y="776" width="122" height="38" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="143.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Phạm Phúc Bảo</text>
+  </g>
+  <g class="tree-node" data-name="Phạm Thục Linh" data-desc="Chắt ngoại (Đời 9); con chị Phạm Thị Minh Châu." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="212" y="776" width="122" height="38" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="273.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Phạm Thục Linh</text>
+  </g>
+  <g class="tree-node" data-name="Nguyễn Như Bảo Ngọc" data-desc="Chắt nội (Đời 9); con anh Nguyễn Trường Giang &amp; chị Phạm Thị Bích Nga." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="487" y="776" width="168" height="38" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="571.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Nguyễn Như Bảo Ngọc</text>
+  </g>
+  <g class="tree-node" data-name="Đỗ Trường Phúc" data-desc="Chắt ngoại (Đời 9); con anh Đỗ Trường An &amp; chị Nguyễn Trung Anh." filter="url(#boxDrop)" style="cursor:pointer;">
+    <rect class="box-rect" x="1189" y="776" width="148" height="38" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
+    <text x="1263.0" y="799.248" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Đỗ Trường Phúc</text>
+  </g>
+
+  <text x="800" y="832" text-anchor="middle" font-size="10.2" fill="#ffe17d" opacity="0.82">Hội đồng Bà Cô · Tổ Cô Nguyễn Thị Chúc · Hội đồng Ông Mãnh · Chân linh thỉnh riêng: Nguyễn Phúc Thanh Sơn, Trần Thị Năng, Nguyễn Thị Hiển – Nguyễn Văn Hiếu</text>
+</svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOBILE-FRIENDLY VERTICAL LIST -->
+  <section class="panel" id="panel-list">
+    <div class="list-panel">
+      <h2>Hệ Thống Các Đời Chi Họ Nguyễn Phúc (Thứ Tự Con 1 → Con 4)</h2>
+      <div class="anc-stack">
+        <div class="v-card" data-name="Hai vị Tổ Hương Bưu" data-desc="Bậc 1 trong danh sách thờ phụng tại bát hương."><span class="pill">Bậc 1</span><strong>Hai vị Tổ Hương Bưu</strong></div>
+        <div class="v-card" data-name="Hai cụ Tổ Nguyễn Phúc Hội Chới" data-desc="Bậc 2 trong danh sách thờ phụng tại bát hương."><span class="pill">Bậc 2</span><strong>Hai cụ Tổ Nguyễn Phúc Hội Chới</strong></div>
+        <div class="v-card" data-name="Hai cụ Tổ Nguyễn Phúc Từ Chung" data-desc="Bậc 3 trong danh sách thờ phụng tại bát hương."><span class="pill">Bậc 3</span><strong>Hai cụ Tổ Nguyễn Phúc Từ Chung</strong></div>
+        <div class="v-card" data-name="Ba cụ Kí Tiên" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: 1 cụ ông, 2 cụ bà."><span class="pill">Bậc 4</span><strong>Ba cụ Kí Tiên</strong> (1 cụ ông · 2 cụ bà)</div>
+        <div class="v-card" data-name="Cụ ông Nguyễn Phúc Thường Kiệt" data-desc="Bậc 5 bát hương: Cụ ông Nguyễn Phúc Thường Kiệt; Cụ bà Nhất Nguyễn Thị Yên; Cụ bà Nhì Nguyễn Thị Ni."><span class="pill">Bậc 5</span><strong>Cụ ông Nguyễn Phúc Thường Kiệt</strong><div class="spouse">Cụ bà Nhất: Nguyễn Thị Yên · Cụ bà Nhì: Nguyễn Thị Ni</div></div>
+      </div>
+
+      <div class="v-card head" data-name="Ông Nguyễn Phúc Thành Đạt &amp; Cụ Vũ Thị Phương Loan" data-desc="Đời 6: Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ).">
+        <span class="pill">Đời 6 · Gia đình gốc</span><strong>Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)</strong>
+        <div class="spouse">Phu nhân: <strong>Cụ Vũ Thị Phương Loan</strong> (Gia chủ / Chủ lễ)</div>
+      </div>
+
+      <div class="branch-grid">
+        <div class="branch-box">
+          <div class="branch-title">Con 1 · Nhánh Ngoại</div>
+          <div class="v-card" data-name="Nguyễn Thị Hồng Vân &amp; Phạm Ngọc Khuyến" data-desc="Con thứ 1 (Đời 7). Chồng: Phạm Ngọc Khuyến.">
+            <span class="pill">Đời 7 · Con 1</span><strong>Nguyễn Thị Hồng Vân</strong>
+            <div class="spouse">Chồng: Phạm Ngọc Khuyến</div>
+          </div>
+          <div class="sub-list">
+            <div>
+              <div class="v-card" data-name="Phạm Thị Minh Châu" data-desc="Con thứ 1 của bà Hồng Vân &amp; ông Khuyến (Cháu ngoại).">
+                <span class="pill">Đời 8 · Con 1</span><strong>Phạm Thị Minh Châu</strong>
+              </div>
+              <div class="sub-sub">
+                <div class="v-card" data-name="Phạm Phúc Bảo" data-desc="Chắt ngoại (con chị Phạm Thị Minh Châu)."><span class="pill">Đời 9 · Chắt</span><strong>Phạm Phúc Bảo</strong></div>
+                <div class="v-card" data-name="Phạm Thục Linh" data-desc="Chắt ngoại (con chị Phạm Thị Minh Châu)."><span class="pill">Đời 9 · Chắt</span><strong>Phạm Thục Linh</strong></div>
+              </div>
+            </div>
+            <div class="v-card" data-name="Phạm Thị Lan Hương" data-desc="Con thứ 2 của bà Hồng Vân &amp; ông Khuyến (Cháu ngoại).">
+              <span class="pill">Đời 8 · Con 2</span><strong>Phạm Thị Lan Hương</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="branch-box">
+          <div class="branch-title">Con 2 · Nhánh Nội</div>
+          <div class="v-card" data-name="Nguyễn Văn Dương &amp; Trịnh Thị Hoa" data-desc="Con thứ 2 (Đời 7). Vợ: Trịnh Thị Hoa.">
+            <span class="pill">Đời 7 · Con 2</span><strong>Nguyễn Văn Dương</strong>
+            <div class="spouse">Vợ: Trịnh Thị Hoa</div>
+          </div>
+          <div class="sub-list">
+            <div>
+              <div class="v-card" data-name="Nguyễn Trường Giang &amp; Phạm Thị Bích Nga" data-desc="Con thứ 1 của ông Dương &amp; bà Hoa (Cháu nội). Vợ: Phạm Thị Bích Nga.">
+                <span class="pill">Đời 8 · Con 1</span><strong>Nguyễn Trường Giang</strong>
+                <div class="spouse">Vợ: Phạm Thị Bích Nga</div>
+              </div>
+              <div class="sub-sub">
+                <div class="v-card" data-name="Nguyễn Như Bảo Ngọc" data-desc="Chắt nội (con anh Nguyễn Trường Giang &amp; chị Phạm Thị Bích Nga)."><span class="pill">Đời 9 · Chắt</span><strong>Nguyễn Như Bảo Ngọc</strong></div>
+              </div>
+            </div>
+            <div class="v-card" data-name="Nguyễn Trung Kiên" data-desc="Con thứ 2 của ông Dương &amp; bà Hoa (Cháu nội).">
+              <span class="pill">Đời 8 · Con 2</span><strong>Nguyễn Trung Kiên</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="branch-box">
+          <div class="branch-title">Con 3 · Nhánh Nội</div>
+          <div class="v-card" data-name="(Trần) Nguyễn Vũ Đại &amp; Vũ Thị Hoa" data-desc="Con thứ 3 (Đời 7). Vợ: Vũ Thị Hoa.">
+            <span class="pill">Đời 7 · Con 3</span><strong>(Trần) Nguyễn Vũ Đại</strong>
+            <div class="spouse">Vợ: Vũ Thị Hoa</div>
+          </div>
+          <div class="sub-list">
+            <div class="v-card" data-name="Nguyễn Trường Khánh" data-desc="Con thứ 1 của ông Đại &amp; bà Hoa (Cháu nội)."><span class="pill">Đời 8 · Con 1</span><strong>Nguyễn Trường Khánh</strong></div>
+            <div class="v-card" data-name="Nguyễn Tuấn Khanh" data-desc="Con thứ 2 của ông Đại &amp; bà Hoa (Cháu nội)."><span class="pill">Đời 8 · Con 2</span><strong>Nguyễn Tuấn Khanh</strong></div>
+          </div>
+        </div>
+
+        <div class="branch-box">
+          <div class="branch-title">Con 4 · Nhánh Ngoại</div>
+          <div class="v-card" data-name="Nguyễn Thị Thúy Liễu &amp; Đỗ Văn Thi" data-desc="Con thứ 4 (Đời 7). Chồng: Đỗ Văn Thi.">
+            <span class="pill">Đời 7 · Con 4</span><strong>Nguyễn Thị Thúy Liễu</strong>
+            <div class="spouse">Chồng: Đỗ Văn Thi</div>
+          </div>
+          <div class="sub-list">
+            <div>
+              <div class="v-card" data-name="Đỗ Trường An &amp; Nguyễn Trung Anh" data-desc="Con thứ 1 của bà Liễu &amp; ông Thi (Cháu ngoại). Vợ: Nguyễn Trung Anh.">
+                <span class="pill">Đời 8 · Con 1</span><strong>Đỗ Trường An</strong>
+                <div class="spouse">Vợ: Nguyễn Trung Anh</div>
+              </div>
+              <div class="sub-sub">
+                <div class="v-card" data-name="Đỗ Trường Phúc" data-desc="Chắt ngoại (con anh Đỗ Trường An &amp; chị Nguyễn Trung Anh)."><span class="pill">Đời 9 · Chắt</span><strong>Đỗ Trường Phúc</strong></div>
+              </div>
+            </div>
+            <div class="v-card" data-name="Đỗ Thị Linh Chi" data-desc="Con thứ 2 của bà Liễu &amp; ông Thi (Cháu ngoại)."><span class="pill">Đời 8 · Con 2</span><strong>Đỗ Thị Linh Chi</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: APPENDIX -->
+  <section class="panel" id="panel-appendix">
+    <div class="app-grid">
+      <div class="app-box">
+        <h3>Hội đồng Bà Cô &amp; Ông Mãnh (Thờ tại bát hương)</h3>
+        <ul>
+          <li><strong>Hội đồng Bà Cô:</strong> Hội đồng Bà Cô; Tổ Cô Trùng Đẳng Thần Cúc Hoa <strong>Nguyễn Thị Chúc</strong>.</li>
+          <li><strong>Hội đồng Ông Mãnh:</strong> Tổ Mãnh Chiến, Tổ Mãnh Đôi, Ông Mãnh Rốn, Cậu Mãnh Bình, Cậu Mãnh Tùng, các Cậu Đỏ, Cô Đỏ nội ngoại tộc.</li>
+          <li><strong>Vị trí đất đai (ngoài huyết thống):</strong> Tiền Chủ, Hậu Chủ tại đất.</li>
+        </ul>
+      </div>
+      <div class="app-box">
+        <h3>Các chân linh hàng con cháu đã khuất (Kính thỉnh mời riêng)</h3>
+        <ul>
+          <li><strong>Ông Nguyễn Phúc Thanh Sơn</strong> <em>(chưa rõ nhánh/đời)</em></li>
+          <li><strong>Bà Trần Thị Năng</strong> <em>(chưa rõ nhánh/đời)</em></li>
+          <li><strong>Bà Nguyễn Thị Hiển</strong> (con gái trong gia đình, đã xuất giá, đã khuất) ⟷ <strong>Ông Nguyễn Văn Hiếu</strong> (chồng bà Hiển, đã khuất) <em>(chưa rõ đời cha mẹ)</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Phả hệ Chi họ Nguyễn Phúc · Tổng hợp từ Danh sách đọc cúng gia đình cụ Vũ Thị Phương Loan (10/12/2026 ÂL)
+  </footer>
+</div>
+
+<script>
+(function () {
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = {
+    chart: document.getElementById('panel-chart'),
+    list: document.getElementById('panel-list'),
+    appendix: document.getElementById('panel-appendix'),
+  };
+  const detailBar = document.getElementById('detailBar');
+  const detailName = document.getElementById('detailName');
+  const detailDesc = document.getElementById('detailDesc');
+  const detailClose = document.getElementById('detailClose');
+  const searchInput = document.getElementById('searchInput');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === btn.dataset.tab));
+    });
+  });
+
+  const nodes = document.querySelectorAll('.tree-node, .v-card');
+  nodes.forEach(n => {
+    n.addEventListener('click', () => {
+      nodes.forEach(x => x.classList.remove('selected'));
+      n.classList.add('selected');
+      detailName.textContent = n.dataset.name || '';
+      detailDesc.textContent = n.dataset.desc || '';
+      detailBar.classList.add('visible');
+    });
+  });
+
+  detailClose.addEventListener('click', () => {
+    detailBar.classList.remove('visible');
+    nodes.forEach(x => x.classList.remove('selected'));
+  });
+
+  function norm(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  }
+
+  searchInput.addEventListener('input', () => {
+    const q = norm(searchInput.value.trim());
+    nodes.forEach(n => {
+      if (!q) { n.classList.remove('dimmed', 'match'); return; }
+      const txt = norm((n.dataset.name || '') + ' ' + (n.dataset.desc || '') + ' ' + n.textContent);
+      if (txt.includes(q)) { n.classList.add('match'); n.classList.remove('dimmed'); }
+      else { n.classList.add('dimmed'); n.classList.remove('match'); }
+    });
+  });
+
+  const stage = document.getElementById('svgStage');
+  const vp = document.getElementById('svgViewport');
+  let zoomPct = 100;
+  function setZoom(mode) {
+    if (mode === 'fit') {
+      stage.style.minWidth = '0px';
+      stage.style.width = '100%';
+      zoomPct = 100;
+    } else if (mode === 'full') {
+      stage.style.minWidth = '1600px';
+      stage.style.width = '1600px';
+      zoomPct = 150;
+    } else {
+      const base = Math.max(vp.clientWidth, 720);
+      const target = Math.round(base * (zoomPct / 100));
+      stage.style.minWidth = target + 'px';
+      stage.style.width = target + 'px';
+    }
+  }
+  document.getElementById('zIn').addEventListener('click', () => { zoomPct = Math.min(260, zoomPct + 25); setZoom(); });
+  document.getElementById('zOut').addEventListener('click', () => { zoomPct = Math.max(90, zoomPct - 25); setZoom(); });
+  document.getElementById('zFit').addEventListener('click', () => setZoom('fit'));
+  document.getElementById('z100').addEventListener('click', () => setZoom('full'));
+
+  let isDown = false, startX = 0, scrollLeft = 0;
+  vp.addEventListener('mousedown', e => {
+    if (e.target.closest('.tree-node')) return;
+    isDown = true; startX = e.pageX - vp.offsetLeft; scrollLeft = vp.scrollLeft;
+  });
+  vp.addEventListener('mouseleave', () => { isDown = false; });
+  vp.addEventListener('mouseup', () => { isDown = false; });
+  vp.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    vp.scrollLeft = scrollLeft - (e.pageX - vp.offsetLeft - startX);
+  });
+})();
+</script>
+</body>
+</html>
