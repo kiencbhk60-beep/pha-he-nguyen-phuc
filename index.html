@@ -788,11 +788,12 @@
     margin-top: 2px;
   }
   .up-section-label {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.55px;
+    letter-spacing: 0.45px;
     color: var(--muted);
+    white-space: nowrap;
   }
   .up-more-btn {
     background: transparent;
@@ -803,6 +804,8 @@
     font-weight: 600;
     cursor: pointer;
     padding: 2px 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .up-more-btn:hover { text-decoration: underline; }
   .up-gio-card {
@@ -2698,7 +2701,7 @@
       </button>
 
       <div class="up-section-head">
-        <span class="up-section-label">📅 Các ngày gần đến từ Lịch Vạn Niên</span>
+        <span class="up-section-label">📅 Sắp đến trên Lịch Vạn Niên</span>
         <button type="button" class="up-more-btn" id="upMoreBtn">Xem thêm ▾</button>
       </div>
       <div class="up-list-grid" id="upCalendarList"></div>
@@ -4956,9 +4959,9 @@
       renderAllCal();
       switchTab('calendar');
       setTimeout(() => {
-        const detail = document.getElementById('calDayDetail');
-        if (detail && isMobile()) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
+        const detail = document.getElementById('calDayCard');
+        if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
     };
 
     renderAllCal();
