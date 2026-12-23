@@ -772,354 +772,6 @@
   .gio-mobile-appendix {
     display: none;
   }
-  /* ===== WORSHIP / PRAYER READER (ĐỌC CÚNG / VĂN KHẤN) ===== */
-  .worship-wrap {
-    max-width: 920px;
-    margin: 0 auto;
-    --w-font-size: 19px;
-  }
-  .worship-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: rgba(56, 9, 9, 0.94);
-    border: 1px solid var(--border-gold);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-  }
-  .w-subtabs {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .w-subtab {
-    background: rgba(94, 14, 14, 0.8);
-    color: var(--cream);
-    border: 1px solid var(--border-gold);
-    border-radius: 9px;
-    padding: 8px 14px;
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.14s ease;
-  }
-  .w-subtab.active {
-    background: var(--gold-soft);
-    color: #2b0505;
-    border-color: var(--gold);
-    font-weight: 700;
-  }
-  .w-reader-tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-  .w-tool-btn {
-    background: #6a0f0f;
-    color: var(--gold);
-    border: 1px solid var(--border-gold);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .w-tool-btn:hover { background: #8c1414; border-color: var(--gold); }
-  .w-tool-btn.active {
-    background: #fff5d6;
-    color: #2b0505;
-    border-color: #fff5d6;
-  }
-  .w-size-tag {
-    font-size: 12px;
-    color: var(--muted);
-    min-width: 38px;
-    text-align: center;
-    font-weight: 600;
-  }
-  .w-subpanel { display: none; }
-  .w-subpanel.active { display: block; }
-  .w-jump-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 12px;
-  }
-  .w-jump-btn {
-    background: rgba(84, 13, 13, 0.85);
-    color: var(--gold);
-    border: 1px solid var(--border-gold);
-    border-radius: 999px;
-    padding: 6px 13px;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .w-jump-btn:hover { background: #961414; border-color: var(--gold); }
-  .w-sheet {
-    background: rgba(56, 9, 9, 0.9);
-    border: 1.5px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 22px 24px;
-    font-size: var(--w-font-size);
-    line-height: 1.8;
-    color: var(--cream);
-    transition: background 0.18s ease, color 0.18s ease;
-  }
-  .worship-wrap.paper-mode .w-sheet {
-    background: #fdf6e3;
-    border-color: #c59b38;
-    color: #1f140c;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  }
-  .w-sheet-head {
-    text-align: center;
-    border-bottom: 1.5px solid var(--border-gold);
-    padding-bottom: 14px;
-    margin-bottom: 18px;
-  }
-  .worship-wrap.paper-mode .w-sheet-head { border-bottom-color: rgba(155, 42, 24, 0.28); }
-  .w-sheet-title {
-    margin: 0 0 4px;
-    font-family: 'Noto Serif', Georgia, serif;
-    font-size: 1.25em;
-    color: var(--gold);
-    letter-spacing: 0.3px;
-  }
-  .worship-wrap.paper-mode .w-sheet-title { color: #8b1212; }
-  .w-sheet-sub { margin: 0; font-size: 0.8em; color: var(--muted); }
-  .worship-wrap.paper-mode .w-sheet-sub { color: #5c4332; }
-  .w-sec { margin-bottom: 24px; scroll-margin-top: 84px; }
-  .w-sec:last-child { margin-bottom: 0; }
-  .w-sec-heading {
-    margin: 0 0 12px;
-    font-family: 'Noto Serif', Georgia, serif;
-    font-size: 1.05em;
-    font-weight: 700;
-    color: var(--gold);
-    padding: 8px 12px;
-    background: rgba(138, 16, 16, 0.55);
-    border-left: 4px solid var(--gold-soft);
-    border-radius: 6px;
-  }
-  .worship-wrap.paper-mode .w-sec-heading {
-    background: rgba(168, 28, 28, 0.09);
-    color: #7d1010;
-    border-left-color: #a61c1c;
-  }
-  .w-sec-note { margin: 0 0 12px; font-size: 0.85em; color: var(--muted); font-style: italic; }
-  .worship-wrap.paper-mode .w-sec-note { color: #5c4332; }
-  .w-bat-huong-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .w-bat-huong-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 11px 14px;
-    background: rgba(36, 5, 5, 0.55);
-    border: 1px solid rgba(245, 200, 87, 0.25);
-    border-radius: 10px;
-  }
-  .worship-wrap.paper-mode .w-bat-huong-list li {
-    background: #fffdf6;
-    border-color: rgba(168, 120, 40, 0.28);
-  }
-  .w-num {
-    flex: 0 0 auto;
-    width: 1.65em;
-    height: 1.65em;
-    border-radius: 999px;
-    background: var(--gold-soft);
-    color: #2b0505;
-    font-weight: 700;
-    font-size: 0.82em;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 0.15em;
-  }
-  .worship-wrap.paper-mode .w-num { background: #8b1212; color: #fff8e6; }
-  .w-item-text { font-family: 'Noto Serif', Georgia, serif; font-weight: 600; }
-  .w-quote-box {
-    margin-top: 14px;
-    padding: 15px 18px;
-    background: rgba(132, 18, 18, 0.45);
-    border: 1.5px solid var(--gold-soft);
-    border-radius: 12px;
-    font-family: 'Noto Serif', Georgia, serif;
-  }
-  .worship-wrap.paper-mode .w-quote-box { background: #fff9e6; border-color: #b57b18; }
-  .w-quote-label {
-    display: block;
-    font-family: 'Be Vietnam Pro', sans-serif;
-    font-size: 0.76em;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-  .worship-wrap.paper-mode .w-quote-label { color: #8b1212; }
-  .w-group-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 10px;
-  }
-  .w-group-card {
-    padding: 12px 14px;
-    background: rgba(36, 5, 5, 0.55);
-    border: 1px solid rgba(245, 200, 87, 0.25);
-    border-radius: 10px;
-  }
-  .worship-wrap.paper-mode .w-group-card {
-    background: #fffdf6;
-    border-color: rgba(168, 120, 40, 0.28);
-  }
-  .w-group-card.host {
-    grid-column: 1 / -1;
-    border: 1.5px solid var(--gold-soft);
-    background: rgba(132, 18, 18, 0.45);
-  }
-  .worship-wrap.paper-mode .w-group-card.host { background: #fff7df; border-color: #a61c1c; }
-  .w-group-title {
-    font-size: 0.78em;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: var(--gold);
-    margin-bottom: 5px;
-  }
-  .worship-wrap.paper-mode .w-group-title { color: #8b1212; }
-  .w-group-names {
-    font-family: 'Noto Serif', Georgia, serif;
-    font-weight: 600;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .w-occ-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-  .w-occ-btn {
-    background: rgba(77, 13, 13, 0.82);
-    color: var(--cream);
-    border: 1px solid var(--border-gold);
-    border-radius: 9px;
-    padding: 7px 12px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.14s ease;
-  }
-  .w-occ-btn:hover { background: #7a1212; border-color: var(--gold); }
-  .w-occ-btn.active {
-    background: var(--gold-soft);
-    color: #2b0505;
-    border-color: var(--gold);
-    font-weight: 700;
-  }
-  .w-config-card {
-    background: rgba(44, 7, 7, 0.85);
-    border: 1px solid var(--border-gold);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-  }
-  .w-config-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--gold);
-    list-style: none;
-  }
-  .w-config-summary::-webkit-details-marker { display: none; }
-  .w-config-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .w-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-  .w-input {
-    width: 100%;
-    background: rgba(24, 3, 3, 0.9);
-    color: var(--cream);
-    border: 1px solid var(--border-gold);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-family: inherit;
-    font-size: 13.5px;
-    outline: none;
-  }
-  .w-input:focus { border-color: var(--gold); }
-  .w-toggles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 11px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(245, 200, 87, 0.2);
-    font-size: 13px;
-    color: var(--cream);
-  }
-  .w-toggles label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
-  .w-toggles input[type="checkbox"] { width: 16px; height: 16px; accent-color: #f5c857; }
-  .w-prayer-body { font-family: 'Noto Serif', Georgia, serif; }
-  .w-prayer-body p { margin: 0 0 0.85em; }
-  .w-prayer-body .w-chant { text-align: center; font-weight: 700; color: var(--gold); margin: 0.4em 0 0.9em; }
-  .worship-wrap.paper-mode .w-prayer-body .w-chant { color: #8b1212; }
-  .w-prayer-body .w-highlight { color: var(--gold); font-weight: 700; }
-  .worship-wrap.paper-mode .w-prayer-body .w-highlight { color: #8b1212; }
-  .w-prayer-body .w-block {
-    padding: 12px 15px;
-    margin: 0.8em 0;
-    border-radius: 10px;
-    background: rgba(36, 5, 5, 0.55);
-    border-left: 3.5px solid var(--gold-soft);
-  }
-  .worship-wrap.paper-mode .w-prayer-body .w-block { background: #fff9e6; border-left-color: #a61c1c; }
-  .w-prayer-body .w-block-title {
-    font-family: 'Be Vietnam Pro', sans-serif;
-    font-size: 0.74em;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-  .worship-wrap.paper-mode .w-prayer-body .w-block-title { color: #8b1212; }
-  .w-prayer-body .w-mini-list { margin: 0; padding-left: 1.25em; }
-  .w-prayer-body .w-mini-list li { margin-bottom: 0.35em; }
-  .w-prayer-footer-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--border-gold);
-  }
-  .worship-wrap.paper-mode .w-prayer-footer-actions { border-top-color: rgba(155, 42, 24, 0.25); }
-
   .footer {
     margin-top: 22px;
     text-align: center;
@@ -1417,8 +1069,8 @@
     .canvas-bar { padding: 9px 11px; font-size: 11.8px; }
     .canvas-bar > span { display: none; }
     .zoom-group { width: 100%; justify-content: space-between; }
-    .z-btn { padding: 7px 8px; font-size: 12px; flex: 1; text-align: center; }
-    #svgStage { min-width: 1080px; }
+    .z-btn { padding: 7px 6px; font-size: 11.5px; flex: 1; text-align: center; white-space: nowrap; }
+    #svgStage { min-width: 0; width: 100%; }
 
     .mobile-download-panel { display: none; }
     .mobile-download-panel.active { display: block; }
@@ -1443,10 +1095,10 @@
     .dl-card p { margin: 0; font-size: 12.3px; color: var(--muted); }
     .dl-arrow { font-size: 18px; color: var(--gold); flex-shrink: 0; }
 
-    /* 6-tab Fixed Bottom Navigation */
+    /* 5-tab Fixed Bottom Navigation */
     .mobile-bottom-nav {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       position: fixed;
       left: 0;
       right: 0;
@@ -1463,20 +1115,19 @@
       background: none;
       border: none;
       color: var(--muted);
-      padding: 7px 1px 8px;
+      padding: 8px 2px 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       font-family: inherit;
-      font-size: 9.8px;
+      font-size: 10.5px;
       font-weight: 500;
       cursor: pointer;
-      white-space: nowrap;
     }
     .mbn-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.9;
@@ -1561,29 +1212,6 @@
       cursor: pointer;
     }
     .footer { margin-top: 18px; font-size: 11.5px; }
-
-    /* Worship reader on mobile */
-    .worship-controls {
-      padding: 10px 11px;
-      gap: 8px;
-      position: sticky;
-      top: 58px;
-      z-index: 30;
-    }
-    .w-subtabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-    .w-subtab { text-align: center; padding: 9px 6px; font-size: 12.8px; }
-    .w-reader-tools { width: 100%; justify-content: space-between; }
-    .w-jump-bar, .w-occ-strip {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .w-jump-bar::-webkit-scrollbar, .w-occ-strip::-webkit-scrollbar { display: none; }
-    .w-jump-btn, .w-occ-btn { flex: 0 0 auto; white-space: nowrap; }
-    .w-sheet { padding: 16px 15px; border-radius: 12px; }
-    .w-group-grid { grid-template-columns: 1fr; }
-    .w-bat-huong-list li { padding: 10px 11px; gap: 10px; }
   }
 
   @media print {
@@ -1596,34 +1224,6 @@
     #panel-chart { display: block !important; }
     .svg-viewport { overflow: visible !important; border: none !important; box-shadow: none !important; }
     #svgStage { width: 100% !important; min-width: 0 !important; }
-
-    body.printing-worship { background: #ffffff !important; color: #000000 !important; }
-    body.printing-worship #panel-chart { display: none !important; }
-    body.printing-worship #panel-worship { display: block !important; }
-    body.printing-worship .worship-controls,
-    body.printing-worship .w-jump-bar,
-    body.printing-worship .w-occ-strip,
-    body.printing-worship .w-config-card,
-    body.printing-worship .w-prayer-footer-actions { display: none !important; }
-    body.printing-worship .w-sheet {
-      background: #ffffff !important;
-      color: #000000 !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-    }
-    body.printing-worship .w-sheet-title,
-    body.printing-worship .w-sec-heading,
-    body.printing-worship .w-quote-label,
-    body.printing-worship .w-group-title,
-    body.printing-worship .w-chant,
-    body.printing-worship .w-highlight,
-    body.printing-worship .w-block-title { color: #000000 !important; background: none !important; }
-    body.printing-worship .w-bat-huong-list li,
-    body.printing-worship .w-group-card,
-    body.printing-worship .w-quote-box,
-    body.printing-worship .w-block { background: #ffffff !important; border-color: #999999 !important; }
-    body.printing-worship .w-num { background: #222222 !important; color: #ffffff !important; }
   }
 </style>
 </head>
@@ -1667,7 +1267,6 @@
       <button class="tab-btn" data-tab="list">Danh Sách Theo Đời</button>
       <button class="tab-btn" data-tab="kinship">Tra Cứu Xưng Hô</button>
       <button class="tab-btn" data-tab="gio">Lịch Ngày Giỗ</button>
-      <button class="tab-btn" data-tab="worship">Đọc Cúng / Văn Khấn</button>
     </div>
     <input type="search" id="searchInput" class="search-input" placeholder="Tìm tên thành viên...">
   </div>
@@ -1807,9 +1406,9 @@
     <text x="657.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Văn Dương</text>
     <text x="657.0" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Vợ: Trịnh Thị Hoa</text>
   </g>
-  <g class="tree-node" data-pid="vu_dai" data-name="3. Nguyễn Vũ Đại — Vợ: Vũ Thị Hoa" data-gen="Đời 7 · Con 3 (Nhánh nội)" data-desc="Con thứ 3 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Vũ Thị Hoa. Sinh 2 con: 1. Nguyễn Trường Khánh, 2. Nguyễn Tuấn Khanh." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="vu_dai" data-name="3. (Trần) Nguyễn Vũ Đại — Vợ: Vũ Thị Hoa" data-gen="Đời 7 · Con 3 (Nhánh nội)" data-desc="Con thứ 3 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Vũ Thị Hoa. Sinh 2 con: 1. Nguyễn Trường Khánh, 2. Nguyễn Tuấn Khanh." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="887" y="620" width="220" height="50" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
-    <text x="997.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">3. Nguyễn Vũ Đại</text>
+    <text x="997.0" y="641.0" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">3. (Trần) Nguyễn Vũ Đại</text>
     <text x="997.0" y="659.5" text-anchor="middle" font-size="11.3" font-weight="500" fill="#ffe49e">Vợ: Vũ Thị Hoa</text>
   </g>
   <g class="tree-node" data-pid="thuy_lieu" data-name="4. Nguyễn Thị Thúy Liễu — Chồng: Đỗ Văn Thi" data-gen="Đời 7 · Con 4 (Nhánh ngoại)" data-desc="Con thứ 4 của cụ Thành Đạt &amp; cụ Phương Loan. Chồng: Đỗ Văn Thi. Sinh 2 con: 1. Đỗ Trường An, 2. Đỗ Thị Linh Chi." filter="url(#boxDrop)" style="cursor:pointer;">
@@ -1858,11 +1457,11 @@
     <rect class="box-rect" x="670" y="698" width="146" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="743.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Trung Kiên</text>
   </g>
-  <g class="tree-node" data-pid="truong_khanh" data-name="1. Nguyễn Trường Khánh" data-gen="Đời 8 · Cháu nội (Con 1)" data-desc="Con thứ 1 của ông Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="truong_khanh" data-name="1. Nguyễn Trường Khánh" data-gen="Đời 8 · Cháu nội (Con 1)" data-desc="Con thứ 1 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="834" y="698" width="160" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="914.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">1. Nguyễn Trường Khánh</text>
   </g>
-  <g class="tree-node" data-pid="tuan_khanh" data-name="2. Nguyễn Tuấn Khanh" data-gen="Đời 8 · Cháu nội (Con 2)" data-desc="Con thứ 2 của ông Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="tuan_khanh" data-name="2. Nguyễn Tuấn Khanh" data-gen="Đời 8 · Cháu nội (Con 2)" data-desc="Con thứ 2 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="1004" y="698" width="152" height="42" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="1080.0" y="723.32" text-anchor="middle" font-size="12.0" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">2. Nguyễn Tuấn Khanh</text>
   </g>
@@ -1905,6 +1504,14 @@
 </svg>
       </div>
     </div>
+
+    <button class="mobile-gio-strip" id="mobileNextGioBanner" style="margin-top: 12px;">
+      <div>
+        <div class="mgs-title" id="mgsTitle">Ngày giỗ sắp tới</div>
+        <div class="mgs-sub" id="mgsSub">Đang quy đổi Âm → Dương lịch...</div>
+      </div>
+      <span class="mgs-badge" id="mgsBadge">Xem lịch</span>
+    </button>
   </section>
 
   <!-- TAB 2: MOBILE-FIRST VERTICAL LIST -->
@@ -1916,14 +1523,6 @@
         Chạm để phóng to Phả Đồ
       </span>
     </div>
-
-    <button class="mobile-gio-strip" id="mobileNextGioBanner">
-      <div>
-        <div class="mgs-title" id="mgsTitle">Ngày giỗ sắp tới</div>
-        <div class="mgs-sub" id="mgsSub">Đang quy đổi Âm → Dương lịch...</div>
-      </div>
-      <span class="mgs-badge" id="mgsBadge">Xem lịch</span>
-    </button>
 
     <div class="branch-filter-strip" id="branchFilterStrip">
       <button class="chip active" data-filter="all">Tất cả (9 đời)</button>
@@ -2008,13 +1607,13 @@
             <span class="branch-title">Con 3 · Nhánh Nội</span>
             <span class="branch-count">4 thành viên</span>
           </div>
-          <div class="v-card" data-pid="vu_dai" data-gen="Đời 7 · Con 3 (Nhánh nội)" data-name="Nguyễn Vũ Đại &amp; Vũ Thị Hoa" data-desc="Con thứ 3 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Vũ Thị Hoa. Sinh 2 con: Trường Khánh và Tuấn Khanh.">
-            <span class="pill">Con 3</span><strong>Nguyễn Vũ Đại</strong>
+          <div class="v-card" data-pid="vu_dai" data-gen="Đời 7 · Con 3 (Nhánh nội)" data-name="(Trần) Nguyễn Vũ Đại &amp; Vũ Thị Hoa" data-desc="Con thứ 3 của cụ Thành Đạt &amp; cụ Phương Loan. Vợ: Vũ Thị Hoa. Sinh 2 con: Trường Khánh và Tuấn Khanh.">
+            <span class="pill">Con 3</span><strong>(Trần) Nguyễn Vũ Đại</strong>
             <div class="spouse">Vợ: Vũ Thị Hoa</div>
           </div>
           <div class="sub-list">
-            <div class="v-card" data-pid="truong_khanh" data-gen="Đời 8 · Cháu nội (Con 1)" data-name="Nguyễn Trường Khánh" data-desc="Con thứ 1 của ông Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa."><span class="pill">Cháu · Con 1</span><strong>Nguyễn Trường Khánh</strong></div>
-            <div class="v-card" data-pid="tuan_khanh" data-gen="Đời 8 · Cháu nội (Con 2)" data-name="Nguyễn Tuấn Khanh" data-desc="Con thứ 2 của ông Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa."><span class="pill">Cháu · Con 2</span><strong>Nguyễn Tuấn Khanh</strong></div>
+            <div class="v-card" data-pid="truong_khanh" data-gen="Đời 8 · Cháu nội (Con 1)" data-name="Nguyễn Trường Khánh" data-desc="Con thứ 1 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa."><span class="pill">Cháu · Con 1</span><strong>Nguyễn Trường Khánh</strong></div>
+            <div class="v-card" data-pid="tuan_khanh" data-gen="Đời 8 · Cháu nội (Con 2)" data-name="Nguyễn Tuấn Khanh" data-desc="Con thứ 2 của ông (Trần) Nguyễn Vũ Đại &amp; bà Vũ Thị Hoa."><span class="pill">Cháu · Con 2</span><strong>Nguyễn Tuấn Khanh</strong></div>
           </div>
         </div>
 
@@ -2127,219 +1726,6 @@
     </div>
   </section>
 
-  <!-- TAB 5: WORSHIP READING LIST & PRAYER TEMPLATES (ĐỌC CÚNG / VĂN KHẤN) -->
-  <section class="panel" id="panel-worship">
-    <div class="worship-wrap paper-mode" id="worshipWrap">
-      <div class="worship-controls">
-        <div class="w-subtabs" role="tablist">
-          <button class="w-subtab active" data-wtab="reading">📜 Danh sách đọc cúng</button>
-          <button class="w-subtab" data-wtab="prayers">🙏 Văn khấn (11 dịp)</button>
-        </div>
-        <div class="w-reader-tools">
-          <button class="w-tool-btn" id="wFontDec" title="Thu nhỏ chữ">A−</button>
-          <span class="w-size-tag" id="wFontLabel">19px</span>
-          <button class="w-tool-btn" id="wFontInc" title="Phóng to chữ">A+</button>
-          <button class="w-tool-btn active" id="wThemeToggle" title="Đổi nền đọc sáng / tối">☀️ Giấy sáng</button>
-        </div>
-      </div>
-
-      <!-- SUB-TAB 1: FAMILY WORSHIP GROUPED READING LIST -->
-      <div class="w-subpanel active" id="wpanel-reading">
-        <div class="w-jump-bar">
-          <a class="w-jump-btn" href="#w-sec-bathuong">A. Bát hương (9 mục)</a>
-          <a class="w-jump-btn" href="#w-sec-thinhrieng">B. Thỉnh mời riêng (4 vị)</a>
-          <a class="w-jump-btn" href="#w-sec-conchau">C. Con cháu gia đình (23 người)</a>
-        </div>
-
-        <article class="w-sheet" id="wReadingSheet">
-          <header class="w-sheet-head">
-            <h2 class="w-sheet-title">DANH SÁCH PHÂN NHÓM ĐỂ ĐỌC CÚNG</h2>
-            <p class="w-sheet-sub">Gia đình cụ Vũ Thị Phương Loan · Chi họ Nguyễn Phúc</p>
-          </header>
-
-          <div class="w-sec" id="w-sec-bathuong">
-            <h3 class="w-sec-heading">A. Các vị thuộc danh sách thờ phụng tại bát hương</h3>
-            <ol class="w-bat-huong-list">
-              <li><span class="w-num">1</span><span class="w-item-text">Hai vị Tổ Hương Bưu</span></li>
-              <li><span class="w-num">2</span><span class="w-item-text">Hai cụ Tổ Nguyễn Phúc Hội Chới</span></li>
-              <li><span class="w-num">3</span><span class="w-item-text">Hai cụ Tổ Nguyễn Phúc Từ Chung</span></li>
-              <li><span class="w-num">4</span><span class="w-item-text">Ba cụ Kí Tiên (một cụ ông, hai cụ bà)</span></li>
-              <li><span class="w-num">5</span><span class="w-item-text">Cụ ông Nguyễn Phúc Thường Kiệt; Cụ bà Nhất Nguyễn Thị Yên; Cụ bà Nhì Nguyễn Thị Ni</span></li>
-              <li><span class="w-num">6</span><span class="w-item-text">Ông Nguyễn Phúc Thành Đạt</span></li>
-              <li><span class="w-num">7</span><span class="w-item-text">Hội đồng Bà Cô; Tổ Cô Trùng Đẳng Thần Cúc Hoa Nguyễn Thị Chúc</span></li>
-              <li><span class="w-num">8</span><span class="w-item-text">Hội đồng Ông Mãnh: Tổ Mãnh Chiến, Tổ Mãnh Đôi, Ông Mãnh Rốn, Cậu Mãnh Bình, Cậu Mãnh Tùng, các Cậu Đỏ, Cô Đỏ nội ngoại tộc</span></li>
-              <li><span class="w-num">9</span><span class="w-item-text">Tiền Chủ, Hậu Chủ tại đất</span></li>
-            </ol>
-          </div>
-
-          <div class="w-sec" id="w-sec-thinhrieng">
-            <h3 class="w-sec-heading">B. Các chân linh hàng con cháu đã khuất – Kính thỉnh mời riêng</h3>
-            <p class="w-sec-note">Các người thân thuộc hàng con cháu trong dòng họ đã qua đời, không thuộc diện thờ trong bát hương gia tiên; gia đình kính thỉnh mời riêng về dự lễ, chứng giám lòng thành và hưởng lễ.</p>
-            <ol class="w-bat-huong-list">
-              <li><span class="w-num">1</span><span class="w-item-text">Ông Nguyễn Phúc Thanh Sơn</span></li>
-              <li><span class="w-num">2</span><span class="w-item-text">Bà Trần Thị Năng</span></li>
-              <li><span class="w-num">3</span><span class="w-item-text">Bà Nguyễn Thị Hiển <em>(con gái trong gia đình, đã xuất giá và đã khuất)</em></span></li>
-              <li><span class="w-num">4</span><span class="w-item-text">Ông Nguyễn Văn Hiếu <em>(chồng bà Nguyễn Thị Hiển, đã khuất)</em></span></li>
-            </ol>
-            <div class="w-quote-box">
-              <span class="w-quote-label">Lời thỉnh mời khi đọc cúng</span>
-              “Nay gia đình chúng con thành tâm kính thỉnh mời chân linh ông Nguyễn Phúc Thanh Sơn, chân linh bà Trần Thị Năng, chân linh bà Nguyễn Thị Hiển – người con gái trong gia đình đã xuất giá – cùng chân linh ông Nguyễn Văn Hiếu là chồng bà Hiển. Các vị tuy không được thờ trong bát hương gia tiên, nhưng đều thuộc hàng con cháu, người thân trong dòng họ, nay đã khuất. Kính mong các chân linh hoan hỉ về dự lễ, chứng giám lòng thành và thụ hưởng lễ vật.”
-            </div>
-          </div>
-
-          <div class="w-sec" id="w-sec-conchau">
-            <h3 class="w-sec-heading">C. Danh sách con, cháu trong gia đình (23 thành viên · 11 nhóm)</h3>
-            <div class="w-group-grid">
-              <div class="w-group-card host">
-                <div class="w-group-title">1. Gia chủ / Chủ lễ</div>
-                <div class="w-group-names"><span>Vũ Thị Phương Loan</span></div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">2. Các con trai</div>
-                <div class="w-group-names">
-                  <span>Nguyễn Văn Dương</span>
-                  <span>Nguyễn Vũ Đại</span>
-                </div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">3. Các con dâu</div>
-                <div class="w-group-names">
-                  <span>Trịnh Thị Hoa</span>
-                  <span>Vũ Thị Hoa</span>
-                </div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">4. Các con gái</div>
-                <div class="w-group-names">
-                  <span>Nguyễn Thị Hồng Vân</span>
-                  <span>Nguyễn Thị Thúy Liễu</span>
-                </div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">5. Các con rể</div>
-                <div class="w-group-names">
-                  <span>Phạm Ngọc Khuyến</span>
-                  <span>Đỗ Văn Thi</span>
-                </div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">6. Các cháu nội</div>
-                <div class="w-group-names">
-                  <span>Nguyễn Trường Giang</span>
-                  <span>Nguyễn Trung Kiên</span>
-                  <span>Nguyễn Trường Khánh</span>
-                  <span>Nguyễn Tuấn Khanh</span>
-                </div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">7. Các cháu ngoại</div>
-                <div class="w-group-names">
-                  <span>Phạm Thị Minh Châu</span>
-                  <span>Phạm Thị Lan Hương</span>
-                  <span>Đỗ Trường An</span>
-                  <span>Đỗ Thị Linh Chi</span>
-                </div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">8. Cháu dâu nội</div>
-                <div class="w-group-names"><span>Phạm Thị Bích Nga</span></div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">9. Cháu dâu ngoại</div>
-                <div class="w-group-names"><span>Nguyễn Trung Anh</span></div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">10. Chắt nội</div>
-                <div class="w-group-names"><span>Nguyễn Như Bảo Ngọc</span></div>
-              </div>
-              <div class="w-group-card">
-                <div class="w-group-title">11. Chắt ngoại</div>
-                <div class="w-group-names">
-                  <span>Phạm Phúc Bảo</span>
-                  <span>Phạm Thục Linh</span>
-                  <span>Đỗ Trường Phúc</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="w-prayer-footer-actions">
-            <button class="btn" id="wCopyReadingBtn">📋 Sao chép danh sách</button>
-            <button class="btn primary" id="wPrintReadingBtn">🖨️ In danh sách chữ to</button>
-          </div>
-        </article>
-      </div>
-
-      <!-- SUB-TAB 2: STANDARD CEREMONIAL PRAYER TEMPLATES (PRE-FILLED) -->
-      <div class="w-subpanel" id="wpanel-prayers">
-        <div class="w-occ-strip" id="wOccStrip">
-          <button class="w-occ-btn active" data-occ="mung1_ram">Mùng 1 &amp; Ngày Rằm</button>
-          <button class="w-occ-btn" data-occ="gio">Cúng Giỗ (Cát Kỵ)</button>
-          <button class="w-occ-btn" data-occ="ong_tao">23 Tháng Chạp (Ông Táo)</button>
-          <button class="w-occ-btn" data-occ="tat_nien">Cúng Tất Niên</button>
-          <button class="w-occ-btn" data-occ="giao_thua">Giao Thừa (Trong nhà)</button>
-          <button class="w-occ-btn" data-occ="mung1_tet">Mùng 1 Tết (Tân Niên)</button>
-          <button class="w-occ-btn" data-occ="hoa_vang">Lễ Hóa Vàng (Tạ Tết)</button>
-          <button class="w-occ-btn" data-occ="ram_thang_gieng">Rằm Tháng Giêng</button>
-          <button class="w-occ-btn" data-occ="thanh_minh">Tết Thanh Minh</button>
-          <button class="w-occ-btn" data-occ="ram_thang_7">Rằm Tháng 7 (Vu Lan)</button>
-          <button class="w-occ-btn" data-occ="doan_ngo">Đoan Ngọ (5/5) &amp; Trung Thu</button>
-        </div>
-
-        <details class="w-config-card">
-          <summary class="w-config-summary">
-            <span>✏️ Điền nhanh Ngày lễ, Địa chỉ, Chủ lễ (tự động lưu &amp; ghép vào bài khấn)</span>
-            <span>▾</span>
-          </summary>
-          <div class="w-config-grid">
-            <div class="w-field">
-              <label for="wInputDate">Ngày cúng (Âm lịch)</label>
-              <input type="text" id="wInputDate" class="w-input" placeholder="VD: ngày 10 tháng 12 năm Bính Ngọ">
-            </div>
-            <div class="w-field">
-              <label for="wInputHost">Tín chủ / Chủ lễ</label>
-              <input type="text" id="wInputHost" class="w-input" value="Vũ Thị Phương Loan">
-            </div>
-            <div class="w-field">
-              <label for="wInputAddr">Địa chỉ gia đình (ngụ tại)</label>
-              <input type="text" id="wInputAddr" class="w-input" placeholder="VD: số nhà ..., phường ..., quận/huyện ..., TP ...">
-            </div>
-            <div class="w-field" id="wDeceasedField" style="display:none;">
-              <label for="wInputDeceased">Vị được cúng giỗ hôm nay</label>
-              <input type="text" id="wInputDeceased" class="w-input" list="wDeceasedSuggestions" value="Ông Nguyễn Phúc Thành Đạt">
-              <datalist id="wDeceasedSuggestions">
-                <option value="Ông Nguyễn Phúc Thành Đạt">
-                <option value="Cụ ông Nguyễn Phúc Thường Kiệt">
-                <option value="Cụ bà Nhất Nguyễn Thị Yên">
-                <option value="Cụ bà Nhì Nguyễn Thị Ni">
-                <option value="Ba cụ Kí Tiên">
-                <option value="Hai cụ Tổ Nguyễn Phúc Từ Chung">
-                <option value="Hai cụ Tổ Nguyễn Phúc Hội Chới">
-                <option value="Hai vị Tổ Hương Bưu">
-              </datalist>
-            </div>
-          </div>
-          <div class="w-toggles">
-            <label><input type="checkbox" id="wOptFullFamily" checked> Đọc đủ tên 23 con cháu (11 nhóm)</label>
-            <label><input type="checkbox" id="wOptExtraSpirits" checked> Kèm lời thỉnh mời 4 chân linh riêng</label>
-          </div>
-        </details>
-
-        <article class="w-sheet" id="wPrayerSheet">
-          <header class="w-sheet-head">
-            <h2 class="w-sheet-title" id="wPrayerTitle"></h2>
-            <p class="w-sheet-sub" id="wPrayerSub"></p>
-          </header>
-          <div class="w-prayer-body" id="wPrayerBody"></div>
-          <div class="w-prayer-footer-actions">
-            <button class="btn" id="wCopyPrayerBtn">📋 Sao chép bài khấn</button>
-            <button class="btn primary" id="wPrintPrayerBtn">🖨️ In bài khấn</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- TAB 5 (MOBILE ONLY): DOWNLOADS & SHARE -->
   <section class="panel mobile-download-panel" id="panel-downloads">
     <div class="dl-card-list">
@@ -2381,13 +1767,13 @@
 
 <!-- MOBILE FIXED BOTTOM NAVIGATION (5 TABS) -->
 <nav class="mobile-bottom-nav" aria-label="Điều hướng">
-  <button class="mbn-btn active" data-tab="list">
-    <svg viewBox="0 0 24 24"><path d="M12 3v6m0 0H6v4m6-4h6v4M4 13h4v4H4zm12 0h4v4h-4zm-6-10h4v4h-4z"/></svg>
-    <span>Các đời</span>
-  </button>
-  <button class="mbn-btn" data-tab="chart">
+  <button class="mbn-btn active" data-tab="chart">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h4"/></svg>
     <span>Phả đồ</span>
+  </button>
+  <button class="mbn-btn" data-tab="list">
+    <svg viewBox="0 0 24 24"><path d="M12 3v6m0 0H6v4m6-4h6v4M4 13h4v4H4zm12 0h4v4h-4zm-6-10h4v4h-4z"/></svg>
+    <span>Các đời</span>
   </button>
   <button class="mbn-btn" data-tab="kinship">
     <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -2397,13 +1783,9 @@
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
     <span>Lịch giỗ</span>
   </button>
-  <button class="mbn-btn" data-tab="worship">
-    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    <span>Đọc cúng</span>
-  </button>
   <button class="mbn-btn" data-tab="downloads">
     <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    <span>Tải/In</span>
+    <span>Tải / In</span>
   </button>
 </nav>
 
@@ -2440,7 +1822,7 @@
 <script>
 (function () {
   
-  const PEOPLE_LIST = [{"id": "to_huong_buu", "name": "Hai vị Tổ Hương Bưu", "gen": 1, "gender": "G", "parentId": null, "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "to_hoi_choi", "name": "Hai cụ Tổ Nguyễn Phúc Hội Chới", "gen": 2, "gender": "G", "parentId": "to_huong_buu", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "to_tu_chung", "name": "Hai cụ Tổ Nguyễn Phúc Từ Chung", "gen": 3, "gender": "G", "parentId": "to_hoi_choi", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "ba_cu_ki_tien", "name": "Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)", "gen": 4, "gender": "G", "parentId": "to_tu_chung", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "thuong_kiet", "name": "Cụ ông Nguyễn Phúc Thường Kiệt", "gen": 5, "gender": "M", "parentId": "ba_cu_ki_tien", "spouseId": "thi_yen", "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "thi_yen", "name": "Cụ bà Nhất Nguyễn Thị Yên", "gen": 5, "gender": "F", "parentId": null, "spouseId": "thuong_kiet", "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": false}, {"id": "thi_ni", "name": "Cụ bà Nhì Nguyễn Thị Ni", "gen": 5, "gender": "F", "parentId": null, "spouseId": "thuong_kiet", "order": 2, "group": "Tiên tổ (Bậc 1–5)", "isBlood": false}, {"id": "thanh_dat", "name": "Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)", "gen": 6, "gender": "M", "parentId": "thuong_kiet", "spouseId": "phuong_loan", "order": 1, "group": "Đời 6 · Đời Cụ", "isBlood": true}, {"id": "phuong_loan", "name": "Cụ Vũ Thị Phương Loan", "gen": 6, "gender": "F", "parentId": null, "spouseId": "thanh_dat", "order": 1, "group": "Đời 6 · Đời Cụ", "isBlood": false}, {"id": "hong_van", "name": "Nguyễn Thị Hồng Vân", "gen": 7, "gender": "F", "parentId": "thanh_dat", "spouseId": "ngoc_khuyen", "order": 1, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "ngoc_khuyen", "name": "Phạm Ngọc Khuyến", "gen": 7, "gender": "M", "parentId": null, "spouseId": "hong_van", "order": 1, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "van_duong", "name": "Nguyễn Văn Dương", "gen": 7, "gender": "M", "parentId": "thanh_dat", "spouseId": "trinh_hoa", "order": 2, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "trinh_hoa", "name": "Trịnh Thị Hoa", "gen": 7, "gender": "F", "parentId": null, "spouseId": "van_duong", "order": 2, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "vu_dai", "name": "Nguyễn Vũ Đại", "gen": 7, "gender": "M", "parentId": "thanh_dat", "spouseId": "vu_hoa", "order": 3, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "vu_hoa", "name": "Vũ Thị Hoa", "gen": 7, "gender": "F", "parentId": null, "spouseId": "vu_dai", "order": 3, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "thuy_lieu", "name": "Nguyễn Thị Thúy Liễu", "gen": 7, "gender": "F", "parentId": "thanh_dat", "spouseId": "van_thi", "order": 4, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "van_thi", "name": "Đỗ Văn Thi", "gen": 7, "gender": "M", "parentId": null, "spouseId": "thuy_lieu", "order": 4, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "minh_chau", "name": "Phạm Thị Minh Châu", "gen": 8, "gender": "F", "parentId": "hong_van", "spouseId": null, "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "lan_huong", "name": "Phạm Thị Lan Hương", "gen": 8, "gender": "F", "parentId": "hong_van", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_giang", "name": "Nguyễn Trường Giang", "gen": 8, "gender": "M", "parentId": "van_duong", "spouseId": "bich_nga", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "bich_nga", "name": "Phạm Thị Bích Nga", "gen": 8, "gender": "F", "parentId": null, "spouseId": "truong_giang", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": false}, {"id": "trung_kien", "name": "Nguyễn Trung Kiên", "gen": 8, "gender": "M", "parentId": "van_duong", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_khanh", "name": "Nguyễn Trường Khánh", "gen": 8, "gender": "M", "parentId": "vu_dai", "spouseId": null, "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "tuan_khanh", "name": "Nguyễn Tuấn Khanh", "gen": 8, "gender": "M", "parentId": "vu_dai", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_an", "name": "Đỗ Trường An", "gen": 8, "gender": "M", "parentId": "thuy_lieu", "spouseId": "trung_anh", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "trung_anh", "name": "Nguyễn Trung Anh", "gen": 8, "gender": "F", "parentId": null, "spouseId": "truong_an", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": false}, {"id": "linh_chi", "name": "Đỗ Thị Linh Chi", "gen": 8, "gender": "F", "parentId": "thuy_lieu", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "phuc_bao", "name": "Phạm Phúc Bảo", "gen": 9, "gender": "M", "parentId": "minh_chau", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "thuc_linh", "name": "Phạm Thục Linh", "gen": 9, "gender": "F", "parentId": "minh_chau", "spouseId": null, "order": 2, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "bao_ngoc", "name": "Nguyễn Như Bảo Ngọc", "gen": 9, "gender": "F", "parentId": "truong_giang", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "truong_phuc", "name": "Đỗ Trường Phúc", "gen": 9, "gender": "M", "parentId": "truong_an", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}];
+  const PEOPLE_LIST = [{"id": "to_huong_buu", "name": "Hai vị Tổ Hương Bưu", "gen": 1, "gender": "G", "parentId": null, "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "to_hoi_choi", "name": "Hai cụ Tổ Nguyễn Phúc Hội Chới", "gen": 2, "gender": "G", "parentId": "to_huong_buu", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "to_tu_chung", "name": "Hai cụ Tổ Nguyễn Phúc Từ Chung", "gen": 3, "gender": "G", "parentId": "to_hoi_choi", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "ba_cu_ki_tien", "name": "Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)", "gen": 4, "gender": "G", "parentId": "to_tu_chung", "spouseId": null, "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "thuong_kiet", "name": "Cụ ông Nguyễn Phúc Thường Kiệt", "gen": 5, "gender": "M", "parentId": "ba_cu_ki_tien", "spouseId": "thi_yen", "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": true}, {"id": "thi_yen", "name": "Cụ bà Nhất Nguyễn Thị Yên", "gen": 5, "gender": "F", "parentId": null, "spouseId": "thuong_kiet", "order": 1, "group": "Tiên tổ (Bậc 1–5)", "isBlood": false}, {"id": "thi_ni", "name": "Cụ bà Nhì Nguyễn Thị Ni", "gen": 5, "gender": "F", "parentId": null, "spouseId": "thuong_kiet", "order": 2, "group": "Tiên tổ (Bậc 1–5)", "isBlood": false}, {"id": "thanh_dat", "name": "Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)", "gen": 6, "gender": "M", "parentId": "thuong_kiet", "spouseId": "phuong_loan", "order": 1, "group": "Đời 6 · Đời Cụ", "isBlood": true}, {"id": "phuong_loan", "name": "Cụ Vũ Thị Phương Loan", "gen": 6, "gender": "F", "parentId": null, "spouseId": "thanh_dat", "order": 1, "group": "Đời 6 · Đời Cụ", "isBlood": false}, {"id": "hong_van", "name": "Nguyễn Thị Hồng Vân", "gen": 7, "gender": "F", "parentId": "thanh_dat", "spouseId": "ngoc_khuyen", "order": 1, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "ngoc_khuyen", "name": "Phạm Ngọc Khuyến", "gen": 7, "gender": "M", "parentId": null, "spouseId": "hong_van", "order": 1, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "van_duong", "name": "Nguyễn Văn Dương", "gen": 7, "gender": "M", "parentId": "thanh_dat", "spouseId": "trinh_hoa", "order": 2, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "trinh_hoa", "name": "Trịnh Thị Hoa", "gen": 7, "gender": "F", "parentId": null, "spouseId": "van_duong", "order": 2, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "vu_dai", "name": "(Trần) Nguyễn Vũ Đại", "gen": 7, "gender": "M", "parentId": "thanh_dat", "spouseId": "vu_hoa", "order": 3, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "vu_hoa", "name": "Vũ Thị Hoa", "gen": 7, "gender": "F", "parentId": null, "spouseId": "vu_dai", "order": 3, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "thuy_lieu", "name": "Nguyễn Thị Thúy Liễu", "gen": 7, "gender": "F", "parentId": "thanh_dat", "spouseId": "van_thi", "order": 4, "group": "Đời 7 · Đời Con", "isBlood": true}, {"id": "van_thi", "name": "Đỗ Văn Thi", "gen": 7, "gender": "M", "parentId": null, "spouseId": "thuy_lieu", "order": 4, "group": "Đời 7 · Đời Con", "isBlood": false}, {"id": "minh_chau", "name": "Phạm Thị Minh Châu", "gen": 8, "gender": "F", "parentId": "hong_van", "spouseId": null, "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "lan_huong", "name": "Phạm Thị Lan Hương", "gen": 8, "gender": "F", "parentId": "hong_van", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_giang", "name": "Nguyễn Trường Giang", "gen": 8, "gender": "M", "parentId": "van_duong", "spouseId": "bich_nga", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "bich_nga", "name": "Phạm Thị Bích Nga", "gen": 8, "gender": "F", "parentId": null, "spouseId": "truong_giang", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": false}, {"id": "trung_kien", "name": "Nguyễn Trung Kiên", "gen": 8, "gender": "M", "parentId": "van_duong", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_khanh", "name": "Nguyễn Trường Khánh", "gen": 8, "gender": "M", "parentId": "vu_dai", "spouseId": null, "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "tuan_khanh", "name": "Nguyễn Tuấn Khanh", "gen": 8, "gender": "M", "parentId": "vu_dai", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "truong_an", "name": "Đỗ Trường An", "gen": 8, "gender": "M", "parentId": "thuy_lieu", "spouseId": "trung_anh", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "trung_anh", "name": "Nguyễn Trung Anh", "gen": 8, "gender": "F", "parentId": null, "spouseId": "truong_an", "order": 1, "group": "Đời 8 · Đời Cháu", "isBlood": false}, {"id": "linh_chi", "name": "Đỗ Thị Linh Chi", "gen": 8, "gender": "F", "parentId": "thuy_lieu", "spouseId": null, "order": 2, "group": "Đời 8 · Đời Cháu", "isBlood": true}, {"id": "phuc_bao", "name": "Phạm Phúc Bảo", "gen": 9, "gender": "M", "parentId": "minh_chau", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "thuc_linh", "name": "Phạm Thục Linh", "gen": 9, "gender": "F", "parentId": "minh_chau", "spouseId": null, "order": 2, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "bao_ngoc", "name": "Nguyễn Như Bảo Ngọc", "gen": 9, "gender": "F", "parentId": "truong_giang", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}, {"id": "truong_phuc", "name": "Đỗ Trường Phúc", "gen": 9, "gender": "M", "parentId": "truong_an", "spouseId": null, "order": 1, "group": "Đời 9 · Đời Chắt", "isBlood": true}];
   const PEOPLE = Object.fromEntries(PEOPLE_LIST.map(p => [p.id, p]));
 
   function getBloodAnchor(p) {
@@ -3046,7 +2428,6 @@
     list: document.getElementById('panel-list'),
     kinship: document.getElementById('panel-kinship'),
     gio: document.getElementById('panel-gio'),
-    worship: document.getElementById('panel-worship'),
     downloads: document.getElementById('panel-downloads'),
   };
 
@@ -3058,10 +2439,8 @@
   }
 
   initGioCalendar(switchTab);
-
-  if (isMobile()) {
-    switchTab('list');
-  }
+  // Default to Phả đồ (chart) tab at Vừa khung (100% fit) on both desktop and mobile
+  switchTab('chart');
 
   desktopTabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   mobileTabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -3266,28 +2645,31 @@
   desktopSearch.addEventListener('input', e => { mobileSearch.value = e.target.value; applySearch(e.target.value); });
   mobileSearch.addEventListener('input', e => { desktopSearch.value = e.target.value; applySearch(e.target.value); });
 
-  // Chart zoom
+  // Chart zoom (default: Vừa khung 100%)
   const stage = document.getElementById('svgStage');
   const vp = document.getElementById('svgViewport');
   let zoomPct = 100;
   function setZoom(mode) {
-    if (mode === 'fit') {
+    if (mode === 'fit' || zoomPct <= 100 && !mode) {
       stage.style.minWidth = '0px';
       stage.style.width = '100%';
       zoomPct = 100;
+      vp.scrollLeft = 0;
     } else if (mode === 'full') {
-      stage.style.minWidth = '1600px';
-      stage.style.width = '1600px';
-      zoomPct = 160;
+      stage.style.minWidth = '1400px';
+      stage.style.width = '1400px';
+      zoomPct = Math.round((1400 / Math.max(vp.clientWidth, 320)) * 100);
+      setTimeout(() => { vp.scrollLeft = Math.max(0, (stage.clientWidth - vp.clientWidth) / 2); }, 30);
     } else {
-      const base = Math.max(vp.clientWidth, 720);
+      const base = Math.max(vp.clientWidth, 320);
       const target = Math.round(base * (zoomPct / 100));
       stage.style.minWidth = target + 'px';
       stage.style.width = target + 'px';
     }
   }
-  document.getElementById('zIn').addEventListener('click', () => { zoomPct = Math.min(260, zoomPct + 30); setZoom(); });
-  document.getElementById('zOut').addEventListener('click', () => { zoomPct = Math.max(85, zoomPct - 30); setZoom(); });
+  setZoom('fit');
+  document.getElementById('zIn').addEventListener('click', () => { zoomPct = Math.min(420, zoomPct + 45); setZoom(); });
+  document.getElementById('zOut').addEventListener('click', () => { zoomPct = Math.max(100, zoomPct - 45); setZoom(); });
   document.getElementById('zFit').addEventListener('click', () => setZoom('fit'));
   document.getElementById('z100').addEventListener('click', () => setZoom('full'));
 
@@ -3339,389 +2721,6 @@
       setTimeout(() => { copyTitle.textContent = 'Sao chép đường link trang web'; }, 2200);
     } catch (e) {}
   });
-  // ===== WORSHIP / PRAYER READER CONTROLLER =====
-  const worshipWrap = document.getElementById('worshipWrap');
-  const wFontLabel = document.getElementById('wFontLabel');
-  const wThemeToggle = document.getElementById('wThemeToggle');
-  const wSubtabs = document.querySelectorAll('.w-subtab');
-  const wSubpanels = {
-    reading: document.getElementById('wpanel-reading'),
-    prayers: document.getElementById('wpanel-prayers')
-  };
-  const wOccBtns = document.querySelectorAll('.w-occ-btn');
-  const wInputDate = document.getElementById('wInputDate');
-  const wInputHost = document.getElementById('wInputHost');
-  const wInputAddr = document.getElementById('wInputAddr');
-  const wInputDeceased = document.getElementById('wInputDeceased');
-  const wDeceasedField = document.getElementById('wDeceasedField');
-  const wOptFullFamily = document.getElementById('wOptFullFamily');
-  const wOptExtraSpirits = document.getElementById('wOptExtraSpirits');
-  const wPrayerTitle = document.getElementById('wPrayerTitle');
-  const wPrayerSub = document.getElementById('wPrayerSub');
-  const wPrayerBody = document.getElementById('wPrayerBody');
-
-  const W_SIZES = [16, 19, 22, 26];
-  let wSizeIdx = 1;
-  let wPaperMode = true;
-  let wActiveOcc = 'mung1_ram';
-
-  function escHtml(str) {
-    return (str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  function loadWorshipPrefs() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('np_worship_prefs_v1') || '{}');
-      if (typeof saved.sizeIdx === 'number' && W_SIZES[saved.sizeIdx]) wSizeIdx = saved.sizeIdx;
-      if (typeof saved.paperMode === 'boolean') wPaperMode = saved.paperMode;
-      if (saved.date) wInputDate.value = saved.date;
-      if (saved.host) wInputHost.value = saved.host;
-      if (saved.addr) wInputAddr.value = saved.addr;
-      if (saved.deceased) wInputDeceased.value = saved.deceased;
-      if (typeof saved.fullFamily === 'boolean') wOptFullFamily.checked = saved.fullFamily;
-      if (typeof saved.extraSpirits === 'boolean') wOptExtraSpirits.checked = saved.extraSpirits;
-    } catch (e) {}
-  }
-
-  function saveWorshipPrefs() {
-    try {
-      localStorage.setItem('np_worship_prefs_v1', JSON.stringify({
-        sizeIdx: wSizeIdx,
-        paperMode: wPaperMode,
-        date: wInputDate.value,
-        host: wInputHost.value,
-        addr: wInputAddr.value,
-        deceased: wInputDeceased.value,
-        fullFamily: wOptFullFamily.checked,
-        extraSpirits: wOptExtraSpirits.checked
-      }));
-    } catch (e) {}
-  }
-
-  function applyWorshipDisplay() {
-    const px = W_SIZES[wSizeIdx];
-    worshipWrap.style.setProperty('--w-font-size', px + 'px');
-    wFontLabel.textContent = px + 'px';
-    worshipWrap.classList.toggle('paper-mode', wPaperMode);
-    wThemeToggle.classList.toggle('active', wPaperMode);
-    wThemeToggle.textContent = wPaperMode ? '☀️ Giấy sáng' : '🏮 Nền đỏ';
-  }
-
-  document.getElementById('wFontDec').addEventListener('click', () => {
-    if (wSizeIdx > 0) { wSizeIdx--; applyWorshipDisplay(); saveWorshipPrefs(); }
-  });
-  document.getElementById('wFontInc').addEventListener('click', () => {
-    if (wSizeIdx < W_SIZES.length - 1) { wSizeIdx++; applyWorshipDisplay(); saveWorshipPrefs(); }
-  });
-  wThemeToggle.addEventListener('click', () => {
-    wPaperMode = !wPaperMode;
-    applyWorshipDisplay();
-    saveWorshipPrefs();
-  });
-
-  wSubtabs.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.wtab;
-      wSubtabs.forEach(b => b.classList.toggle('active', b === btn));
-      Object.entries(wSubpanels).forEach(([k, el]) => el && el.classList.toggle('active', k === target));
-    });
-  });
-
-  const BAT_HUONG_ITEMS = [
-    'Hai vị Tổ Hương Bưu',
-    'Hai cụ Tổ Nguyễn Phúc Hội Chới',
-    'Hai cụ Tổ Nguyễn Phúc Từ Chung',
-    'Ba cụ Kí Tiên (một cụ ông, hai cụ bà)',
-    'Cụ ông Nguyễn Phúc Thường Kiệt; Cụ bà Nhất Nguyễn Thị Yên; Cụ bà Nhì Nguyễn Thị Ni',
-    'Ông Nguyễn Phúc Thành Đạt',
-    'Hội đồng Bà Cô; Tổ Cô Trùng Đẳng Thần Cúc Hoa Nguyễn Thị Chúc',
-    'Hội đồng Ông Mãnh: Tổ Mãnh Chiến, Tổ Mãnh Đôi, Ông Mãnh Rốn, Cậu Mãnh Bình, Cậu Mãnh Tùng, các Cậu Đỏ, Cô Đỏ nội ngoại tộc',
-    'Tiền Chủ, Hậu Chủ tại đất'
-  ];
-
-  const FAMILY_GROUPS = [
-    ['Các con trai', 'Nguyễn Văn Dương, Nguyễn Vũ Đại'],
-    ['Các con dâu', 'Trịnh Thị Hoa, Vũ Thị Hoa'],
-    ['Các con gái', 'Nguyễn Thị Hồng Vân, Nguyễn Thị Thúy Liễu'],
-    ['Các con rể', 'Phạm Ngọc Khuyến, Đỗ Văn Thi'],
-    ['Các cháu nội', 'Nguyễn Trường Giang, Nguyễn Trung Kiên, Nguyễn Trường Khánh, Nguyễn Tuấn Khanh'],
-    ['Các cháu ngoại', 'Phạm Thị Minh Châu, Phạm Thị Lan Hương, Đỗ Trường An, Đỗ Thị Linh Chi'],
-    ['Cháu dâu nội', 'Phạm Thị Bích Nga'],
-    ['Cháu dâu ngoại', 'Nguyễn Trung Anh'],
-    ['Chắt nội', 'Nguyễn Như Bảo Ngọc'],
-    ['Chắt ngoại', 'Phạm Phúc Bảo, Phạm Thục Linh, Đỗ Trường Phúc']
-  ];
-
-  const EXTRA_SPIRITS_QUOTE = 'Nay gia đình chúng con thành tâm kính thỉnh mời chân linh ông Nguyễn Phúc Thanh Sơn, chân linh bà Trần Thị Năng, chân linh bà Nguyễn Thị Hiển – người con gái trong gia đình đã xuất giá – cùng chân linh ông Nguyễn Văn Hiếu là chồng bà Hiển. Các vị tuy không được thờ trong bát hương gia tiên, nhưng đều thuộc hàng con cháu, người thân trong dòng họ, nay đã khuất. Kính mong các chân linh hoan hỉ về dự lễ, chứng giám lòng thành và thụ hưởng lễ vật.';
-
-  function buildBatHuongBlock(title) {
-    return `<div class="w-block"><div class="w-block-title">${title || 'Kính mời Chư vị Gia tiên thờ tại Bát hương'}</div><ol class="w-mini-list">${BAT_HUONG_ITEMS.map(x => `<li>${x}</li>`).join('')}</ol></div>`;
-  }
-
-  function buildExtraSpiritsBlock() {
-    if (!wOptExtraSpirits.checked) return '';
-    return `<div class="w-block"><div class="w-block-title">Lời thỉnh mời riêng các chân linh hàng con cháu đã khuất</div><p style="margin:0;">${EXTRA_SPIRITS_QUOTE}</p></div>`;
-  }
-
-  function buildFamilyBlock(hostName) {
-    if (!wOptFullFamily.checked) {
-      return `Tín chủ con là <span class="w-highlight">${hostName}</span>, cùng toàn thể các con trai, con dâu, con gái, con rể, các cháu nội ngoại, cháu dâu và các chắt nội ngoại trong gia đình.`;
-    }
-    const items = FAMILY_GROUPS.map(([lbl, names]) => `<li><strong>${lbl}:</strong> ${names}</li>`).join('');
-    return `Tín chủ con là <span class="w-highlight">${hostName}</span>, cùng toàn thể con cháu trong gia đình:<div class="w-block"><div class="w-block-title">Danh sách con cháu đồng kính lễ (23 thành viên)</div><ul class="w-mini-list">${items}</ul></div>`;
-  }
-
-  const PRAYER_TEMPLATES = {
-    mung1_ram: {
-      title: 'VĂN KHẤN MÙNG 1 & NGÀY RẰM HÀNG THÁNG',
-      sub: 'Cúng Thổ Công – Thần Linh & Gia Tiên (Chi họ Nguyễn Phúc)',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.<br>
-        Con kính lạy Ngài Bản cảnh Thành Hoàng, Ngài Bản xứ Thổ Địa, Ngài Bản gia Táo Quân cùng chư vị Tôn thần cai quản trong khu vực này.<br>
-        Con kính lạy Tổ tiên, Cao Tằng Tổ Khảo, Cao Tằng Tổ Tỷ, chư vị Hương linh nội ngoại tộc họ Nguyễn Phúc.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là <span class="w-highlight">${dateText}</span> (ngày Sóc / ngày Vọng), tín chủ con thành tâm sửa biện hương hoa, lễ vật, trà quả, kim ngân, thắp nén tâm hương dâng lên trước án.</p>
-        <p>Chúng con kính mời chư vị Tôn thần cai quản bản xứ giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật.</p>
-        ${buildBatHuongBlock('Kính mời Chư vị Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Cúi xin các Ngài, cùng Tiên tổ nội ngoại thương xót con cháu, phù hộ độ trì cho toàn gia chúng con sức khỏe dồi dào, vạn sự bình an, gia đạo hưng long, con cháu học hành tấn tới, công việc hanh thông, tâm cầu sở nguyện đều được như ý.</p>
-        <p>Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    gio: {
-      title: 'VĂN KHẤN CÚNG GIỖ (CÁT KỴ / GIỖ THƯỜNG)',
-      sub: 'Tưởng nhớ ngày húy nhật của người thân đã khuất',
-      render: ({ dateText, host, addr, deceased }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.<br>
-        Con kính lạy Ngài Bản cảnh Thành Hoàng, Ngài Bản xứ Thổ Địa, Ngài Bản gia Táo Quân cùng chư vị Tôn thần.<br>
-        Con kính lạy Đức Hoàng Tổ, Cao Tằng Tổ Khảo, Cao Tằng Tổ Tỷ, Bá Thúc Huynh Đệ, Cô Di Tỷ Muội nội ngoại tộc họ Nguyễn Phúc.</p>
-        <p>Hôm nay là <span class="w-highlight">${dateText}</span>, chính ngày húy nhật (ngày giỗ) của: <span class="w-highlight">${deceased}</span>.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Nhân ngày chính kỵ, chúng con thành tâm sắm sửa lễ vật, cơm canh thanh tịnh, hương hoa trà quả, thắp nén tâm hương kính dâng trước linh tọa.</p>
-        <p>Trước kính thỉnh chân linh <span class="w-highlight">${deceased}</span> giáng lâm linh sàng, chứng giám lòng thành hiếu kính của con cháu, thụ hưởng lễ vật.</p>
-        ${buildBatHuongBlock('Đồng kính mời Chư vị Tiên tổ & Gia tiên tại bát hương về dự lễ')}
-        ${buildExtraSpiritsBlock()}
-        <p>Cúi xin hương linh <span class="w-highlight">${deceased}</span> cùng chư vị Tiên tổ nội ngoại chứng giám lòng thành, phù hộ độ trì cho gia chủ và toàn thể con cháu, chắt nội ngoại luôn được mạnh khỏe, bình an, hòa thuận, làm ăn phát đạt, gia đình hạnh phúc.</p>
-        <p>Chúng con lễ bạc tâm thành, cúi đầu kính lễ.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    ong_tao: {
-      title: 'VĂN KHẤN CÚNG ÔNG CÔNG – ÔNG TÁO (23 THÁNG CHẠP)',
-      sub: 'Lễ tiễn Táo Quân chầu Trời & kính cáo Gia tiên',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần và Gia tiên nội ngoại tộc họ Nguyễn Phúc.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là <span class="w-highlight">${dateText}</span> (tiết 23 tháng Chạp), tín chủ con thành tâm sửa biện hương hoa phẩm vật, xiêm hài áo mũ, cá chép, lễ bạc kính dâng lên trước án.</p>
-        <p>Tưởng nhớ công ơn Tôn thần quanh năm cai quản trong nhà, giữ lửa ấm êm, nay đến ngày Ngài lên chầu Thượng Đế, kính xin Ngài tấu trình những điều tốt đẹp, xá bỏ những điều lầm lỗi của gia đình trong năm qua; cầu xin phù hộ độ trì cho toàn gia chúng con bước sang năm mới được an khang thịnh vượng, sức khỏe dồi dào, vạn sự cát tường.</p>
-        ${buildBatHuongBlock('Đồng kính cáo Chư vị Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Chúng con lễ bạc tâm thành, cúi xin chứng giám và phù hộ độ trì.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    tat_nien: {
-      title: 'VĂN KHẤN CÚNG TẤT NIÊN (CHIỀU 30 / 29 TẾT)',
-      sub: 'Lễ tạ năm cũ & kính rước Gia tiên về ăn Tết cùng con cháu',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ, chư vị Tôn thần.<br>
-        Con kính lạy Ngài Kim Niên Đương Cai Thái Tuế Chí Đức Tôn thần.<br>
-        Con kính lạy Ngài Bản cảnh Thành Hoàng, Ngài Bản xứ Thổ Địa, Ngài Bản gia Táo Quân, Ngũ Phương Ngũ Thổ Long Mạch Tôn thần.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là <span class="w-highlight">${dateText}</span> (chiều Tất Niên), năm cũ sắp qua, năm mới đang đến. Tín chủ con thành tâm sắm sửa hương hoa, mâm cơm Tất Niên, trà rượu lễ vật, thắp nén tâm hương dâng lên trước án.</p>
-        <p>Trước kính tạ ơn chư vị Tôn thần đã che chở cho gia đình suốt một năm qua được bình an vô sự. Sau kính rước chư vị Tiên tổ, Gia tiên nội ngoại tộc họ Nguyễn Phúc về sum họp, đón xuân mới cùng con cháu:</p>
-        ${buildBatHuongBlock('Kính rước Chư vị Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Cúi xin các Ngài cùng Tiên tổ chứng giám lòng thành, thụ hưởng lễ vật, phù hộ độ trì cho gia đình chúng con từ già đến trẻ được mạnh khỏe, bình an, hòa thuận, năm mới an khang thịnh vượng, vạn sự hanh thông.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    giao_thua: {
-      title: 'VĂN KHẤN CÚNG GIAO THỪA TRONG NHÀ',
-      sub: 'Lễ Trừ Tịch – Nghênh tân tiễn cựu tại bàn thờ gia đình',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Đức Đương Lai Hạ Sinh Di Lặc Tôn Phật.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.<br>
-        Con kính lạy Ngài Bản gia Thổ Công, Đông Trù Tư Mệnh Táo Phủ Thần Quân, Ngũ Phương Long Mạch, Tiền Hậu Địa Chủ Tài Thần.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Giờ phút thiêng liêng Giao Thừa (<span class="w-highlight">${dateText}</span>), năm cũ đã qua, năm mới đã tới, tam dương khai thái, vạn tượng canh tân. Chúng con thành tâm sửa biện hương hoa trà quả, lễ vật dâng lên trước án.</p>
-        <p>Kính mời chư vị Tôn thần cùng Gia tiên nội ngoại giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật:</p>
-        ${buildBatHuongBlock('Kính mời Chư vị Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Nguyện cầu năm mới gia đạo bình an, sức khỏe dồi dào, tai qua nạn khỏi, bốn mùa không hạn ách, tám tiết hưởng điềm lành, con cháu hiếu thảo, sự nghiệp hanh thông, vạn sự tốt lành.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    mung1_tet: {
-      title: 'VĂN KHẤN MÙNG 1 TẾT NGUYÊN ĐÁN (TÂN NIÊN)',
-      sub: 'Lễ Nguyên Đán dâng hương Thần linh & Gia tiên đầu năm mới',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Đức Đương Lai Hạ Sinh Di Lặc Tôn Phật.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.<br>
-        Con kính lạy Ngài Bản cảnh Thành Hoàng, Ngài Bản xứ Thổ Địa, Ngài Bản gia Táo Quân cùng chư vị Tôn thần cai quản trong xứ này.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là ngày Mùng 1 Tết Nguyên Đán (<span class="w-highlight">${dateText}</span>), ngày đầu xuân năm mới. Tín chủ con thành tâm sửa biện hương hoa, lễ vật, mâm cỗ đầu năm, thắp nén tâm hương dâng lên trước án.</p>
-        <p>Kính mời chư vị Tôn thần cùng Tiên tổ, Gia tiên nội ngoại họ Nguyễn Phúc về chứng giám lòng thành, vui hưởng xuân mới cùng con cháu:</p>
-        ${buildBatHuongBlock('Kính mời Chư vị Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Đầu xuân năm mới, cúi xin chư vị Tôn thần và Tiên tổ ban phúc lành, phù hộ độ trì cho toàn gia chúng con một năm mới an khang thịnh vượng, sức khỏe dồi dào, con cháu ngoan ngoãn học giỏi, làm ăn phát đạt, vạn sự như ý.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    hoa_vang: {
-      title: 'VĂN KHẤN LỄ HÓA VÀNG (TẠ TẾT – TIỄN GIA TIÊN)',
-      sub: 'Lễ tạ Thần linh & kính tiễn Tổ tiên sau những ngày Tết',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.<br>
-        Con kính lạy Ngài Bản cảnh Thành Hoàng, Ngài Bản xứ Thổ Địa, Ngài Bản gia Táo Quân cùng chư vị Tôn thần.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là <span class="w-highlight">${dateText}</span>, nay tiết xuân đã trọn lễ Tết, tín chủ con thành tâm sắm sửa hương hoa, lễ vật, kim ngân vàng mã, dâng lễ tạ chư vị Tôn thần và làm lễ Hóa Vàng kính tiễn Tiên tổ, Gia tiên:</p>
-        ${buildBatHuongBlock('Kính tiễn Chư vị Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Kính xin các Ngài cùng chư vị Tiên tổ hoan hỉ thụ hưởng lễ vật, nhận lấy lễ bạc kim ngân, rồi phù hộ độ trì cho toàn thể gia đình chúng con bước vào một năm mới luôn bình an, mạnh khỏe, công việc thuận lợi, gia đạo êm ấm.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    ram_thang_gieng: {
-      title: 'VĂN KHẤN RẰM THÁNG GIÊNG (TẾT NGUYÊN TIÊU)',
-      sub: 'Lễ Thượng Nguyên cầu bình an cả năm',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.<br>
-        Con kính lạy Ngài Bản cảnh Thành Hoàng, Ngài Bản xứ Thổ Địa, Ngài Bản gia Táo Quân cùng chư vị Tôn thần.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là ngày Rằm tháng Giêng – Tết Nguyên Tiêu (<span class="w-highlight">${dateText}</span>). Tín chủ con thành tâm sửa biện hương hoa, đăng trà quả thực, lễ vật kính dâng lên trước án.</p>
-        <p>Chúng con kính mời chư vị Tôn thần cùng Gia tiên nội ngoại tộc họ Nguyễn Phúc giáng lâm chứng giám lòng thành, thụ hưởng lễ vật:</p>
-        ${buildBatHuongBlock('Kính mời Chư vị Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Cúi xin chư vị Tôn thần và Tiên tổ phù hộ độ trì cho gia đình chúng con trọn năm bình an vô sự, sức khỏe dồi dào, tài lộc hanh thông, con cháu hòa thuận, mọi việc tốt lành.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    thanh_minh: {
-      title: 'VĂN KHẤN TẾT THANH MINH (TẠI GIA / TẢO MỘ)',
-      sub: 'Lễ tảo mộ, tri ân nguồn cội & tưởng nhớ Tổ tiên',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần, Sơn Thần – Thổ Địa cai quản khu vực phần mộ và bản gia.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là <span class="w-highlight">${dateText}</span>, nhân tiết Thanh Minh, con cháu hướng lòng về nguồn cội, thành tâm sửa biện hương hoa, lễ vật, trà rượu kính dâng lên trước án (và phần mộ Tiên tổ).</p>
-        ${buildBatHuongBlock('Kính mời Chư vị Tiên tổ & Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Cúi xin chư vị Tôn thần cùng Tiên tổ chứng giám lòng hiếu kính, bảo vệ phần mộ được yên ổn, phù hộ độ trì cho con cháu nội ngoại luôn được bình an, mạnh khỏe, hưng thịnh và mãi nhớ công đức Tổ tiên.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    ram_thang_7: {
-      title: 'VĂN KHẤN RẰM THÁNG 7 (LỄ VU LAN – XÁ TỘI VONG NHÂN)',
-      sub: 'Lễ báo hiếu Tổ tiên & cầu siêu chư vị Hương linh',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Đức Địa Tạng Vương Bồ Tát, Đức Mục Kiền Liên Tôn Giả.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần, Ngài Bản cảnh Thành Hoàng, Ngài Bản xứ Thổ Địa, Ngài Bản gia Táo Quân.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là ngày Rằm tháng Bảy – Lễ Vu Lan báo hiếu (<span class="w-highlight">${dateText}</span>). Tín chủ con nhớ công ơn sinh thành dưỡng dục của Tổ tiên, cha mẹ, thành tâm sắm sửa hương hoa, lễ vật, cơm canh thanh tịnh kính dâng trước án.</p>
-        ${buildBatHuongBlock('Kính mời Chư vị Tiên tổ & Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Cúi xin mười phương Chư Phật gia hộ cho các chân linh Tiên tổ và người thân đã khuất được siêu sinh tịnh độ, an nhàn tự tại. Kính mong Tiên tổ chứng giám lòng thành hiếu thảo, phù hộ độ trì cho toàn thể gia đình chúng con bình an, mạnh khỏe, gia đạo hưng thịnh, con cháu hiếu nghĩa vẹn toàn.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    },
-    doan_ngo: {
-      title: 'VĂN KHẤN TẾT ĐOAN NGỌ (5/5) & TẾT TRUNG THU (15/8)',
-      sub: 'Lễ tiết truyền thống dâng hương hoa quả kính lễ Thần linh & Gia tiên',
-      render: ({ dateText, host, addr }) => `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>
-        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
-        Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.<br>
-        Con kính lạy Ngài Bản cảnh Thành Hoàng, Ngài Bản xứ Thổ Địa, Ngài Bản gia Táo Quân cùng chư vị Tôn thần.</p>
-        <p>${buildFamilyBlock(host)}</p>
-        <p>Ngụ tại: <span class="w-highlight">${addr}</span>.</p>
-        <p>Hôm nay là <span class="w-highlight">${dateText}</span> (nhân tiết lễ truyền thống trong năm), tín chủ con thành tâm sửa biện hương hoa, trà quả, phẩm vật theo mùa, thắp nén tâm hương dâng lên trước án.</p>
-        <p>Kính mời chư vị Tôn thần cùng Tiên tổ, Gia tiên nội ngoại tộc họ Nguyễn Phúc giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật:</p>
-        ${buildBatHuongBlock('Kính mời Chư vị Gia tiên thờ phụng tại bát hương')}
-        ${buildExtraSpiritsBlock()}
-        <p>Cúi xin chư vị Tôn thần và Tiên tổ phù hộ độ trì cho toàn gia chúng con mạnh khỏe, bình an, mùa màng tươi tốt, công việc thuận lợi, con cháu chăm ngoan học giỏi, gia đình luôn sum vầy ấm êm.</p>
-        <p class="w-chant">Cẩn cáo! — Nam mô A Di Đà Phật! (3 lần – 3 lạy)</p>`
-    }
-  };
-
-  function renderPrayer() {
-    const tpl = PRAYER_TEMPLATES[wActiveOcc] || PRAYER_TEMPLATES.mung1_ram;
-    const dateText = escHtml(wInputDate.value.trim()) || 'ngày ... tháng ... năm ... (Âm lịch)';
-    const host = escHtml(wInputHost.value.trim()) || 'Vũ Thị Phương Loan';
-    const addr = escHtml(wInputAddr.value.trim()) || '................................................';
-    const deceased = escHtml(wInputDeceased.value.trim()) || 'Ông Nguyễn Phúc Thành Đạt';
-
-    wDeceasedField.style.display = (wActiveOcc === 'gio') ? 'block' : 'none';
-    wPrayerTitle.textContent = tpl.title;
-    wPrayerSub.textContent = tpl.sub;
-    wPrayerBody.innerHTML = tpl.render({ dateText, host, addr, deceased });
-  }
-
-  wOccBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      wActiveOcc = btn.dataset.occ;
-      wOccBtns.forEach(b => b.classList.toggle('active', b === btn));
-      renderPrayer();
-    });
-  });
-
-  [wInputDate, wInputHost, wInputAddr, wInputDeceased].forEach(el => {
-    el.addEventListener('input', () => { saveWorshipPrefs(); renderPrayer(); });
-  });
-  [wOptFullFamily, wOptExtraSpirits].forEach(el => {
-    el.addEventListener('change', () => { saveWorshipPrefs(); renderPrayer(); });
-  });
-
-  function copySheetText(sheetEl, btnEl, defaultText) {
-    const text = sheetEl.innerText.replace(/\n{3,}/g, '\n\n').trim();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        btnEl.textContent = '✓ Đã sao chép!';
-        setTimeout(() => { btnEl.textContent = defaultText; }, 2000);
-      }).catch(() => {});
-    }
-  }
-  document.getElementById('wCopyReadingBtn').addEventListener('click', function () {
-    copySheetText(document.getElementById('wReadingSheet'), this, '📋 Sao chép danh sách');
-  });
-  document.getElementById('wCopyPrayerBtn').addEventListener('click', function () {
-    copySheetText(document.getElementById('wPrayerSheet'), this, '📋 Sao chép bài khấn');
-  });
-
-  function printWorship() {
-    document.body.classList.add('printing-worship');
-    const cleanup = () => document.body.classList.remove('printing-worship');
-    window.addEventListener('afterprint', cleanup, { once: true });
-    window.print();
-    setTimeout(cleanup, 1200);
-  }
-  document.getElementById('wPrintReadingBtn').addEventListener('click', printWorship);
-  document.getElementById('wPrintPrayerBtn').addEventListener('click', printWorship);
-
-  loadWorshipPrefs();
-  applyWorshipDisplay();
-  renderPrayer();
 })();
 </script>
 </body>
