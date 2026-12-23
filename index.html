@@ -882,55 +882,172 @@
     border-color: var(--gold);
     font-weight: 700;
   }
-  .w-config-card {
-    background: rgba(44, 7, 7, 0.85);
-    border: 1px solid var(--border-gold);
-    border-radius: 12px;
-    padding: 12px 14px;
+  /* ===== PRAYER INFO FORM CARD (NHẬP THÔNG TIN VÀO BÀI KHẤN) ===== */
+  .w-form-card {
+    background: rgba(56, 9, 9, 0.92);
+    border: 1.5px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 20px 22px;
     margin-bottom: 14px;
+    transition: background 0.18s ease, color 0.18s ease;
   }
-  .w-config-summary {
+  .worship-wrap.paper-mode .w-form-card {
+    background: #fffdf4;
+    border-color: #c59b38;
+    color: #1f140c;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+  .w-form-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    cursor: pointer;
-    font-size: 13px;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .w-form-title {
+    margin: 0;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 19px;
     font-weight: 700;
     color: var(--gold);
-    list-style: none;
   }
-  .w-config-summary::-webkit-details-marker { display: none; }
-  .w-config-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px;
-    margin-top: 12px;
+  .worship-wrap.paper-mode .w-form-title { color: #750c0c; }
+  .w-form-collapse-btn {
+    background: rgba(124, 15, 15, 0.78);
+    color: var(--gold);
+    border: 1px solid var(--border-gold);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
   }
-  .w-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .worship-wrap.paper-mode .w-form-collapse-btn {
+    background: #f5ebd1;
+    color: #6b0f0f;
+    border-color: #d4b062;
+  }
+  .w-form-body.collapsed { display: none; }
+  .w-form-intro {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .worship-wrap.paper-mode .w-form-intro { color: #4e3b2c; }
+  .w-form-note {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-soft);
+  }
+  .worship-wrap.paper-mode .w-form-note { color: #750c0c; }
+  .w-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .w-field label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 5px;
+  }
+  .worship-wrap.paper-mode .w-field label { color: #1f140c; }
+  .w-field-hint {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold-soft);
+  }
+  .worship-wrap.paper-mode .w-field-hint { color: #8b1212; }
   .w-input {
     width: 100%;
     background: rgba(24, 3, 3, 0.9);
     color: var(--cream);
-    border: 1px solid var(--border-gold);
+    border: 1.2px solid var(--border-gold);
     border-radius: 8px;
-    padding: 8px 10px;
+    padding: 10px 12px;
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 14.5px;
     outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  .w-input:focus { border-color: var(--gold); }
-  .w-toggles {
+  .worship-wrap.paper-mode .w-input {
+    background: #ffffff;
+    color: #1f140c;
+    border-color: #d6cbb5;
+  }
+  .worship-wrap.paper-mode .w-input::placeholder { color: #8f8474; }
+  .w-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(245, 200, 87, 0.22);
+  }
+  .worship-wrap.paper-mode .w-input:focus {
+    border-color: #8b1212;
+    box-shadow: 0 0 0 2px rgba(139, 18, 18, 0.14);
+  }
+  .w-gio-extra {
+    display: none;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(245, 200, 87, 0.35);
+    flex-direction: column;
+    gap: 12px;
+  }
+  .worship-wrap.paper-mode .w-gio-extra { border-top-color: rgba(139, 18, 18, 0.25); }
+  .w-gio-extra.visible { display: flex; }
+  .w-gio-extra-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--gold);
+  }
+  .worship-wrap.paper-mode .w-gio-extra-title { color: #750c0c; }
+  .w-form-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 11px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(245, 200, 87, 0.2);
-    font-size: 13px;
-    color: var(--cream);
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
   }
-  .w-toggles label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
-  .w-toggles input[type="checkbox"] { width: 16px; height: 16px; accent-color: #f5c857; }
+  .w-submit-btn, .w-clear-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.14s ease, transform 0.1s ease;
+  }
+  .w-submit-btn {
+    background: #6b1414;
+    color: #fff8e6;
+    border: 1px solid #8a1d1d;
+  }
+  .w-submit-btn:hover { filter: brightness(1.12); }
+  .w-clear-btn {
+    background: #531212;
+    color: #fff2d6;
+    border: 1px solid #751a1a;
+  }
+  .w-clear-btn:hover { filter: brightness(1.15); }
+  .w-form-status {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .worship-wrap.paper-mode .w-form-status { color: #1c6b34; }
   .w-prayer-body { font-family: 'Noto Serif', Georgia, serif; }
   .w-prayer-body p { margin: 0 0 0.85em; }
   .w-prayer-body .w-chant { text-align: center; font-weight: 700; color: var(--gold); margin: 0.4em 0 0.9em; }
@@ -1429,6 +1546,8 @@
     .w-occ-strip::-webkit-scrollbar { display: none; }
     .w-occ-btn { flex: 0 0 auto; white-space: nowrap; }
     .w-sheet { padding: 16px 15px; border-radius: 12px; }
+    .w-form-card { padding: 15px 14px; border-radius: 12px; }
+    .w-form-title { font-size: 16.5px; }
   }
 
   @media print {
@@ -1447,7 +1566,7 @@
     body.printing-worship #panel-worship { display: block !important; }
     body.printing-worship .worship-controls,
     body.printing-worship .w-occ-strip,
-    body.printing-worship .w-config-card,
+    body.printing-worship .w-form-card,
     body.printing-worship .w-prayer-footer-actions { display: none !important; }
     body.printing-worship .w-sheet {
       background: #ffffff !important;
@@ -1982,7 +2101,7 @@
         <button class="w-occ-btn" data-occ="gio">Cúng Giỗ (Cát Kỵ)</button>
         <button class="w-occ-btn" data-occ="ong_tao">23 Tháng Chạp (Ông Táo)</button>
         <button class="w-occ-btn" data-occ="tat_nien">Cúng Tất Niên</button>
-        <button class="w-occ-btn" data-occ="giao_thua">Giao Thừa (Trong nhà)</button>
+        <button class="w-occ-btn" data-occ="giao_thua">Cúng Giao Thừa</button>
         <button class="w-occ-btn" data-occ="mung1_tet">Mùng 1 Tết (Tân Niên)</button>
         <button class="w-occ-btn" data-occ="hoa_vang">Lễ Hóa Vàng (Tạ Tết)</button>
         <button class="w-occ-btn" data-occ="ram_thang_gieng">Rằm Tháng Giêng</button>
@@ -1990,6 +2109,62 @@
         <button class="w-occ-btn" data-occ="ram_thang_7">Rằm Tháng 7 (Vu Lan)</button>
         <button class="w-occ-btn" data-occ="doan_ngo">Đoan Ngọ (5/5) &amp; Trung Thu</button>
       </div>
+
+      <form class="w-form-card" id="wInfoForm" autocomplete="off">
+        <div class="w-form-head">
+          <h3 class="w-form-title">Nhập thông tin vào bài Khấn</h3>
+          <button type="button" class="w-form-collapse-btn" id="wFormToggleBtn">Thu gọn ▴</button>
+        </div>
+        <div class="w-form-body" id="wFormBody">
+          <p class="w-form-intro">Nam Mô A Di Đà Phật, Quí vị vui lòng nhập thông tin, Trang sẽ tự động nhập vào bài khấn. Những lần sau không cần nhập lại trừ khi xoá bộ nhớ đệm trên máy của Quí vị.</p>
+          <p class="w-form-note">Lưu ý: Thông tin này chỉ được lưu trên máy Quí vị, trang web không lưu trữ thông tin này.</p>
+          <div class="w-form-fields">
+            <div class="w-field">
+              <label for="wfHoTen">Họ tên</label>
+              <input type="text" id="wfHoTen" class="w-input" placeholder="Ví dụ: Nguyễn Văn An">
+            </div>
+            <div class="w-field">
+              <label for="wfNgaySinh">
+                <span>Ngày tháng năm sinh</span>
+                <span class="w-field-hint" id="wfBirthHint"></span>
+              </label>
+              <input type="date" id="wfNgaySinh" class="w-input">
+            </div>
+            <div class="w-field">
+              <label for="wfDiaChi">Địa chỉ</label>
+              <input type="text" id="wfDiaChi" class="w-input" placeholder="Ví dụ: Số 12, ấp 3, xã Tân Phú, huyện Củ Chi, TP. Hồ Chí Minh">
+            </div>
+            <div class="w-field">
+              <label for="wfNguyenQuan">Nguyên quán</label>
+              <input type="text" id="wfNguyenQuan" class="w-input" placeholder="Ví dụ: Xã Tân Phú, huyện Củ Chi, TP. Hồ Chí Minh">
+            </div>
+            <div class="w-field">
+              <label for="wfHoGiaTien">Họ của gia tiên</label>
+              <input type="text" id="wfHoGiaTien" class="w-input" placeholder="Ví dụ: Nguyễn Phúc">
+            </div>
+            <div class="w-gio-extra" id="wfGioExtra">
+              <div class="w-gio-extra-title">Thông tin riêng cho bài Cúng Giỗ</div>
+              <div class="w-field">
+                <label for="wfGioTen">Chính ngày giỗ của (Họ tên người đã khuất)</label>
+                <input type="text" id="wfGioTen" class="w-input" placeholder="Ví dụ: Ông Nguyễn Phúc Thành Đạt">
+              </div>
+              <div class="w-field">
+                <label for="wfGioNgayMat">Mất ngày tháng năm (Âm lịch)</label>
+                <input type="text" id="wfGioNgayMat" class="w-input" placeholder="Ví dụ: Ngày 27 tháng 4 năm ...">
+              </div>
+              <div class="w-field">
+                <label for="wfGioMoPhan">Mộ phần táng tại</label>
+                <input type="text" id="wfGioMoPhan" class="w-input" placeholder="Ví dụ: Nghĩa trang ...">
+              </div>
+            </div>
+          </div>
+          <div class="w-form-actions">
+            <button type="submit" class="w-submit-btn">Nhập</button>
+            <button type="button" class="w-clear-btn" id="wClearInfoBtn">Xoá thông tin</button>
+            <span class="w-form-status" id="wFormStatus"></span>
+          </div>
+        </div>
+      </form>
 
       <article class="w-sheet" id="wPrayerSheet">
         <header class="w-sheet-head">
@@ -3013,17 +3188,88 @@
   const wPrayerTitle = document.getElementById('wPrayerTitle');
   const wPrayerSub = document.getElementById('wPrayerSub');
   const wPrayerBody = document.getElementById('wPrayerBody');
+  const wInfoForm = document.getElementById('wInfoForm');
+  const wFormBody = document.getElementById('wFormBody');
+  const wFormToggleBtn = document.getElementById('wFormToggleBtn');
+  const wFormStatus = document.getElementById('wFormStatus');
+  const wfHoTen = document.getElementById('wfHoTen');
+  const wfNgaySinh = document.getElementById('wfNgaySinh');
+  const wfBirthHint = document.getElementById('wfBirthHint');
+  const wfDiaChi = document.getElementById('wfDiaChi');
+  const wfNguyenQuan = document.getElementById('wfNguyenQuan');
+  const wfHoGiaTien = document.getElementById('wfHoGiaTien');
+  const wfGioExtra = document.getElementById('wfGioExtra');
+  const wfGioTen = document.getElementById('wfGioTen');
+  const wfGioNgayMat = document.getElementById('wfGioNgayMat');
+  const wfGioMoPhan = document.getElementById('wfGioMoPhan');
 
   const W_SIZES = [16, 19, 22, 26];
   let wSizeIdx = 1;
   let wPaperMode = true;
   let wActiveOcc = 'mung1_ram';
 
+  function escHtml(str) {
+    return (str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function getTodayLunarInfo() {
+    const now = new Date();
+    const [ld, lm, ly, leap] = convertSolar2Lunar(now.getDate(), now.getMonth() + 1, now.getFullYear(), 7);
+    const curCanChi = getCanChiYear(ly);
+    const nextCanChi = getCanChiYear(ly + 1);
+    const thangStr = leap ? `${lm} nhuận` : `${lm}`;
+    return {
+      ld, lm, ly, thangStr,
+      curCanChi, nextCanChi,
+      namFull: `${curCanChi} ${ly}`,
+      todayStr: `ngày ${ld} tháng ${thangStr} năm ${curCanChi} ${ly}`
+    };
+  }
+
+  function getBirthInfo(lunarYear) {
+    const raw = (wfNgaySinh.value || '').trim();
+    if (!raw) {
+      wfBirthHint.textContent = '';
+      return { yearStr: '', ageStr: '' };
+    }
+    const parts = raw.split('-');
+    const by = parseInt(parts[0], 10);
+    if (!by || by < 1900 || by > lunarYear + 1) {
+      wfBirthHint.textContent = '';
+      return { yearStr: '', ageStr: '' };
+    }
+    const birthCanChi = getCanChiYear(by);
+    const age = Math.max(1, lunarYear - by + 1); // tuổi âm (tuổi mụ) chuẩn văn khấn
+    wfBirthHint.textContent = `→ ${birthCanChi} (${by}) · ${age} tuổi âm`;
+    return { yearStr: `${birthCanChi} (${by})`, ageStr: `${age}` };
+  }
+
+  function hl(val, fallback) {
+    const clean = (val || '').trim();
+    if (!clean) return fallback;
+    return `<span class="w-highlight">${escHtml(clean)}</span>`;
+  }
+
+  function hlSurname(val, fallback) {
+    let clean = (val || '').trim().replace(/^họ\s+/i, '');
+    if (!clean) return fallback;
+    return `<span class="w-highlight">${escHtml(clean)}</span>`;
+  }
+
   function loadWorshipPrefs() {
     try {
       const saved = JSON.parse(localStorage.getItem('np_worship_prefs_v1') || '{}');
       if (typeof saved.sizeIdx === 'number' && W_SIZES[saved.sizeIdx]) wSizeIdx = saved.sizeIdx;
       if (typeof saved.paperMode === 'boolean') wPaperMode = saved.paperMode;
+      const info = JSON.parse(localStorage.getItem('np_prayer_user_info_v1') || '{}');
+      if (info.hoTen) wfHoTen.value = info.hoTen;
+      if (info.ngaySinh) wfNgaySinh.value = info.ngaySinh;
+      if (info.diaChi) wfDiaChi.value = info.diaChi;
+      if (info.nguyenQuan) wfNguyenQuan.value = info.nguyenQuan;
+      if (info.hoGiaTien) wfHoGiaTien.value = info.hoGiaTien;
+      if (info.gioTen) wfGioTen.value = info.gioTen;
+      if (info.gioNgayMat) wfGioNgayMat.value = info.gioNgayMat;
+      if (info.gioMoPhan) wfGioMoPhan.value = info.gioMoPhan;
     } catch (e) {}
   }
 
@@ -3032,6 +3278,21 @@
       localStorage.setItem('np_worship_prefs_v1', JSON.stringify({
         sizeIdx: wSizeIdx,
         paperMode: wPaperMode
+      }));
+    } catch (e) {}
+  }
+
+  function saveUserInfo() {
+    try {
+      localStorage.setItem('np_prayer_user_info_v1', JSON.stringify({
+        hoTen: wfHoTen.value.trim(),
+        ngaySinh: wfNgaySinh.value.trim(),
+        diaChi: wfDiaChi.value.trim(),
+        nguyenQuan: wfNguyenQuan.value.trim(),
+        hoGiaTien: wfHoGiaTien.value.trim(),
+        gioTen: wfGioTen.value.trim(),
+        gioNgayMat: wfGioNgayMat.value.trim(),
+        gioMoPhan: wfGioMoPhan.value.trim()
       }));
     } catch (e) {}
   }
@@ -3057,21 +3318,26 @@
     saveWorshipPrefs();
   });
 
+  wFormToggleBtn.addEventListener('click', () => {
+    const collapsed = wFormBody.classList.toggle('collapsed');
+    wFormToggleBtn.textContent = collapsed ? 'Mở rộng ▾' : 'Thu gọn ▴';
+  });
+
   const PRAYER_TEMPLATES = {
     mung1_ram: {
       title: 'VĂN KHẤN MÙNG 1 & NGÀY RẰM HÀNG THÁNG',
       sub: 'Cúng Thổ Công – Thần Linh & Gia Tiên',
-      body: `
+      render: (d) => `
         <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
         <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
         <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần.</p>
         <p>Con kính lạy ngài Bản cảnh Thành Hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo Quân cùng chư vị Tôn Thần.</p>
         <p>Con kính lạy Tổ tiên, Hiển khảo, Hiển Tỷ, chư vị Hương linh (nếu bố, mẹ còn sống thì thay bằng Tổ Khảo, Tổ Tỷ).</p>
-        <p>Hương chủ (chúng) con tên là:… Sống tại:… xã,… huyện,… tỉnh.</p>
-        <p>Hôm nay là ngày … tháng … năm Bính Ngọ 2026, tín chủ con nhờ ơn đức trời đất, chư vị Tôn thần, cù lao Tiên Tổ, thành tâm sắm lễ, hương, hoa, trà quả, thắp nén tâm hương dâng lên trước án.</p>
+        <p>Hương chủ (chúng) con tên là: ${hl(d.hoTen, '…')} — Sống tại: ${hl(d.diaChi, '… xã, … huyện, … tỉnh')}.</p>
+        <p>Hôm nay là ${hl(d.lunar.todayStr, 'ngày … tháng … năm Bính Ngọ 2026')}, tín chủ con nhờ ơn đức trời đất, chư vị Tôn thần, cù lao Tiên Tổ, thành tâm sắm lễ, hương, hoa, trà quả, thắp nén tâm hương dâng lên trước án.</p>
         <p>Chúng con kính mời: Bản cảnh Thành hoàng Chư vị Đại Vương, ngài Bản xứ Thần linh Thổ địa, ngài Bản gia Táo quân, Ngũ phương, Long Mạch, Tài thần.</p>
         <p>Cúi xin các ngài giáng lâm trước án, chứng giám lòng thành thụ hưởng lễ vật.</p>
-        <p>Chúng con kính mời các cụ Tổ khảo, Tổ tỷ, chư vị Hương linh gia tiên nội ngoại họ…, cúi xin thương xót con cháu linh thiêng hiện về, chứng giám tâm thành, thụ hưởng lễ vật.</p>
+        <p>Chúng con kính mời các cụ Tổ khảo, Tổ tỷ, chư vị Hương linh gia tiên nội ngoại họ ${hlSurname(d.hoGiaTien, '…')}, cúi xin thương xót con cháu linh thiêng hiện về, chứng giám tâm thành, thụ hưởng lễ vật.</p>
         <p>Tín chủ con lại kính mời các vị Tiền chủ, Hậu chủ ngụ tại nhà này, đồng lâm án tiền, đồng lai hâm hưởng, phù hộ cho gia đình chúng con luôn luôn mạnh khỏe, mọi sự bình an, vạn sự tốt lành, làm ăn phát tài, gia đình hòa thuận.</p>
         <p>Chúng con lễ bạc tâm thành, trước án kính lễ, cúi xin được phù hộ độ trì.</p>
         <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
@@ -3079,20 +3345,20 @@
     gio: {
       title: 'VĂN KHẤN CÚNG GIỖ (CÁT KỴ / GIỖ THƯỜNG)',
       sub: 'Mẫu văn khấn ngày giỗ cổ truyền',
-      body: `
+      render: (d) => `
         <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
         – Con kính lạy Đức Đương Cảnh Thành Hoàng Chư Vị Đại Vương.<br>
         – Con kính lạy ngài Đông Trù Tư Mệnh Táo Phủ Thần Quân.<br>
         – Con kính lạy các ngài Thần Linh, Thổ Địa cai quản trong xứ này.<br>
-        – Con kính lạy chư Gia Tiên Cao Tằng Tổ Tiên nội ngoại họ...</p>
-        <p>Tín chủ (chúng) con là:... Tuổi…<br>
-        Ngụ tại:...</p>
-        <p>Hôm nay là ngày... tháng... năm... (Âm lịch).<br>
-        Chính ngày giỗ của:...</p>
+        – Con kính lạy chư Gia Tiên Cao Tằng Tổ Tiên nội ngoại họ ${hlSurname(d.hoGiaTien, '...')}</p>
+        <p>Tín chủ (chúng) con là: ${hl(d.hoTen, '...')} — Tuổi: ${hl(d.birth.ageStr, '…')}<br>
+        Ngụ tại: ${hl(d.diaChi, '...')}</p>
+        <p>Hôm nay là ${hl(d.lunar.todayStr, 'ngày... tháng... năm...')} (Âm lịch).<br>
+        Chính ngày giỗ của: ${hl(d.gioTen, '...')}</p>
         <p>Năm qua tháng lại, vừa ngày húy lâm. Ơn võng cực xem bằng trời biển, nghĩa sinh thành không lúc nào quên. Càng nhớ công ơn gây cơ tạo nghiệp bao nhiêu, càng cảm thâm tình, không bề dãi tỏ. Nhân ngày chính giỗ, chúng con và toàn gia con cháu, nhất tâm sắm sửa lễ vật kính dâng, đốt nén tâm hương dãi tỏ tất thành.</p>
-        <p>Thành khẩn kính mời:...<br>
-        Mất ngày tháng năm (Âm lịch):...<br>
-        Mộ phần táng tại:...</p>
+        <p>Thành khẩn kính mời: ${hl(d.gioTen, '...')}<br>
+        Mất ngày tháng năm (Âm lịch): ${hl(d.gioNgayMat, '...')}<br>
+        Mộ phần táng tại: ${hl(d.gioMoPhan, '...')}</p>
         <p>Cúi xin linh thiêng giáng về linh sàng, chứng giám lòng thành, thụ hưởng lễ vật, độ cho con cháu bình an, gia cảnh hưng long thịnh vượng.</p>
         <p>Tín chủ con lại xin kính mời các cụ Tổ Tiên, nội ngoại, Tổ Khảo, Tổ Tỷ, Bá Thúc, Cô Dì và toàn thể các Hương Linh Gia Tiên đồng lai hâm hưởng.</p>
         <p>Tín chủ lại mời vong linh các vị Tiền chủ, Hậu chủ trong đất này cùng tới hâm hưởng.</p>
@@ -3102,58 +3368,68 @@
     ong_tao: {
       title: 'VĂN KHẤN CÚNG ÔNG CÔNG – ÔNG TÁO (23 THÁNG CHẠP)',
       sub: 'Mẫu văn khấn lễ tiễn Táo Quân chầu Trời',
-      body: `
+      render: (d) => `
         <p class="w-chant">Nam mô A Di Đà Phật!<br>Nam mô A Di Đà Phật!<br>Nam mô A Di Đà Phật!</p>
         <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
         Con kính lạy Ngài Đông trù Tư mệnh Táo phủ Thần quân.</p>
-        <p>Tín chủ (chúng) con là: ……………<br>
-        Ngụ tại: …………</p>
-        <p>Hôm nay, ngày 23 tháng Chạp tín chủ chúng con thành tâm sắp sửa hương hoa phẩm vật, xiêm hài áo mũ, kính dâng tôn thần. Thắp nén tâm hương tín chủ con thành tâm kính bái.</p>
+        <p>Tín chủ (chúng) con là: ${hl(d.hoTen, '……………')}<br>
+        Ngụ tại: ${hl(d.diaChi, '…………')}</p>
+        <p>Hôm nay, ngày 23 tháng Chạp năm ${hl(d.lunar.namFull, '…')} tín chủ chúng con thành tâm sắp sửa hương hoa phẩm vật, xiêm hài áo mũ, kính dâng tôn thần. Thắp nén tâm hương tín chủ con thành tâm kính bái.</p>
         <p>Chúng con kính mời ngài Đông trù Tư mệnh Táo phủ Thần quân hiển linh trước án hưởng thụ lễ vật.</p>
         <p>Cúi xin Tôn thần gia ân xá tội cho mọi lỗi lầm trong năm qua gia chủ chúng con sai phạm. Xin Tôn thần ban phước lộc, phù hộ toàn gia chúng con, trai gái, già trẻ sức khỏe dồi dào, an khang thịnh vượng, vạn sự tốt lành. Chúng con lễ bạc tâm thành, kính lễ cầu xin, mong Tôn thần phù hộ độ trì.</p>
         <p class="w-chant">Nam mô A Di Đà Phật!<br>Nam mô A Di Đà Phật!<br>Nam mô A Di Đà Phật!</p>`
     },
     tat_nien: {
-      title: 'VĂN KHẤN CÚNG TẤT NIÊN (CHIỀU 30 / 29 TẾT)',
+      title: 'VĂN KHẤN CÚNG TẤT NIÊN (CHIỀU 28 / 29 / 30 TẾT)',
       sub: 'Mẫu văn khấn lễ Tất Niên chiều cuối năm',
-      body: `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
-        <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
-        <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần.</p>
-        <p>Con kính lạy ngài Kim Niên Đương Cai Thái Tuế Chí Đức Tôn thần.</p>
-        <p>Con kính lạy ngài Bản cảnh Thành Hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo Quân, Ngũ phương, Long Mạch, Tài thần.</p>
-        <p>Con kính lạy các cụ Tổ Khảo, Tổ Tỷ, chư vị Hương linh gia tiên nội ngoại họ…</p>
-        <p>Hôm nay là ngày … tháng Chạp năm …, tín chủ (chúng) con là:… Ngụ tại:…</p>
-        <p>Trước án kính cẩn thưa trình: Đông tàn sắp hết, năm kiệt tháng cùng, xuân tiết gần kề, minh niên sắp tới. Hôm nay là ngày Tất Niên, chúng con sắm sửa hương hoa, cơm canh lễ vật dâng lên trước án.</p>
-        <p>Kính mời chư vị Tôn thần cùng Tổ tiên nội ngoại giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ cho toàn gia chúng con năm mới bình an, mạnh khỏe, vạn sự như ý.</p>
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
+      render: (d) => `
+        <p class="w-chant">Nam Mô A Di Đà Phật! (3 lần)</p>
+        <p>- Con kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.<br>
+        - Con kính lạy Hoàng thiên, Hậu Thổ, chư vị Tôn thần.<br>
+        - Con kính lạy ngài Kim niên Đương cai Thái Tuế chí đức tôn thần.<br>
+        - Con kính lạy các ngài Bản cảnh Thành hoàng chư vị Đại Vương.<br>
+        - Con kính lạy ngài Bản xứ Thần linh Thổ địa tôn thần.<br>
+        - Con kính lạy các ngài Ngũ phương, Ngũ Thổ, Long mạch, Tài thần, Bản gia Táo quân, cùng tất cả các vị thần linh cai quản trong xứ này.<br>
+        - Con kính lạy chư gia Cao Tằng Tổ Khảo, Cao Tằng Tổ Tỷ, Tiên linh nội ngoại họ ${hlSurname(d.hoGiaTien, '...')}</p>
+        <p>Hôm nay là ngày 28/29 tháng Chạp năm ${hl(d.lunar.namFull, '...')}</p>
+        <p>Tín chủ (chúng) con là: ${hl(d.hoTen, '...')} — Ngụ tại: ${hl(d.diaChi, '...')}</p>
+        <p>Trước án kính cẩn thưa trình: Đông tàn sắp hết, năm kiệt tháng cùng, xuân tiết gần kề, minh niên sắp tới.</p>
+        <p>Chúng con cùng toàn thể gia quyến sắm sửa phẩm vật hương hoa, cơm canh thịnh soạn, sửa lễ tất niên, dâng cúng Thiên Địa tôn thần, phụng hiến Tổ tiên, truy niệm chư linh.</p>
+        <p>Theo như thường lệ tuế trừ cáo tế, cúi xin chư vị tôn thần, liệt vị gia tiên, bản xứ tiền hậu chư vị hương linh giáng lâm án toạ, phủ thuỳ chứng giám, thụ hưởng lễ vật, phù hộ toàn gia lớn bé trẻ già bình an thịnh vượng, bách sự như ý, vạn sự tốt lành, luôn luôn mạnh khoẻ, gia đình hoà thuận.</p>
+        <p>Thành tâm bái thỉnh, cúi xin chư vị tôn thần và gia tiên nội ngoại chứng giám phù hộ độ trì.</p>
+        <p class="w-chant">Nam Mô A-di-đà Phật (3 lần, 3 lạy).</p>`
     },
     giao_thua: {
-      title: 'VĂN KHẤN CÚNG GIAO THỪA TRONG NHÀ',
-      sub: 'Mẫu văn khấn lễ Trừ Tịch tại bàn thờ gia đình',
-      body: `
+      title: 'VĂN KHẤN CÚNG GIAO THỪA',
+      sub: 'Lễ Trừ Tịch – Đón Giao Thừa chuyển giao năm mới',
+      render: (d) => `
         <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
-        <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
+        <p>Con kính lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
         <p>Con kính lạy Đức Đương Lai Hạ Sinh Di Lặc Tôn Phật.</p>
-        <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần.</p>
-        <p>Con kính lạy ngài Bản gia Thổ Công, Đông Trù Tư Mệnh Táo Phủ Thần Quân, Ngũ phương Long Mạch, Tiền Hậu Địa Chủ Tài Thần.</p>
-        <p>Con kính lạy các cụ Tổ Khảo, Tổ Tỷ, chư vị Hương linh gia tiên nội ngoại họ…</p>
-        <p>Tín chủ (chúng) con là:… Ngụ tại:…</p>
-        <p>Phút giao thừa vừa điểm, năm cũ đã qua, năm mới đã tới, tam dương khai thái, vạn tượng canh tân. Chúng con thành tâm sửa biện hương hoa trà quả, lễ vật dâng lên trước án.</p>
-        <p>Kính mời chư vị Tôn thần cùng Gia tiên nội ngoại giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù hộ độ trì cho gia đình chúng con một năm mới bình an, sức khỏe dồi dào, bốn mùa không hạn ách, tám tiết hưởng điềm lành.</p>
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
+        <p>Con kính lạy Đức Bồ Tát Quán Thế Âm cứu nạn cứu khổ chúng sinh.</p>
+        <p>Con kính lạy Hoàng thiên, Hậu thổ, chư vị Tôn thần.</p>
+        <p>Con kính lạy ngài Cựu niên đương cai Hành khiển: Tần Vương Hành khiển, Thiên Mao Hành binh chi thần, Ngọc Tào Phán quan.</p>
+        <p>Con kính lạy ngài Đương niên Thiên quan: Tống Vương Hành khiển, Ngũ Đạo Hành binh chi thần, Lâm Tào Phán quan.</p>
+        <p>Con kính lạy các ngài Ngũ phương, Ngũ thổ, Long mạch, Táo quân, chư vị Tôn thần.</p>
+        <p>Nay là phút giao thừa năm ${hl(d.lunar.curCanChi, 'Bính Ngọ')} chuyển giao sang năm ${hl(d.lunar.nextCanChi, 'Đinh Mùi')}, chúng con là ${hl(d.hoTen, '…')}, sinh năm ${hl(d.birth.yearStr, '…')}, hành canh ${hl(d.birth.ageStr, '…')} tuổi, cư ngụ tại ${hl(d.diaChi, '…')}.</p>
+        <p>Phút thiêng liêng giao thừa vừa tới, năm cũ qua đi, đón mừng năm mới, tam dương khai thái, vạn tượng canh tân. Nay ngài Thái Tuế Tôn thần trên vâng lệnh Thượng Đế giám sát vạn dân, dưới bảo hộ sinh linh, tảo trừ yêu nghiệt. Quan cũ về triều để khuyết lưu phúc lưu ân. Quan mới xuống thay, thể đức hiếu sinh, ban tài tiếp lộc.</p>
+        <p>Nhân buổi tân xuân, tín chủ chúng con thành tâm, sửa biện hương hoa vật phẩm, nghi lễ cung trần, dâng lên trước án. Cúng dâng Phật Thánh, dâng hiến Tôn thần, đốt nén tâm hương, dốc lòng bái thỉnh.</p>
+        <p>Chúng con kính mời: Ngài Cựu niên đương cai, ngài Tân niên đương cai Thái Tuế chí đức Tôn thần, ngài Bản cảnh Thành Hoàng Chư vị Đại Vương, ngài Bản xứ Thần linh Thổ địa, Phúc đức chính thần, các ngài Ngũ phương, Ngũ thổ, Long mạch Tài thần, các Bản gia Táo quân và chư vị Thần linh cai quản trong xứ này, cúi xin giáng lâm trước án, thụ hưởng lễ vật.</p>
+        <p>Nguyện cho tín chủ: Minh niên khai thái, trú dạ cát tường, thời thời giữ được bình an, gia đạo hưng long thịnh vượng.</p>
+        <p>Chúng con kính cẩn tiến dâng lễ vật, thành tâm cầu nguyện. Cúi xin chín phương Trời, mười phương Chư Phật cùng chư vị Tôn thần chứng giám, phù hộ độ trì.</p>
+        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần, 3 lạy)</p>`
     },
     mung1_tet: {
       title: 'VĂN KHẤN MÙNG 1 TẾT NGUYÊN ĐÁN (TÂN NIÊN)',
       sub: 'Mẫu văn khấn sáng Mùng 1 Tết đầu năm mới',
-      body: `
+      render: (d) => `
         <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
         <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
         <p>Con kính lạy Đức Đương Lai Hạ Sinh Di Lặc Tôn Phật.</p>
         <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần.</p>
         <p>Con kính lạy ngài Bản cảnh Thành Hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo Quân cùng chư vị Tôn thần.</p>
-        <p>Con kính lạy các cụ Tổ Khảo, Tổ Tỷ, chư vị Hương linh gia tiên nội ngoại họ…</p>
-        <p>Hôm nay là ngày Mùng 1 tháng Giêng năm …, tín chủ (chúng) con là:… Ngụ tại:…</p>
+        <p>Con kính lạy các cụ Tổ Khảo, Tổ Tỷ, chư vị Hương linh gia tiên nội ngoại họ ${hlSurname(d.hoGiaTien, '…')}.</p>
+        <p>Hôm nay là ngày Mùng 1 tháng Giêng năm ${hl(d.lunar.namFull, '…')}, tín chủ (chúng) con là: ${hl(d.hoTen, '…')} — Ngụ tại: ${hl(d.diaChi, '…')}.</p>
         <p>Nhân ngày đầu xuân năm mới, tín chủ con thành tâm sửa biện hương hoa, lễ vật, mâm cỗ đầu năm dâng lên trước án.</p>
         <p>Kính mời chư vị Tôn thần cùng Tổ tiên nội ngoại giáng lâm chứng giám lòng thành, thụ hưởng lễ vật, phù hộ độ trì cho toàn gia chúng con một năm mới an khang thịnh vượng, sức khỏe dồi dào, gia đạo hòa thuận, vạn sự như ý.</p>
         <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
@@ -3161,68 +3437,92 @@
     hoa_vang: {
       title: 'VĂN KHẤN LỄ HÓA VÀNG (TẠ TẾT – TIỄN GIA TIÊN)',
       sub: 'Mẫu văn khấn lễ tạ Tết và hóa vàng',
-      body: `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
-        <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
-        <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần.</p>
-        <p>Con kính lạy ngài Bản cảnh Thành Hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo Quân cùng chư vị Tôn thần.</p>
-        <p>Con kính lạy các cụ Tổ Khảo, Tổ Tỷ, chư vị Hương linh gia tiên nội ngoại họ…</p>
-        <p>Hôm nay là ngày … tháng Giêng năm …, tín chủ (chúng) con là:… Ngụ tại:…</p>
-        <p>Nay tiết xuân đã trọn lễ Tết, tín chủ con thành tâm sắm sửa hương hoa, lễ vật, kim ngân vàng mã, dâng lễ tạ chư vị Tôn thần và làm lễ Hóa Vàng kính tiễn Tổ tiên.</p>
-        <p>Cúi xin các ngài cùng Tiên tổ hoan hỉ thụ hưởng lễ vật, phù hộ độ trì cho gia đình chúng con cả năm mạnh khỏe, bình an, công việc hanh thông, gia đạo ấm êm.</p>
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
+      render: (d) => `
+        <p class="w-chant">Nam mô A Di Đà Phật (3 lần)</p>
+        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.</p>
+        <p>Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.</p>
+        <p>Con kính lạy ngài Bản cảnh Thành hoàng, Thổ Công Táo Quân và chư vị Thần linh cai quản trong khu vực.</p>
+        <p>Con kính lạy gia tiên tiền tổ nội ngoại họ ${hlSurname(d.hoGiaTien, '… (ghi rõ họ)')}.</p>
+        <p>Hôm nay là ${hl(d.lunar.todayStr, 'ngày … tháng … năm …')}.</p>
+        <p>Tín chủ con tên là: ${hl(d.hoTen, '…')}</p>
+        <p>Ngụ tại: ${hl(d.diaChi, '…')}</p>
+        <p>Chúng con thành tâm sắm sửa hương hoa, phẩm oản, kim ngân vàng mã, kính dâng trước án.</p>
+        <p>Cúi xin chư vị Thần linh, gia tiên tiền tổ chứng giám lòng thành, thụ hưởng lễ vật; độ trì cho toàn gia bình an, tài lộc tăng tiến, công việc hanh thông.</p>
+        <p>Nay lễ tất, chúng con xin phép được hóa vàng, kính mong chư vị tiếp nhận và phù hộ cho chúng con mọi việc được thuận hòa, gia đạo yên ổn.</p>
+        <p class="w-chant">Nam mô A Di Đà Phật (3 lần)</p>`
     },
     ram_thang_gieng: {
       title: 'VĂN KHẤN RẰM THÁNG GIÊNG (TẾT NGUYÊN TIÊU)',
       sub: 'Mẫu văn khấn lễ Thượng Nguyên',
-      body: `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
-        <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
-        <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần.</p>
-        <p>Con kính lạy ngài Bản cảnh Thành Hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo Quân cùng chư vị Tôn thần.</p>
-        <p>Con kính lạy Tổ tiên, Cao Tằng Tổ Khảo, Cao Tằng Tổ Tỷ, chư vị Hương linh nội ngoại họ…</p>
-        <p>Hôm nay là ngày Rằm tháng Giêng năm …, tín chủ (chúng) con là:… Ngụ tại:…</p>
-        <p>Nhân ngày Tết Nguyên Tiêu, tín chủ con thành tâm sửa biện hương hoa, trà quả, lễ vật dâng lên trước án. Kính mời chư vị Tôn thần cùng Gia tiên nội ngoại giáng lâm chứng giám lòng thành, thụ hưởng lễ vật.</p>
-        <p>Cúi xin phù hộ độ trì cho gia đình chúng con trọn năm bình an vô sự, sức khỏe dồi dào, tài lộc hanh thông, vạn sự tốt lành.</p>
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
+      render: (d) => `
+        <p>Con lạy chín phương Trời, mười phương chư Phật, chư Phật mười phương.</p>
+        <p>Con kính lạy Hoàng thiên, Hậu thổ, chư vị tôn thần.</p>
+        <p>Con kính lạy ngài Bản cảnh Thành hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo quân cùng chư vị tôn thần.</p>
+        <p>Con kính lạy Cao tằng Tổ khảo, Cao tằng Tổ tỷ, thúc bá đệ huynh, cô di tỷ muội họ nội, họ ngoại.</p>
+        <p>Tín chủ (chúng) con là: ${hl(d.hoTen, '…')}</p>
+        <p>Ngụ tại: ${hl(d.diaChi, '…')}</p>
+        <p>Hôm nay là ngày Rằm tháng Giêng năm ${hl(d.lunar.namFull, 'Bính Ngọ 2026')}, gặp tiết Nguyên tiêu, tín chủ con lòng thành, sửa sang hương đăng, sắm sanh lễ vật, dâng lên trước án.</p>
+        <p>Chúng con kính mời ngài Bản cảnh Thành hoàng chư vị đại vương, ngài Bản xứ Thần linh Thổ địa, ngài Bản gia Táo quân, Ngũ phương, Long mạch, Tài thần. Cúi xin các ngài linh thiêng nghe thấu lời mời, giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật.</p>
+        <p>Chúng con kính mời các cụ Tổ khảo, Tổ tỷ, chư vị hương linh gia tiên nội ngoại họ ${hlSurname(d.hoGiaTien, '…')} nghe lời khẩn cầu, kính mời của con cháu, giáng về chứng giám tâm thành, thụ hưởng lễ vật.</p>
+        <p>Tín chủ con lại kính mời ông bà tiền chủ, hậu chủ tại gia về hưởng lễ vật, chứng giám lòng thành, phù hộ độ trì cho gia chung chúng con được vạn sự tốt lành. Bốn mùa không hạn ách, tám tiết hưởng an bình.</p>
+        <p class="w-chant">(Khấn xong, vái 3 vái).</p>`
     },
     thanh_minh: {
-      title: 'VĂN KHẤN TẾT THANH MINH (TẠI GIA / TẢO MỘ)',
-      sub: 'Mẫu văn khấn tiết Thanh Minh',
-      body: `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
-        <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
-        <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần, Sơn Thần – Thổ Địa cai quản khu vực phần mộ và bản gia.</p>
-        <p>Con kính lạy các cụ Tổ Khảo, Tổ Tỷ, chư vị Hương linh gia tiên nội ngoại họ…</p>
-        <p>Hôm nay là ngày … tháng … năm …, nhân tiết Thanh Minh, tín chủ (chúng) con là:… Ngụ tại:…</p>
-        <p>Con cháu hướng lòng về nguồn cội, thành tâm sửa biện hương hoa, trà rượu, lễ vật kính dâng trước án (và phần mộ Tiên tổ).</p>
-        <p>Cúi xin chư vị Tôn thần cùng Tiên tổ chứng giám lòng hiếu kính, bảo vệ phần mộ yên ổn, phù hộ độ trì cho con cháu luôn bình an, mạnh khỏe, hưng thịnh.</p>
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
+      title: 'VĂN KHẤN TẾT THANH MINH',
+      sub: 'Gồm 2 bài: Cúng tại nhà & Cúng ngoài nghĩa trang',
+      render: (d) => `
+        <div class="w-block"><div class="w-block-title">I. Văn khấn Tết Thanh Minh tại nhà</div></div>
+        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần, 3 lạy)</p>
+        <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.<br>
+        Con lạy gia tiên tiền tổ, họ hàng nội ngoại hai bên gia tộc họ ${hlSurname(d.hoGiaTien, '…')}<br>
+        Con lạy bà tổ cô ông mãnh, ông bà, cô bé Đỏ, cậu bé Đỏ tại gia.</p>
+        <p>Hôm nay là ${hl(d.lunar.todayStr, 'ngày … tháng … năm …')} (Âm lịch).<br>
+        Nay con giữ việc phụng thờ tên là ${hl(d.hoTen, '...')}, tuổi ${hl(d.birth.ageStr, '…')}, sinh tại ${hl(d.nguyenQuan, 'xã..., huyện..., tỉnh...')} cùng toàn gia, trước bàn thờ gia tiên cúi đầu bái lễ.</p>
+        <p>Kính mời Thổ công Táo quân đồng lai cách cảm.</p>
+        <p>Kính dâng lễ bạc: trầu rượu, trà nước, vàng hương, hoa quả cùng phẩm vật lòng thành nhân dịp tiết Thanh Minh, kính mời hương hồn nội ngoại tổ tiên, kỵ, cụ, ông bà, cha mẹ, cô dì chú bác, anh chị em chứng giám và hưởng lễ.</p>
+        <p>Con thành tâm thành kính cúi xin gia tiên tiền tổ, bà tổ cô ông mãnh, ông bà… phù hộ độ trì, đề tâm xếp nếp, vuốt ve che chở cho đại gia đình con bình an, thịnh vượng, ba tháng mùa hè chín tháng mùa đông đều mát mẻ, tốt tươi. Điều lành mang lại, điều dữ mang đi cho công việc của gia đình con đều thuận buồm xuôi gió, gặp nhiều may mắn.</p>
+        <p>Chúng con kính dâng lễ bạc tâm thành, cúi xin gia tiên chứng minh chứng giám cho lòng thành của toàn thể gia quyến.</p>
+        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần, 3 lạy)</p>
+
+        <div class="w-block" style="margin-top:1.4em;"><div class="w-block-title">II. Văn khấn Tết Thanh Minh ngoài nghĩa trang</div></div>
+        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần, 3 lạy)</p>
+        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.<br>
+        Con kính lạy Hoàng thiên Hậu thổ, chư vị tôn thần.<br>
+        Con kính lạy các ngài thần linh bản xứ cai quản trong khu vực này.</p>
+        <p>Hôm nay là ${hl(d.lunar.todayStr, 'ngày… tháng… năm…')} (Âm lịch)<br>
+        Tín chủ chúng con là: ${hl(d.hoTen, '… (đọc tên của bạn)')}<br>
+        Ngụ tại: ${hl(d.diaChi, 'số nhà… phường… quận,… thành phố…')}</p>
+        <p>Nhằm tiết Thanh Minh, tín chủ con thành tâm thành kính sắm sửa lễ lạt, có lá trầu quả cau, trà quả, hương hoa, thắp nén tâm hương kính dâng trước án, kính mời chư vị tôn thần lai lâm chiếu giám.</p>
+        <p>Gia đình chúng con có ngôi mộ của: cụ tứ đại, tam đại hoặc của ông bà, cha mẹ táng tại xứ này, nay muốn sửa sang xây đắp. Vì vậy chúng con xin kính cáo các đấng thần linh, thổ thần, long mạch, tiền chu tước, hậu huyền vũ, tả thanh long, hữu bạch hổ và chư vị tôn thần cai quản trong khu vực này.</p>
+        <p>Chúng con kính mời các vị chư thần về đây chứng giám lòng thành, thụ hưởng lễ vật, độ cho vong linh được an nhàn yên ổn, siêu thoát. Cúi xin các vị phù hộ độ trì cho tín chủ chúng con toàn gia mạnh khỏe, 3 tháng mùa hè, 9 tháng mùa đông đều được mạnh khỏe, tươi tốt, chứng minh chứng giám lòng thành gia đình chúng con.</p>
+        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần, 3 lạy)</p>`
     },
     ram_thang_7: {
       title: 'VĂN KHẤN RẰM THÁNG 7 (LỄ VU LAN – XÁ TỘI VONG NHÂN)',
       sub: 'Mẫu văn khấn Rằm tháng Bảy báo hiếu Tổ tiên',
-      body: `
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
-        <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
-        <p>Con kính lạy Đức Địa Tạng Vương Bồ Tát, Đức Mục Kiền Liên Tôn Giả.</p>
-        <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần, ngài Bản cảnh Thành Hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo Quân.</p>
-        <p>Con kính lạy các cụ Tổ Khảo, Tổ Tỷ, chư vị Hương linh gia tiên nội ngoại họ…</p>
-        <p>Hôm nay là ngày Rằm tháng Bảy năm …, tín chủ (chúng) con là:… Ngụ tại:…</p>
-        <p>Nhân ngày lễ Vu Lan báo hiếu, nhớ công ơn sinh thành dưỡng dục của Tổ tiên, cha mẹ, tín chủ con thành tâm sắm sửa hương hoa, cơm canh thanh tịnh kính dâng trước án.</p>
-        <p>Cúi xin mười phương Chư Phật gia hộ cho chư vị Hương linh được siêu sinh tịnh độ; kính mong Tiên tổ chứng giám lòng thành, phù hộ độ trì cho gia đình bình an, mạnh khỏe, hòa thuận, hưng thịnh.</p>
-        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
+      render: (d) => `
+        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần, 3 lạy)</p>
+        <p>Con lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.</p>
+        <p>Con kính lạy Tổ tiên nội ngoại chư vị Hương linh, Cụ cao tằng tổ khảo, Cụ cao tằng tổ tỷ, chú bác, cô dì, huynh đệ, tỷ muội.</p>
+        <p>Tín chủ (chúng) con là: ${hl(d.hoTen, '………………………')}</p>
+        <p>Ngụ tại: ${hl(d.diaChi, '…………………………………')}</p>
+        <p>Hôm nay là ngày Rằm tháng Bảy năm ${hl(d.lunar.namFull, '…………')} (Âm lịch), nhân gặp tiết Vu Lan báo hiếu, ngày Xá tội vong nhân.</p>
+        <p>Tín chủ con lòng thành ghi nhớ công ơn sinh thành, dưỡng dục của Tổ tiên, thành tâm sắm sửa hương hoa, dâng cỗ mặn/chay, trà quả, đốt nến dâng hương, cẩn cáo gia tiên.</p>
+        <p>Chúng con kính mời các vị Hương linh gia tiên nội ngoại, chư vị linh thần hiển linh trước án, thụ hưởng lễ vật, chứng giám lòng thành.</p>
+        <p>Cúi xin Tổ tiên anh linh phù hộ độ trì cho toàn thể gia quyến chúng con luôn được bình an, khỏe mạnh, gia đạo hòa thuận, công việc hanh thông, gặp nhiều may mắn, vạn sự như ý.</p>
+        <p>Thành tâm kính lễ, cúi xin chứng giám.</p>
+        <p class="w-chant">Nam mô A Di Đà Phật! (3 lần, 3 lạy)</p>`
     },
     doan_ngo: {
       title: 'VĂN KHẤN TẾT ĐOAN NGỌ (5/5) & TẾT TRUNG THU (15/8)',
       sub: 'Mẫu văn khấn lễ tiết truyền thống trong năm',
-      body: `
+      render: (d) => `
         <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>
         <p>Con lạy chín phương trời, mười phương chư Phật, chư Phật mười phương.</p>
         <p>Con kính lạy Hoàng thiên Hậu Thổ chư vị Tôn thần.</p>
         <p>Con kính lạy ngài Bản cảnh Thành Hoàng, ngài Bản xứ Thổ địa, ngài Bản gia Táo Quân cùng chư vị Tôn thần.</p>
-        <p>Con kính lạy Tổ tiên, Cao Tằng Tổ Khảo, Cao Tằng Tổ Tỷ, chư vị Hương linh nội ngoại họ…</p>
-        <p>Hôm nay là ngày … tháng … năm …, tín chủ (chúng) con là:… Ngụ tại:…</p>
+        <p>Con kính lạy Tổ tiên, Cao Tằng Tổ Khảo, Cao Tằng Tổ Tỷ, chư vị Hương linh nội ngoại họ ${hlSurname(d.hoGiaTien, '…')}.</p>
+        <p>Hôm nay là ${hl(d.lunar.todayStr, 'ngày … tháng … năm …')}, tín chủ (chúng) con là: ${hl(d.hoTen, '…')} — Ngụ tại: ${hl(d.diaChi, '…')}.</p>
         <p>Nhân tiết lễ truyền thống trong năm, tín chủ con thành tâm sửa biện hương hoa, trà quả, phẩm vật theo mùa dâng lên trước án.</p>
         <p>Kính mời chư vị Tôn thần cùng Gia tiên nội ngoại giáng lâm chứng giám lòng thành, thụ hưởng lễ vật, phù hộ độ trì cho gia đình chúng con mạnh khỏe, bình an, công việc thuận lợi, gia đình hòa thuận ấm êm.</p>
         <p class="w-chant">Nam mô A Di Đà Phật! (3 lần)</p>`
@@ -3231,10 +3531,44 @@
 
   function renderPrayer() {
     const tpl = PRAYER_TEMPLATES[wActiveOcc] || PRAYER_TEMPLATES.mung1_ram;
+    const lunar = getTodayLunarInfo();
+    const birth = getBirthInfo(lunar.ly);
+    wfGioExtra.classList.toggle('visible', wActiveOcc === 'gio');
     wPrayerTitle.textContent = tpl.title;
     wPrayerSub.textContent = tpl.sub;
-    wPrayerBody.innerHTML = tpl.body;
+    wPrayerBody.innerHTML = tpl.render({
+      hoTen: wfHoTen.value,
+      diaChi: wfDiaChi.value,
+      nguyenQuan: wfNguyenQuan.value,
+      hoGiaTien: wfHoGiaTien.value,
+      gioTen: wfGioTen.value,
+      gioNgayMat: wfGioNgayMat.value,
+      gioMoPhan: wfGioMoPhan.value,
+      birth,
+      lunar
+    });
   }
+
+  wInfoForm.addEventListener('submit', e => {
+    e.preventDefault();
+    saveUserInfo();
+    renderPrayer();
+    wFormStatus.textContent = '✓ Đã cập nhật vào bài khấn!';
+    setTimeout(() => { wFormStatus.textContent = ''; }, 2500);
+    document.getElementById('wPrayerSheet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('wClearInfoBtn').addEventListener('click', () => {
+    [wfHoTen, wfNgaySinh, wfDiaChi, wfNguyenQuan, wfHoGiaTien, wfGioTen, wfGioNgayMat, wfGioMoPhan].forEach(el => { el.value = ''; });
+    try { localStorage.removeItem('np_prayer_user_info_v1'); } catch (e) {}
+    renderPrayer();
+    wFormStatus.textContent = 'Đã xoá thông tin.';
+    setTimeout(() => { wFormStatus.textContent = ''; }, 2000);
+  });
+
+  [wfHoTen, wfNgaySinh, wfDiaChi, wfNguyenQuan, wfHoGiaTien, wfGioTen, wfGioNgayMat, wfGioMoPhan].forEach(el => {
+    el.addEventListener('input', () => { saveUserInfo(); renderPrayer(); });
+  });
 
   wOccBtns.forEach(btn => {
     btn.addEventListener('click', () => {
