@@ -2446,7 +2446,6 @@
       <button class="tab-btn active" data-tab="chart">Phả Đồ Truyền Thống</button>
       <button class="tab-btn" data-tab="list">Danh Sách Theo Đời</button>
       <button class="tab-btn" data-tab="kinship">Tra Cứu Xưng Hô</button>
-      <button class="tab-btn" data-tab="gio">Lịch Ngày Giỗ</button>
       <button class="tab-btn" data-tab="calendar">Lịch Vạn Niên 2027</button>
       <button class="tab-btn" data-tab="worship">Văn Khấn</button>
     </div>
@@ -2938,7 +2937,6 @@
         <div class="cal-top-actions">
           <button class="z-btn" type="button" id="calJumpToday">Hôm nay</button>
           <button class="z-btn" type="button" id="calJump2027">Năm 2027</button>
-          <button class="btn" type="button" id="calOpenGioTab">🕯️ Đếm ngược Ngày Giỗ</button>
         </div>
       </div>
 
@@ -4949,8 +4947,8 @@
       calYear = 2027; calMonth = 2; selDate = { y: 2027, m: 2, d: 20 };
       renderAllCal();
     });
-    document.getElementById('calOpenGioTab').addEventListener('click', () => switchTab('gio'));
-    document.getElementById('gioOpenCalBtn').addEventListener('click', () => switchTab('calendar'));
+    const gioOpenBtn = document.getElementById('gioOpenCalBtn');
+    if (gioOpenBtn) gioOpenBtn.addEventListener('click', () => switchTab('calendar'));
 
     openCalendarDate = function (y, m, d) {
       calYear = y;
