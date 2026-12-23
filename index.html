@@ -968,7 +968,13 @@
     border-radius: 14px;
     padding: 20px 22px;
     margin-bottom: 14px;
-    transition: background 0.18s ease, color 0.18s ease;
+    transition: background 0.18s ease, color 0.18s ease, padding 0.15s ease;
+  }
+  .w-form-card.is-collapsed {
+    padding: 11px 16px;
+  }
+  .w-form-card.is-collapsed .w-form-head {
+    margin-bottom: 0;
   }
   .worship-wrap.paper-mode .w-form-card {
     background: #fffdf4;
@@ -1458,7 +1464,7 @@
     gap: 5px;
   }
 
-  /* Selected Day Bloc Sheet (Tờ lịch ngày) */
+  /* Selected Day Split Card (Dương Lịch | Âm Lịch) */
   .cal-day-card {
     background: #fdf6e3;
     border: 1.8px solid #c59b38;
@@ -1467,55 +1473,115 @@
     color: #1f140c;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   }
-  .cal-bloc-top {
+  .cal-split-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     background: linear-gradient(135deg, #9c1212, #6b0808);
-    color: #fff5d6;
-    padding: 14px 16px;
-    text-align: center;
     border-bottom: 2px solid #eab338;
   }
-  .cal-bloc-my {
-    font-size: 12.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #ffe17d;
+  .cal-split-head span {
+    text-align: center;
+    padding: 10px 8px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 14.5px;
     font-weight: 700;
+    color: #ffe17d;
+    letter-spacing: 0.4px;
+  }
+  .cal-split-head span:first-child {
+    border-right: 1px solid rgba(255, 225, 125, 0.32);
+  }
+  .cal-split-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1.2px solid #e0cba0;
+  }
+  .cal-split-col {
+    padding: 16px 26px 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 152px;
+  }
+  .cal-split-col.solar {
+    background: #fffdf7;
+    border-right: 1px solid #e0cba0;
+  }
+  .cal-split-col.lunar {
+    background: #f6ecd4;
+  }
+  .cal-split-sub {
+    font-size: 12.8px;
+    font-weight: 600;
+    color: #5b4432;
+    line-height: 1.3;
   }
   .cal-bloc-bigday {
     font-family: 'Noto Serif', Georgia, serif;
-    font-size: 56px;
+    font-size: 54px;
     font-weight: 700;
-    line-height: 1.05;
-    margin: 4px 0 2px;
-    color: #fff9e6;
+    line-height: 1.08;
+    margin: 6px 0 4px;
   }
+  .cal-split-col.solar .cal-bloc-bigday { color: #9c1212; }
+  .cal-split-col.lunar .cal-bloc-bigday { color: #24140c; }
   .cal-bloc-wd {
-    font-family: 'Noto Serif', Georgia, serif;
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 700;
-    color: #ffe17d;
+    color: #7c4d25;
   }
+  .cal-split-tag {
+    font-size: 12.2px;
+    font-weight: 700;
+    color: #8b1212;
+    min-height: 18px;
+  }
+  .cal-day-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid #d5be90;
+    background: rgba(255, 253, 247, 0.94);
+    color: #7c1414;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transition: all 0.12s ease;
+    z-index: 2;
+  }
+  .cal-day-nav:hover {
+    background: #8b1212;
+    color: #ffe17d;
+    border-color: #8b1212;
+  }
+  .cal-day-nav.prev { left: 7px; }
+  .cal-day-nav.next { right: 7px; }
   .cal-bloc-body {
-    padding: 16px;
+    padding: 14px 16px 16px;
   }
   .cal-lunar-box {
     background: #fff9e6;
     border: 1px solid #d9b563;
     border-radius: 10px;
-    padding: 11px 13px;
+    padding: 10px 12px;
     margin-bottom: 12px;
     text-align: center;
   }
-  .cal-lunar-main {
-    font-family: 'Noto Serif', Georgia, serif;
-    font-size: 17px;
-    font-weight: 700;
-    color: #8b1212;
-  }
   .cal-lunar-canchi {
-    font-size: 12.8px;
-    color: #4f3a29;
-    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3f2b1d;
   }
   .cal-ausp-badge {
     display: inline-block;
@@ -2730,14 +2796,26 @@
         </div>
 
         <aside class="cal-day-card" id="calDayCard">
-          <div class="cal-bloc-top">
-            <div class="cal-bloc-my" id="calBlocMY">THÁNG 2 · NĂM 2027</div>
-            <div class="cal-bloc-bigday" id="calBlocDay">20</div>
-            <div class="cal-bloc-wd" id="calBlocWD">Thứ Bảy</div>
+          <div class="cal-split-head">
+            <span>Dương Lịch</span>
+            <span>Âm Lịch</span>
+          </div>
+          <div class="cal-split-grid">
+            <button type="button" class="cal-day-nav prev" id="calPrevDay" aria-label="Ngày trước">‹</button>
+            <div class="cal-split-col solar">
+              <div class="cal-split-sub" id="calBlocMY">Tháng 2 năm 2027</div>
+              <div class="cal-bloc-bigday" id="calBlocDay">20</div>
+              <div class="cal-bloc-wd" id="calBlocWD">Thứ Bảy</div>
+            </div>
+            <div class="cal-split-col lunar">
+              <div class="cal-split-sub" id="calBlocLunarMY">Tháng Giêng năm Đinh Mùi</div>
+              <div class="cal-bloc-bigday" id="calBlocLunarDay">15</div>
+              <div class="cal-split-tag" id="calBlocLunarTag">• Ngày Rằm</div>
+            </div>
+            <button type="button" class="cal-day-nav next" id="calNextDay" aria-label="Ngày sau">›</button>
           </div>
           <div class="cal-bloc-body">
             <div class="cal-lunar-box">
-              <div class="cal-lunar-main" id="calBlocLunar">Ngày 15 tháng Giêng năm Đinh Mùi</div>
               <div class="cal-lunar-canchi" id="calBlocCanChi"></div>
               <span class="cal-ausp-badge good" id="calBlocAusp"></span>
             </div>
@@ -2786,12 +2864,12 @@
         </div>
       </div>
 
-      <form class="w-form-card" id="wInfoForm" autocomplete="off">
-        <div class="w-form-head">
+      <form class="w-form-card is-collapsed" id="wInfoForm" autocomplete="off">
+        <div class="w-form-head" id="wFormHead" style="cursor:pointer;">
           <h3 class="w-form-title">Nhập thông tin vào bài Khấn</h3>
-          <button type="button" class="w-form-collapse-btn" id="wFormToggleBtn">Thu gọn ▴</button>
+          <button type="button" class="w-form-collapse-btn" id="wFormToggleBtn">Mở rộng ▾</button>
         </div>
-        <div class="w-form-body" id="wFormBody">
+        <div class="w-form-body collapsed" id="wFormBody">
           <p class="w-form-intro">Nam Mô A Di Đà Phật, Quí vị vui lòng nhập thông tin, Trang sẽ tự động nhập vào bài khấn. Những lần sau không cần nhập lại trừ khi xoá bộ nhớ đệm trên máy của Quí vị.</p>
           <p class="w-form-note">Lưu ý: Thông tin này chỉ được lưu trên máy Quí vị, trang web không lưu trữ thông tin này.</p>
           <div class="w-form-fields">
@@ -3997,10 +4075,12 @@
     saveWorshipPrefs();
   });
 
-  wFormToggleBtn.addEventListener('click', () => {
+  function togglePrayerForm() {
     const collapsed = wFormBody.classList.toggle('collapsed');
+    wInfoForm.classList.toggle('is-collapsed', collapsed);
     wFormToggleBtn.textContent = collapsed ? 'Mở rộng ▾' : 'Thu gọn ▴';
-  });
+  }
+  document.getElementById('wFormHead').addEventListener('click', togglePrayerForm);
 
   const PRAYER_TEMPLATES = {
     mung1_ram: {
@@ -4553,13 +4633,14 @@
       const star = getDayStar(lm, dayCC.chiIdx);
       const goodHours = GIO_HD_MAP[dayCC.chiIdx % 6];
 
-      document.getElementById('calBlocMY').textContent = `THÁNG ${m} · NĂM ${y}`;
+      document.getElementById('calBlocMY').textContent = `Tháng ${m} năm ${y}`;
       document.getElementById('calBlocDay').textContent = d;
       document.getElementById('calBlocWD').textContent = wd;
-      document.getElementById('calBlocLunar').textContent =
-        `Ngày ${ld} tháng ${LUNAR_MONTH_NAMES[lm]}${leap ? ' nhuận' : ''} năm ${yearCC}`;
+      document.getElementById('calBlocLunarMY').textContent =
+        `Tháng ${LUNAR_MONTH_NAMES[lm]}${leap ? ' nhuận' : ''} năm ${yearCC}`;
+      document.getElementById('calBlocLunarDay').textContent = ld;
       document.getElementById('calBlocCanChi').textContent =
-        `Ngày ${dayCC.text} · Tháng ${monthCC} · Năm ${yearCC}`;
+        `Ngày ${dayCC.text}, tháng ${monthCC}, năm ${yearCC}`;
 
       const auspEl = document.getElementById('calBlocAusp');
       auspEl.className = 'cal-ausp-badge ' + (star.good ? 'good' : 'bad');
@@ -4571,6 +4652,21 @@
       const { map: gioMap } = getGioEntriesForSolarYear(y);
       const key = `${y}-${pad2(m)}-${pad2(d)}`;
       const gios = gioMap.get(key) || [];
+
+      const lunarTagEl = document.getElementById('calBlocLunarTag');
+      if (gios.length > 0) {
+        lunarTagEl.textContent = '• 🕯️ Ngày Giỗ';
+      } else if (ld === 1 && lm === 1 && !leap) {
+        lunarTagEl.textContent = '• Mùng 1 Tết';
+      } else if (ld === 1) {
+        lunarTagEl.textContent = '• Mùng 1';
+      } else if (ld === 15) {
+        lunarTagEl.textContent = '• Ngày Rằm';
+      } else if (isLastDayOfLunarYear(d, m, y)) {
+        lunarTagEl.textContent = '• Tất Niên';
+      } else {
+        lunarTagEl.textContent = '';
+      }
       const gioSlot = document.getElementById('calBlocGioSlot');
       gioSlot.innerHTML = '';
       gios.forEach(entry => {
@@ -4626,6 +4722,18 @@
       renderMonthGrid();
       renderDayDetail();
     }
+
+    function shiftSelectedDay(delta) {
+      const next = new Date(selDate.y, selDate.m - 1, selDate.d + delta);
+      const ny = next.getFullYear();
+      if (ny < 2000 || ny > 2099) return;
+      calYear = ny;
+      calMonth = next.getMonth() + 1;
+      selDate = { y: ny, m: calMonth, d: next.getDate() };
+      renderAllCal();
+    }
+    document.getElementById('calPrevDay').addEventListener('click', () => shiftSelectedDay(-1));
+    document.getElementById('calNextDay').addEventListener('click', () => shiftSelectedDay(1));
 
     document.getElementById('calPrevYear').addEventListener('click', () => {
       calYear = Math.max(2000, calYear - 1);
