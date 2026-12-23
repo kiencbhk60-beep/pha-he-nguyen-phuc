@@ -561,6 +561,217 @@
   }
   .app-box ul { margin: 0; padding-left: 18px; }
   .app-box li { margin-bottom: 8px; }
+
+  /* ===== LỊCH NGÀY GIỖ (LUNAR -> SOLAR) ===== */
+  .gio-top-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 7px;
+    background: rgba(155, 22, 22, 0.72);
+    color: var(--gold);
+    border: 1px solid var(--border-gold-strong);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .gio-top-pill:hover { background: rgba(185, 26, 26, 0.9); }
+  .gio-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .gio-hero {
+    background: linear-gradient(135deg, #8e1010, #4d0707);
+    border: 1.8px solid var(--gold-soft);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  }
+  .gio-today {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .gio-hero-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--gold-soft);
+    color: #2b0505;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .gio-hero h2 {
+    margin: 0 0 4px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 21px;
+    color: var(--gold);
+  }
+  .gio-hero-sub {
+    font-size: 13.5px;
+    color: var(--cream);
+  }
+  .gio-countdown-box {
+    text-align: center;
+    background: rgba(34, 4, 4, 0.72);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 20px;
+    min-width: 142px;
+  }
+  .gio-countdown-num {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+  .gio-countdown-unit {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .gio-year-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(56, 9, 9, 0.88);
+    border: 1px solid var(--border-gold);
+    border-radius: 11px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .gio-year-title {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+  }
+  .gio-year-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .gio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gio-card {
+    background: rgba(68, 10, 10, 0.86);
+    border: 1px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .gio-card.is-next {
+    border: 1.8px solid var(--gold);
+    background: linear-gradient(145deg, rgba(128, 16, 16, 0.92), rgba(70, 9, 9, 0.92));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+  .gio-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .gio-lunar-badge {
+    background: rgba(255, 225, 125, 0.16);
+    border: 1px solid var(--gold-soft);
+    border-radius: 10px;
+    padding: 6px 10px;
+    text-align: center;
+    min-width: 72px;
+    flex-shrink: 0;
+  }
+  .gio-lunar-day {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.15;
+  }
+  .gio-lunar-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .gio-card h3 {
+    margin: 0 0 3px;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 15.5px;
+    color: var(--cream);
+  }
+  .gio-card-note {
+    font-size: 12.2px;
+    color: var(--muted);
+  }
+  .gio-solar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border-gold);
+  }
+  .gio-solar-date {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .gio-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+  }
+  .gio-status.upcoming {
+    background: var(--gold-soft);
+    color: #2b0505;
+  }
+  .gio-status.past {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--muted);
+  }
+  .gio-ics-btn {
+    align-self: flex-start;
+    background: rgba(124, 13, 13, 0.85);
+    color: var(--gold);
+    border: 1px solid var(--border-gold);
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .gio-ics-btn:hover { background: #a81212; border-color: var(--gold); }
+
+  .mobile-gio-strip,
+  .gio-mobile-appendix {
+    display: none;
+  }
   .footer {
     margin-top: 22px;
     text-align: center;
@@ -786,6 +997,75 @@
     .preset-chip { flex: 0 0 auto; white-space: nowrap; }
     .kin-presets-label { display: none; }
 
+    /* Lịch giỗ on mobile */
+    .mobile-gio-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(138, 16, 16, 0.92), rgba(76, 9, 9, 0.92));
+      border: 1px solid var(--gold-soft);
+      border-radius: 11px;
+      padding: 10px 13px;
+      margin-bottom: 11px;
+      color: var(--cream);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .mgs-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .mgs-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .mgs-badge {
+      background: var(--gold-soft);
+      color: #2b0505;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .gio-hero {
+      padding: 14px 15px;
+    }
+    .gio-hero h2 { font-size: 17.5px; }
+    .gio-countdown-box {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+    }
+    .gio-countdown-num { font-size: 26px; }
+    .gio-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .gio-year-bar .z-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .gio-year-title { font-size: 14.5px; }
+    .gio-mobile-appendix {
+      display: block;
+      margin-top: 16px;
+    }
+    .gio-mobile-appendix .app-grid {
+      grid-template-columns: 1fr;
+    }
+
     .canvas-bar { padding: 9px 11px; font-size: 11.8px; }
     .canvas-bar > span { display: none; }
     .zoom-group { width: 100%; justify-content: space-between; }
@@ -971,6 +1251,7 @@
     <div class="brand">
       <h1>PHẢ HỆ CHI HỌ NGUYỄN PHÚC</h1>
       <p>Gia đình cụ Ông Nguyễn Phúc Thành Đạt – cụ Bà Vũ Thị Phương Loan · 6 bậc Tiên tổ &amp; 4 thế hệ (23 thành viên)</p>
+      <button class="gio-top-pill" id="desktopNextGioPill">Đang tính lịch ngày giỗ sắp tới...</button>
     </div>
     <div class="actions">
       <a class="btn" href="pha-do-nguyen-phuc-truyen-thong.png" download>Tải ảnh PNG (HD)</a>
@@ -985,6 +1266,7 @@
       <button class="tab-btn active" data-tab="chart">Phả Đồ Truyền Thống</button>
       <button class="tab-btn" data-tab="list">Danh Sách Theo Đời</button>
       <button class="tab-btn" data-tab="kinship">Tra Cứu Xưng Hô</button>
+      <button class="tab-btn" data-tab="gio">Lịch Ngày Giỗ</button>
       <button class="tab-btn" data-tab="appendix">Phụ Lục Thờ Cúng</button>
     </div>
     <input type="search" id="searchInput" class="search-input" placeholder="Tìm tên thành viên...">
@@ -1086,20 +1368,20 @@
   </g>
   <line x1="800" y1="435" x2="800" y2="445" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
   <polygon points="796,443 804,443 800,450" fill="#ffe17d"/>
-  <g class="tree-node" data-pid="ba_cu_ki_tien" data-name="Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)" data-gen="Bậc 4 · Tiên tổ" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm một cụ ông và hai cụ bà." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="ba_cu_ki_tien" data-name="Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)" data-gen="Bậc 4 · Tiên tổ" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm một cụ ông và hai cụ bà. Ngày giỗ: 15/01 Âm lịch (Rằm tháng Giêng)." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="625" y="450" width="350" height="28" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="800.0" y="468.752" text-anchor="middle" font-size="13.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Ba cụ Kí Tiên (1 cụ ông · 2 cụ bà)</text>
   </g>
   <line x1="800" y1="478" x2="800" y2="488" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
   <polygon points="796,486 804,486 800,493" fill="#ffe17d"/>
-  <g class="tree-node" data-pid="thuong_kiet" data-name="Cụ ông Nguyễn Phúc Thường Kiệt — Cụ bà Nhất: Nguyễn Thị Yên  ·  Cụ bà Nhì: Nguyễn Thị Ni" data-gen="Bậc 5 · Gia tiên" data-desc="Bậc 5 trong danh sách thờ phụng tại bát hương: Cụ ông Nguyễn Phúc Thường Kiệt cùng Cụ bà Nhất Nguyễn Thị Yên và Cụ bà Nhì Nguyễn Thị Ni." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="thuong_kiet" data-name="Cụ ông Nguyễn Phúc Thường Kiệt — Cụ bà Nhất: Nguyễn Thị Yên  ·  Cụ bà Nhì: Nguyễn Thị Ni" data-gen="Bậc 5 · Gia tiên" data-desc="Bậc 5 trong danh sách thờ phụng tại bát hương: Cụ ông Nguyễn Phúc Thường Kiệt (giỗ 10/05 Âm lịch) cùng Cụ bà Nhất Nguyễn Thị Yên và Cụ bà Nhì Nguyễn Thị Ni (giỗ Cụ bà 10/07 Âm lịch)." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="575" y="493" width="450" height="41" rx="2.5" fill="url(#boxGrad)" stroke="url(#goldBorder)" stroke-width="1.45"/>
     <text x="800.0" y="510.22" text-anchor="middle" font-size="13.6" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Cụ ông Nguyễn Phúc Thường Kiệt</text>
     <text x="800.0" y="525.39" text-anchor="middle" font-size="11.4" font-weight="500" fill="#ffe49e">Cụ bà Nhất: Nguyễn Thị Yên  ·  Cụ bà Nhì: Nguyễn Thị Ni</text>
   </g>
   <line x1="800" y1="534" x2="800" y2="544" stroke="#f5c857" stroke-width="1.6" stroke-dasharray="4,3"/>
   <polygon points="796,542 804,542 800,549" fill="#ffe17d"/>
-  <g class="tree-node" data-pid="phuong_loan" data-name="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt) — Phu nhân: Cụ Vũ Thị Phương Loan (Gia chủ)" data-gen="Đời 6 · Gia đình gốc" data-desc="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu." filter="url(#boxDrop)" style="cursor:pointer;">
+  <g class="tree-node" data-pid="phuong_loan" data-name="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt) — Phu nhân: Cụ Vũ Thị Phương Loan (Gia chủ)" data-gen="Đời 6 · Gia đình gốc" data-desc="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, giỗ 27/04 Âm lịch, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu." filter="url(#boxDrop)" style="cursor:pointer;">
     <rect class="box-rect" x="545" y="549" width="510" height="46" rx="2.5" fill="url(#headBoxGrad)" stroke="url(#goldBorder)" stroke-width="2.1"/>
     <rect x="548.5" y="552.5" width="503" height="39" rx="1.5" fill="none" stroke="#ffe17d" stroke-opacity="0.55" stroke-width="0.8"/>
     <text x="800.0" y="568.32" text-anchor="middle" font-size="14.2" font-weight="700" fill="#fff4cc" filter="url(#textGlow)">Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)</text>
@@ -1236,6 +1518,14 @@
       </span>
     </div>
 
+    <button class="mobile-gio-strip" id="mobileNextGioBanner">
+      <div>
+        <div class="mgs-title" id="mgsTitle">Ngày giỗ sắp tới</div>
+        <div class="mgs-sub" id="mgsSub">Đang quy đổi Âm → Dương lịch...</div>
+      </div>
+      <span class="mgs-badge" id="mgsBadge">Xem lịch</span>
+    </button>
+
     <div class="branch-filter-strip" id="branchFilterStrip">
       <button class="chip active" data-filter="all">Tất cả (9 đời)</button>
       <button class="chip" data-filter="anc">Tiên tổ (1–6)</button>
@@ -1253,13 +1543,13 @@
           <div class="v-card" data-pid="to_huong_buu" data-gen="Bậc 1 · Tiên tổ" data-name="Hai vị Tổ Hương Bưu" data-desc="Bậc 1 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 1</span><strong>Hai vị Tổ Hương Bưu</strong></div>
           <div class="v-card" data-pid="to_hoi_choi" data-gen="Bậc 2 · Tiên tổ" data-name="Hai cụ Tổ Nguyễn Phúc Hội Chới" data-desc="Bậc 2 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 2</span><strong>Hai cụ Tổ Nguyễn Phúc Hội Chới</strong></div>
           <div class="v-card" data-pid="to_tu_chung" data-gen="Bậc 3 · Tiên tổ" data-name="Hai cụ Tổ Nguyễn Phúc Từ Chung" data-desc="Bậc 3 trong danh sách thờ phụng tại bát hương chi họ Nguyễn Phúc."><span class="pill">Bậc 3</span><strong>Hai cụ Tổ Nguyễn Phúc Từ Chung</strong></div>
-          <div class="v-card" data-pid="ba_cu_ki_tien" data-gen="Bậc 4 · Tiên tổ" data-name="Ba cụ Kí Tiên" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm 1 cụ ông và 2 cụ bà."><span class="pill">Bậc 4</span><strong>Ba cụ Kí Tiên</strong><div class="spouse">Một cụ ông · Hai cụ bà</div></div>
-          <div class="v-card" data-pid="thuong_kiet" data-gen="Bậc 5 · Gia tiên" data-name="Cụ ông Nguyễn Phúc Thường Kiệt" data-desc="Bậc 5 bát hương: Cụ ông Nguyễn Phúc Thường Kiệt; Cụ bà Nhất Nguyễn Thị Yên; Cụ bà Nhì Nguyễn Thị Ni."><span class="pill">Bậc 5</span><strong>Cụ ông Nguyễn Phúc Thường Kiệt</strong><div class="spouse">Cụ bà Nhất: Nguyễn Thị Yên · Cụ bà Nhì: Nguyễn Thị Ni</div></div>
+          <div class="v-card" data-pid="ba_cu_ki_tien" data-gen="Bậc 4 · Tiên tổ" data-name="Ba cụ Kí Tiên" data-desc="Bậc 4 trong danh sách thờ phụng tại bát hương: gồm 1 cụ ông và 2 cụ bà. Ngày giỗ: 15/01 Âm lịch (Rằm tháng Giêng)."><span class="pill">Bậc 4</span><strong>Ba cụ Kí Tiên</strong><div class="spouse">Một cụ ông · Hai cụ bà · Giỗ 15/01 ÂL</div></div>
+          <div class="v-card" data-pid="thuong_kiet" data-gen="Bậc 5 · Gia tiên" data-name="Cụ ông Nguyễn Phúc Thường Kiệt" data-desc="Bậc 5 bát hương: Cụ ông Nguyễn Phúc Thường Kiệt (giỗ 10/05 Âm lịch); Cụ bà Nhất Nguyễn Thị Yên; Cụ bà Nhì Nguyễn Thị Ni (giỗ Cụ bà 10/07 Âm lịch)."><span class="pill">Bậc 5</span><strong>Cụ ông Nguyễn Phúc Thường Kiệt</strong><div class="spouse">Cụ bà Nhất: Nguyễn Thị Yên · Cụ bà Nhì: Nguyễn Thị Ni · Giỗ Ông 10/05 ÂL, Bà 10/07 ÂL</div></div>
         </div>
 
-        <div class="v-card head" data-pid="phuong_loan" data-gen="Đời 6 · Gia đình gốc" data-name="Ông Nguyễn Phúc Thành Đạt &amp; Cụ Vũ Thị Phương Loan" data-desc="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu.">
+        <div class="v-card head" data-pid="phuong_loan" data-gen="Đời 6 · Gia đình gốc" data-name="Ông Nguyễn Phúc Thành Đạt &amp; Cụ Vũ Thị Phương Loan" data-desc="Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt – đã khuất, giỗ 27/04 Âm lịch, thờ tại bát hương) và Cụ Vũ Thị Phương Loan (Gia chủ / Chủ lễ). Sinh 4 người con: 1. Hồng Vân, 2. Dương, 3. Đại, 4. Liễu.">
           <span class="pill">Đời 6 · Gia đình gốc</span><strong>Ông Nguyễn Phúc Thành Đạt (Nguyễn Thành Đạt)</strong>
-          <div class="spouse">Phu nhân: <strong>Cụ Vũ Thị Phương Loan</strong> (Gia chủ / Chủ lễ)</div>
+          <div class="spouse">Phu nhân: <strong>Cụ Vũ Thị Phương Loan</strong> (Gia chủ) · Giỗ Ông 27/04 ÂL</div>
         </div>
       </div>
 
@@ -1409,7 +1699,58 @@
     </div>
   </section>
 
-  <!-- TAB 4: APPENDIX -->
+  <!-- TAB 4: LỊCH NGÀY GIỖ ÂM -> DƯƠNG TỰ ĐỘNG -->
+  <section class="panel" id="panel-gio">
+    <div class="gio-wrap">
+      <div class="gio-hero">
+        <div>
+          <div class="gio-today" id="gioTodayText"></div>
+          <span class="gio-hero-label" id="gioHeroLabel">Ngày giỗ sắp tới gần nhất</span>
+          <h2 id="gioHeroTitle">Đang tính...</h2>
+          <div class="gio-hero-sub" id="gioHeroDates"></div>
+        </div>
+        <div class="gio-countdown-box">
+          <div class="gio-countdown-num" id="gioCountdownNum">—</div>
+          <div class="gio-countdown-unit" id="gioCountdownUnit">ngày nữa</div>
+        </div>
+      </div>
+
+      <div class="gio-year-bar">
+        <button class="z-btn" id="gioPrevYear">‹ Năm trước</button>
+        <div>
+          <div class="gio-year-title" id="gioYearTitle">Năm 2027</div>
+          <div class="gio-year-sub" id="gioYearSub">Lịch Âm → Dương (múi giờ Việt Nam UTC+7)</div>
+        </div>
+        <button class="z-btn" id="gioNextYear">Năm sau ›</button>
+      </div>
+
+      <div class="gio-grid" id="gioCardsGrid"></div>
+
+      <!-- Mobile-integrated Appendix so all altar details remain accessible in 5-tab bottom bar -->
+      <div class="gio-mobile-appendix">
+        <div class="app-grid">
+          <div class="app-box">
+            <h3>Hội đồng Bà Cô &amp; Ông Mãnh (Bát hương)</h3>
+            <ul>
+              <li><strong>Hội đồng Bà Cô:</strong> Hội đồng Bà Cô; Tổ Cô Trùng Đẳng Thần Cúc Hoa <strong>Nguyễn Thị Chúc</strong>.</li>
+              <li><strong>Hội đồng Ông Mãnh:</strong> Tổ Mãnh Chiến, Tổ Mãnh Đôi, Ông Mãnh Rốn, Cậu Mãnh Bình, Cậu Mãnh Tùng, các Cậu Đỏ, Cô Đỏ nội ngoại tộc.</li>
+              <li><strong>Vị trí đất đai:</strong> Tiền Chủ, Hậu Chủ tại đất <em>(ngoài huyết thống)</em>.</li>
+            </ul>
+          </div>
+          <div class="app-box">
+            <h3>Chân linh kính thỉnh mời riêng</h3>
+            <ul>
+              <li><strong>Ông Nguyễn Phúc Thanh Sơn</strong> <em>(chưa rõ nhánh/đời)</em></li>
+              <li><strong>Bà Trần Thị Năng</strong> <em>(chưa rõ nhánh/đời)</em></li>
+              <li><strong>Bà Nguyễn Thị Hiển</strong> ⟷ <strong>Ông Nguyễn Văn Hiếu</strong> <em>(vợ chồng, đã khuất)</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: APPENDIX (DESKTOP) -->
   <section class="panel" id="panel-appendix">
     <div class="app-grid">
       <div class="app-box">
@@ -1484,9 +1825,9 @@
     <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     <span>Xưng hô</span>
   </button>
-  <button class="mbn-btn" data-tab="appendix">
-    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    <span>Thờ cúng</span>
+  <button class="mbn-btn" data-tab="gio">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Lịch giỗ</span>
   </button>
   <button class="mbn-btn" data-tab="downloads">
     <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1855,6 +2196,275 @@
     return { call: `Con cháu (kém ${genDiff} đời)`, self: 'Bậc trên', relation: `Cách ${genDiff} đời`, note: 'Quan hệ họ hàng trong chi họ Nguyễn Phúc.', trail };
   }
 
+  
+  // ===== VIETNAMESE LUNAR CALENDAR ENGINE (HO NGOC DUC, UTC+7) =====
+  const PI = Math.PI;
+  const INT = Math.floor;
+  function jdFromDate(dd, mm, yy) {
+    const a = INT((14 - mm) / 12);
+    const y = yy + 4800 - a;
+    const m = mm + 12 * a - 3;
+    let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+    if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+    return jd;
+  }
+  function jdToDate(jd) {
+    let a, b, c;
+    if (jd > 2299160) {
+      a = jd + 32044;
+      b = INT((4 * a + 3) / 146097);
+      c = a - INT((b * 146097) / 4);
+    } else {
+      b = 0;
+      c = jd + 32082;
+    }
+    const d = INT((4 * c + 3) / 1461);
+    const e = c - INT((1461 * d) / 4);
+    const m = INT((5 * e + 2) / 153);
+    const day = e - INT((153 * m + 2) / 5) + 1;
+    const month = m + 3 - 12 * INT(m / 10);
+    const year = b * 100 + d - 4800 + INT(m / 10);
+    return [day, month, year];
+  }
+  function getNewMoonDay(k, tz) {
+    const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+    let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr));
+    C1 = C1 + 0.0004 * Math.sin(dr * (2 * F + M)) - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    const deltat = (T < -11)
+      ? (0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3)
+      : (-0.000278 + 0.000265 * T + 0.000262 * T2);
+    return INT(Jd1 + C1 - deltat + 0.5 + tz / 24);
+  }
+  function getSunLongitude(jdn, tz) {
+    const T = (jdn - 2451545.5 - tz / 24) / 36525, T2 = T * T, dr = PI / 180;
+    const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+    DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+    let L = (L0 + DL) * dr;
+    L -= PI * 2 * INT(L / (PI * 2));
+    return INT(L / PI * 6);
+  }
+  function getLunarMonth11(yy, tz) {
+    const off = jdFromDate(31, 12, yy) - 2415021;
+    const k = INT(off / 29.530588853);
+    let nm = getNewMoonDay(k, tz);
+    if (getSunLongitude(nm, tz) >= 9) nm = getNewMoonDay(k - 1, tz);
+    return nm;
+  }
+  function getLeapMonthOffset(a11, tz) {
+    const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+    let last = 0, i = 1;
+    let arc = getSunLongitude(getNewMoonDay(k + i, tz), tz);
+    do { last = arc; i++; arc = getSunLongitude(getNewMoonDay(k + i, tz), tz); } while (arc !== last && i < 14);
+    return i - 1;
+  }
+  function convertSolar2Lunar(dd, mm, yy, tz = 7) {
+    const dayNumber = jdFromDate(dd, mm, yy);
+    const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+    let monthStart = getNewMoonDay(k + 1, tz);
+    if (monthStart > dayNumber) monthStart = getNewMoonDay(k, tz);
+    let a11 = getLunarMonth11(yy, tz), b11 = a11, lunarYear;
+    if (a11 >= monthStart) { lunarYear = yy; a11 = getLunarMonth11(yy - 1, tz); }
+    else { lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, tz); }
+    const lunarDay = dayNumber - monthStart + 1;
+    const diff = INT((monthStart - a11) / 29);
+    let lunarLeap = 0, lunarMonth = diff + 11;
+    if (b11 - a11 > 365) {
+      const leapDiff = getLeapMonthOffset(a11, tz);
+      if (diff >= leapDiff) { lunarMonth = diff + 10; if (diff === leapDiff) lunarLeap = 1; }
+    }
+    if (lunarMonth > 12) lunarMonth -= 12;
+    if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+    return [lunarDay, lunarMonth, lunarYear, lunarLeap];
+  }
+  function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap = 0, tz = 7) {
+    let a11, b11;
+    if (lunarMonth < 11) { a11 = getLunarMonth11(lunarYear - 1, tz); b11 = getLunarMonth11(lunarYear, tz); }
+    else { a11 = getLunarMonth11(lunarYear, tz); b11 = getLunarMonth11(lunarYear + 1, tz); }
+    const k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+    let off = lunarMonth - 11;
+    if (off < 0) off += 12;
+    if (b11 - a11 > 365) {
+      const leapOff = getLeapMonthOffset(a11, tz);
+      let leapMonth = leapOff - 2;
+      if (leapMonth < 0) leapMonth += 12;
+      if (lunarLeap !== 0 && lunarMonth !== leapMonth) return [0, 0, 0];
+      else if (lunarLeap !== 0 || off >= leapOff) off += 1;
+    }
+    return jdToDate(getNewMoonDay(k + off, tz) + lunarDay - 1);
+  }
+  const CAN = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
+  const CHI = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+  const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  function getCanChiYear(y) { return CAN[y % 10] + ' ' + CHI[y % 12]; }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  const GIO_LIST = [
+    { id: 'gio_ki_tien', title: 'Giỗ Cụ Kí Tiên', sub: 'Bậc 4 bát hương · Ba cụ Kí Tiên (1 cụ ông, 2 cụ bà)', day: 15, month: 1, lunarNote: 'Rằm tháng Giêng' },
+    { id: 'gio_thanh_dat', title: 'Giỗ Ông Nguyễn Phúc Thành Đạt', sub: 'Đời 6 · Ông Nguyễn Thành Đạt (phu quân cụ Vũ Thị Phương Loan)', day: 27, month: 4, lunarNote: 'Ngày 27 tháng 4 ÂL' },
+    { id: 'gio_cu_kiet_ong', title: 'Giỗ Cụ ông Nguyễn Phúc Thường Kiệt', sub: 'Bậc 5 bát hương · Cụ ông Thường Kiệt', day: 10, month: 5, lunarNote: 'Ngày 10 tháng 5 ÂL' },
+    { id: 'gio_cu_kiet_ba', title: 'Giỗ Cụ bà (Cụ Kiệt)', sub: 'Bậc 5 bát hương · Cụ bà của Cụ ông Nguyễn Phúc Thường Kiệt', day: 10, month: 7, lunarNote: 'Ngày 10 tháng 7 ÂL' },
+  ];
+
+  function getMidnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function diffDays(targetDate, fromDate) {
+    return Math.round((getMidnight(targetDate) - getMidnight(fromDate)) / 86400000);
+  }
+
+  function downloadGioIcs(item, sd, sm, sy) {
+    const startStr = `${sy}${pad2(sm)}${pad2(sd)}`;
+    const nextDay = new Date(sy, sm - 1, sd + 1);
+    const endStr = `${nextDay.getFullYear()}${pad2(nextDay.getMonth() + 1)}${pad2(nextDay.getDate())}`;
+    const uid = `${item.id}-${sy}@phahe-nguyenphuc`;
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Pha He Chi Ho Nguyen Phuc//VI',
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      `DTSTART;VALUE=DATE:${startStr}`,
+      `DTEND;VALUE=DATE:${endStr}`,
+      `SUMMARY:${item.title} (${pad2(item.day)}/${pad2(item.month)} Âm lịch)`,
+      `DESCRIPTION:${item.sub} — Ngày ${pad2(item.day)}/${pad2(item.month)} Âm lịch (Chi họ Nguyễn Phúc)`,
+      'BEGIN:VALARM',
+      'TRIGGER:-P1D',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:Ngày mai là ${item.title} (${pad2(item.day)}/${pad2(item.month)} Âm lịch)`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${item.id}-${sy}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function initGioCalendar(switchTabFn) {
+    const now = new Date();
+    const today = getMidnight(now);
+    const [curLD, curLM, curLY, curLeap] = convertSolar2Lunar(today.getDate(), today.getMonth() + 1, today.getFullYear(), 7);
+    const todayWd = WEEKDAYS[today.getDay()];
+    const leapTxt = curLeap ? ' nhuận' : '';
+    document.getElementById('gioTodayText').textContent =
+      `Hôm nay: ${todayWd}, ${pad2(today.getDate())}/${pad2(today.getMonth() + 1)}/${today.getFullYear()} DL · ${pad2(curLD)}/${pad2(curLM)}${leapTxt}/${curLY} ÂL (${getCanChiYear(curLY)})`;
+
+    // Find the nearest upcoming giỗ across curLY and curLY+1
+    let upcoming = [];
+    GIO_LIST.forEach(item => {
+      for (const ly of [curLY, curLY + 1]) {
+        const [sd, sm, sy] = convertLunar2Solar(item.day, item.month, ly, 0, 7);
+        const sDate = new Date(sy, sm - 1, sd);
+        const days = diffDays(sDate, today);
+        if (days >= 0) {
+          upcoming.push({ item, ly, sd, sm, sy, sDate, days });
+          break;
+        }
+      }
+    });
+    upcoming.sort((a, b) => a.days - b.days);
+    const nextGio = upcoming[0];
+
+    // Fill hero + quick banners (desktop top pill & mobile strip)
+    if (nextGio) {
+      const wd = WEEKDAYS[nextGio.sDate.getDay()];
+      const solarFull = `${wd}, ${pad2(nextGio.sd)}/${pad2(nextGio.sm)}/${nextGio.sy} DL`;
+      const lunarFull = `${pad2(nextGio.item.day)}/${pad2(nextGio.item.month)}/${nextGio.ly} ÂL (${getCanChiYear(nextGio.ly)})`;
+
+      document.getElementById('gioHeroTitle').textContent = nextGio.item.title;
+      document.getElementById('gioHeroDates').textContent = `${lunarFull} → ${solarFull}`;
+      const numEl = document.getElementById('gioCountdownNum');
+      const unitEl = document.getElementById('gioCountdownUnit');
+      let shortCountdown = '';
+      if (nextGio.days === 0) {
+        numEl.textContent = 'Hôm nay';
+        unitEl.textContent = 'Chính ngày giỗ';
+        shortCountdown = 'Hôm nay';
+      } else if (nextGio.days === 1) {
+        numEl.textContent = 'Ngày mai';
+        unitEl.textContent = 'Còn 1 ngày nữa';
+        shortCountdown = 'Còn 1 ngày';
+      } else {
+        numEl.textContent = nextGio.days;
+        unitEl.textContent = 'ngày nữa';
+        shortCountdown = `Còn ${nextGio.days} ngày`;
+      }
+
+      const desktopPill = document.getElementById('desktopNextGioPill');
+      desktopPill.textContent = `Lịch giỗ sắp tới: ${nextGio.item.title} (${pad2(nextGio.item.day)}/${pad2(nextGio.item.month)} ÂL → ${pad2(nextGio.sd)}/${pad2(nextGio.sm)}/${nextGio.sy}) · ${shortCountdown} →`;
+      desktopPill.addEventListener('click', () => switchTabFn('gio'));
+
+      const mBanner = document.getElementById('mobileNextGioBanner');
+      document.getElementById('mgsTitle').textContent = `Sắp tới: ${nextGio.item.title}`;
+      document.getElementById('mgsSub').textContent = `${pad2(nextGio.item.day)}/${pad2(nextGio.item.month)} ÂL → ${wd}, ${pad2(nextGio.sd)}/${pad2(nextGio.sm)}/${nextGio.sy}`;
+      document.getElementById('mgsBadge').textContent = shortCountdown;
+      mBanner.addEventListener('click', () => switchTabFn('gio'));
+    }
+
+    let selectedYear = nextGio ? nextGio.ly : curLY;
+
+    function renderYear(ly) {
+      document.getElementById('gioYearTitle').textContent = `Năm ${ly} (${getCanChiYear(ly)})`;
+      document.getElementById('gioPrevYear').textContent = `‹ ${ly - 1}`;
+      document.getElementById('gioNextYear').textContent = `${ly + 1} ›`;
+      const grid = document.getElementById('gioCardsGrid');
+      grid.innerHTML = '';
+
+      GIO_LIST.forEach(item => {
+        const [sd, sm, sy] = convertLunar2Solar(item.day, item.month, ly, 0, 7);
+        const sDate = new Date(sy, sm - 1, sd);
+        const wd = WEEKDAYS[sDate.getDay()];
+        const days = diffDays(sDate, today);
+        const isNext = nextGio && nextGio.item.id === item.id && nextGio.ly === ly;
+
+        let statusText = '';
+        let statusCls = 'upcoming';
+        if (days === 0) statusText = 'Hôm nay';
+        else if (days === 1) statusText = 'Ngày mai · Còn 1 ngày';
+        else if (days > 1) statusText = `Còn ${days} ngày`;
+        else { statusText = `Đã qua ${Math.abs(days)} ngày`; statusCls = 'past'; }
+
+        const card = document.createElement('div');
+        card.className = 'gio-card' + (isNext ? ' is-next' : '');
+        card.innerHTML = `
+          <div class="gio-card-top">
+            <div>
+              <h3>${item.title}</h3>
+              <div class="gio-card-note">${item.sub}</div>
+            </div>
+            <div class="gio-lunar-badge">
+              <div class="gio-lunar-day">${pad2(item.day)}/${pad2(item.month)}</div>
+              <div class="gio-lunar-tag">Âm lịch</div>
+            </div>
+          </div>
+          <div class="gio-solar-row">
+            <span class="gio-solar-date">${wd}, ${pad2(sd)}/${pad2(sm)}/${sy} DL</span>
+            <span class="gio-status ${statusCls}">${statusText}</span>
+          </div>
+          <button class="gio-ics-btn" type="button">+ Thêm vào Lịch điện thoại (.ics)</button>
+        `;
+        card.querySelector('.gio-ics-btn').addEventListener('click', () => downloadGioIcs(item, sd, sm, sy));
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('gioPrevYear').addEventListener('click', () => { selectedYear = Math.max(2000, selectedYear - 1); renderYear(selectedYear); });
+    document.getElementById('gioNextYear').addEventListener('click', () => { selectedYear = Math.min(2099, selectedYear + 1); renderYear(selectedYear); });
+    renderYear(selectedYear);
+  }
+
 
   const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
   const desktopTabs = document.querySelectorAll('.tab-btn');
@@ -1863,6 +2473,7 @@
     chart: document.getElementById('panel-chart'),
     list: document.getElementById('panel-list'),
     kinship: document.getElementById('panel-kinship'),
+    gio: document.getElementById('panel-gio'),
     appendix: document.getElementById('panel-appendix'),
     downloads: document.getElementById('panel-downloads'),
   };
@@ -1873,6 +2484,8 @@
     mobileTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === tabKey));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  initGioCalendar(switchTab);
 
   if (isMobile()) {
     switchTab('list');
